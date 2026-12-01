@@ -76,8 +76,8 @@
      켜고 끄는 값은 theme.js 가 <html data-theme> 에 적고, 바탕 · 글자 기본색과 --dk-* 변수도 거기서 온다.
      여기 규칙은 모두 html[data-theme="dark"] 아래라 밝은 화면은 그대로다. 저시력 · 눈부심을 고려해 순검정 바탕 · 순백 글자는
      쓰지 않고, 넓은 면(패널 · 표)은 어둡게, 글자는 바탕과 대비가 크게 둔다. 캔버스(노드 · 엣지 · 훌 · 파이) 색은 CSS 가
-     닿지 않으므로 스크립트의 GRAPH_THEME 블록 · 훌 면 · 라벨 그리기가 CFMS_THEME.dark 를 읽어 칠한다(노드 원 · 파이는
-     2026-12-01 부터 밝은 화면 색 그대로 — 노드 글자만 밝힌다).
+     닿지 않으므로 스크립트의 GRAPH_THEME 블록 · 라벨 그리기가 CFMS_THEME.dark 를 읽어 칠한다(노드 원 · 파이 · 훌 면은
+     2026-12-01 부터 밝은 화면 색 그대로 — 노드 글자만 밝히고 어두운 글자 테두리를 두른다).
      스크립트가 style 속성으로 박아 넣는 색(버튼 · 범례 · 로그인 상자)은 !important 로 덮는다. */
   #stats .cfms-theme-toggle { font-size: 14px; margin-left: 6px; }
   html[data-theme="dark"] #matrix-wrap { background: var(--dk-bg); }
@@ -1974,12 +1974,13 @@ LEGEND.forEach(c => {
 //     읽혔다). 파이의 빈 칸도 흰색이고 범례 점도 밝은 화면 값이다. 초고의 옅은 색도 같은 날부터 장식(onWhite)이 불투명으로
 //     칠하므로 어두운 바탕이 비치지 않는다.
 //   · 노드 글자는 원 밖 어두운 바탕에 찍히므로 밝은 회백(--dk-text)으로 바꾼다(사용자 확인 2026-12-01 — 진회색 그대로면 안 보인다).
+//     훌 면도 밝은 파스텔이라(같은 날) 어두운 글자 테두리(DARK_LABEL_HALO)를 둘러 두 바탕 모두에서 읽힌다.
 //   · 엣지는 출발 노드의 테두리색을 물려받는다(초고 노드 · 검정 테두리 노드에서 나가는 엣지는 dimmedEdgeColor 가 따로 칠한다)
 //     — 어두운 화면에서는 darkInk 로 조금 밝히고 투명도만 0.65 → 0.85.
 //     상 빨강 · 하 파랑은 어두운 바탕에서 잘 보이게 조금 밝히고(중 주황은 그대로), 그 밖의 어두운 표시색은 바탕과 4.5:1 이 될
 //     때까지 흰색 쪽으로 섞는다. 흐린 초고 색(투명도 50%)은 70% 로 올린다. 검정 테두리 노드에서 나가는 회색 엣지는 조금 밝은 회색이다.
 //     인접행렬의 칸 색도 darkInk 다.
-//   · 훌 면 · 훌 라벨 · 엣지 캡션은 그리는 순간 CFMS_THEME.dark 를 읽는다(아래 스크립트들 · 생성기 블록).
+//   · 훌 면은 2026-12-01 부터 밝은 화면 파스텔 그대로다. 훌 라벨 · 엣지 캡션은 그리는 순간 CFMS_THEME.dark 를 읽는다(생성기 블록).
 const DARK_BG_RGB = [26, 29, 33];   // theme.js --dk-bg #1a1d21
 const DARK_TEXT = '#dde1e6';        // theme.js --dk-text
 const DARK_INK = {
@@ -2032,7 +2033,9 @@ function darkFont(c) {
   const p = _themeRgba(c);
   return !p || _contrastOnDark(p) < 4.5 ? DARK_TEXT : c;
 }
-/* 어두운 화면의 노드 원 색 = 밝은 화면 색 그대로(2026-12-01). 노드 글자만 밝힌다(원 밖 어두운 바탕에 찍히므로). */
+/* 어두운 화면의 노드 원 색 = 밝은 화면 색 그대로(2026-12-01). 노드 글자만 밝힌다(원 밖에 찍히므로). 훌 면도 밝은 파스텔이라
+   글자가 어두운 바탕과 파스텔 면 양쪽에 걸리므로, 엣지 캡션처럼 어두운 글자 테두리를 두른다(밝은 화면은 테두리 없음 — vis 기본). */
+const DARK_LABEL_HALO = { strokeWidth: 4, strokeColor: 'rgba(26,29,33,0.94)' };
 function _themedNodePatch(id, dark) {
   const n = RAW_NODES.find(x => x.id === id);
   const item = nodesDS.get(id);
@@ -2041,7 +2044,8 @@ function _themedNodePatch(id, dark) {
   return {
     id,
     color: n.color,
-    font: Object.assign({}, item.font || {}, { color: dark ? darkFont(fontColor) : fontColor }),
+    font: Object.assign({}, item.font || {},
+      dark ? Object.assign({ color: darkFont(fontColor) }, DARK_LABEL_HALO) : { color: fontColor, strokeWidth: 0 }),
   };
 }
 function _themedEdgeColor(e, dark) {
@@ -2163,22 +2167,14 @@ function _roundedPolyPath(ctx, pts, radius) {
    없으면 color 다.
    ⚠️ 생성기(layout_findings.py)는 afterDrawing 쪽의 첫 두 줄과 「// Label …」 블록을 정규식으로
    다시 쓰므로 그 문구는 그대로 두고, 이 블록은 라벨 헬퍼 마커(HYPEREDGE_LABEL_HELPERS) 앞에 둔다. */
-/* 다크 모드의 훌 면색 (2026-11-21). 밝은 파스텔을 그대로 칠하면 넓은 면이 눈부시다. 어두운 바탕(#1a1d21)에 훌 테두리
-   색(h.color)을 22% 섞은 불투명한 어두운 색조로 칠한다 — 초록 · 노랑 · 분홍 · 보라 같은 색상은 그대로 읽히고, 면 위의
-   밝은 노드 글자(대비 8.5:1 이상)와 등급 색 노드가 떠 보인다. 훌 라벨은 거꾸로 밝은 파스텔(h.fill)로 쓴다(_drawHyperedgeLabel). */
-const HULL_DARK_MIX = 0.22;
-function _hullDarkFill(h) {
-  const m = /^#([0-9a-f]{6})$/i.exec(h.color || h.fill || '');
-  if (!m) return '#2a2f35';
-  const v = parseInt(m[1], 16), bg = [26, 29, 33];
-  return '#' + [v >> 16, (v >> 8) & 255, v & 255]
-    .map((c, i) => Math.round(bg[i] + (c - bg[i]) * HULL_DARK_MIX).toString(16).padStart(2, '0')).join('');
-}
+/* 다크 모드의 훌 면색: 2026-12-01 부터 밝은 화면과 같은 파스텔(h.fill)이다(사용자 지시 — 11-21 에 둔 어두운 색조
+   (테두리색 22% + 어두운 바탕)는 노드가 앉은 면이 밝은 화면보다 어두워 보였다). 면 위의 노드 이름은 밝은 글자라
+   어두운 글자 테두리를 둘러 파스텔 면 · 어두운 바탕 어디서나 읽히게 한다(GRAPH_THEME 의 _themedNodePatch). 훌 라벨은
+   훌 바깥 어두운 바탕에 쓰이므로 지금처럼 밝은 파스텔(h.fill) 글자다(_drawHyperedgeLabel). */
 let _hullFrame = [];
 network.on('beforeDrawing', function(ctx) {
     _hullFrame = [];
     if (!showHyper) return;   // 'hyperedge' 체크박스 — 면·테두리·라벨을 함께 끈다
-    const hullDark = !!(window.CFMS_THEME && window.CFMS_THEME.dark);
     const cornerR = _smallestNodeRadius();   // 훌 모서리의 곡률 — 한 프레임에 한 번만 잰다
     // Draw the base hull first so application-region hulls remain readable
     // where the two sets overlap.  Array order is preserved for the finding
@@ -2226,7 +2222,7 @@ network.on('beforeDrawing', function(ctx) {
         const expanded = hull;   // 여백은 링이 이미 줬다 — afterDrawing 의 라벨 코드(생성기가 쓴다)가 이 이름을 읽는다
         ctx.save();
         ctx.globalAlpha = h.fillAlpha == null ? 0.12 : h.fillAlpha;
-        ctx.fillStyle = hullDark ? _hullDarkFill(h) : (h.fill || h.color || '#6366f1');
+        ctx.fillStyle = h.fill || h.color || '#6366f1';   // 다크 모드도 같은 색(2026-12-01)
         ctx.beginPath();
         _roundedPolyPath(ctx, expanded, cornerR);
         ctx.fill();
