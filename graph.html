@@ -744,7 +744,11 @@ if (noGradeLegend) noGradeLegend.count = NO_GRADE_IDS.size;
 else LEGEND.push({cid: 7, color: '#94a3b8', label: '등급 없음', count: NO_GRADE_IDS.size});
 // '상태'가 draft인 노드는 미완성 프로젝트라 paper quality 색을 원색 그대로 칠하면
 // 과장돼 보인다(예: PFTF_Compression, 上·빨강). STATUS_BADGES의 상태 필드가 draft
-// 이거나 투고 우선 고려([draft]) 대상이면 등급 색에 투명도 50%를 얹는다.
+// 이거나 투고 우선 고려([draft]) 대상이면 등급 색을 흰색과 반반 섞어 옅게 칠한다.
+// 2026-12-01(사용자 지시): 노드 색은 **불투명**이다. 전에는 투명도 50%(rgba)라 뒤의 엣지 · 훌 · 어두운 바탕이
+// 비쳤다. 색은 밝은 화면에서 흰 바탕에 비쳐 보이던 그 색 그대로다(onWhite). 그 노드에서 나가는 엣지는 예전처럼
+// 등급 테두리색 50% 투명이다 — 노드 색을 물려받으면 옅은 색에 엣지 투명도가 한 번 더 얹혀 흐려지므로
+// dimmedEdgeColor 가 따로 칠한다(draftEdgeInk).
 function isDraftStatus(id) {
   const b = STATUS_BADGES[id];
   const st = b ? (b.split(',')[1] || '').trim() : '';
@@ -756,13 +760,18 @@ function withAlpha(hex, alpha) {
   const [r, g, b] = ch.map(c => parseInt(c, 16));
   return `rgba(${r},${g},${b},${alpha})`;
 }
+function onWhite(hex, alpha) {   // withAlpha 색을 흰 바탕에 얹어 본 불투명 색 — #e02020 · 0.5 → #f09090
+  const v = hex.replace('#', '');
+  const ch = v.length === 3 ? v.split('').map(c => c + c) : [v.slice(0, 2), v.slice(2, 4), v.slice(4, 6)];
+  return '#' + ch.map(c => Math.round(parseInt(c, 16) * alpha + 255 * (1 - alpha)).toString(16).padStart(2, '0')).join('');
+}
 function applyQualityDecoration() {
 RAW_NODES.forEach(n => {
   const q = QUALITY_BY_ID[n.id];
   if (!q) return;
   let c = QUALITY_COLORS[q.grade] || '#999999';
   let border = QUALITY_BORDERS[q.grade] || c;
-  if (isDraftStatus(n.id)) { c = withAlpha(c, 0.5); border = withAlpha(border, 0.5); }
+  if (isDraftStatus(n.id)) { c = onWhite(c, 0.5); border = onWhite(border, 0.5); }
  n._quality = q.grade; n._quality_note = q.note; /* ToDo 는 저자 관점이 먼저다 — todo.js(2026-11-21~ 표 todo_lines, 정본은 볼트 todo:)에 있으면 볼트·DB 문장을 덮는다.  빈 줄도 값이라 null(=모름)일 때만 옛 문장으로 떨어진다 (2026-09-21). */ const _todo = window.cfmsTodo ? window.cfmsTodo(n.id, n.label) : null; n._bottleneck = _todo === null ? (REMAINING_BOTTLENECKS[n.id] || '') : _todo; n._project_role = PROJECT_ROLES[n.id] || '';
   if (n.id === 'PFTF_subMarine') n._project_path = 'D:\\__PFTF_Projects(2026)\\PFTF_subMarine_dev';
   n._closed = CLOSED_IDS.has(n.id) || q.grade === 'Closed';
@@ -853,13 +862,31 @@ function lightenHalf(hex) {   // 흰색과 50% 혼합 → #000000 → #808080, #
   const ch = v.length === 3 ? v.split('').map(c => c + c) : [v.slice(0, 2), v.slice(2, 4), v.slice(4, 6)];
   return '#' + ch.map(c => Math.round((parseInt(c, 16) + 255) / 2).toString(16).padStart(2, '0')).join('');
 }
+// 초고 노드(isDraftStatus)에서 나가는 엣지의 색 = 등급 테두리색 50% 투명 (2026-12-01).
+// 노드가 반투명이던 때 엣지가 물려받던 그 색이다. vis 는 rgba 색에는 엣지 투명도(0.65)를 다시 얹지 않는다.
+function draftEdgeInk(id) {
+  const q = QUALITY_BY_ID[id];
+  if (!q || !isDraftStatus(id)) return null;
+  const c = QUALITY_COLORS[q.grade] || '#999999';
+  return withAlpha(QUALITY_BORDERS[q.grade] || c, 0.5);
+}
 function dimmedEdgeColor(e) {
   const border = NODE_BORDER_COLOR[e.from];
-  if (!DARK_BORDERS.includes(border)) return e.color;
+  if (!DARK_BORDERS.includes(border)) {
+    const faded = draftEdgeInk(e.from);
+    if (!faded) return e.color;
+    return Object.assign({}, e.color, { color: faded, highlight: faded, hover: faded, inherit: false });
+  }
   const gray = lightenHalf(border === 'black' ? '#000000' : border);
   return Object.assign({}, e.color, {
     color: gray, highlight: gray, hover: gray, inherit: false,
   });
+}
+// 표 오버라이드로 초고 여부가 바뀌면 엣지 색도 다시 고른다(노드 색을 물려받지 않는 엣지라서).
+function refreshEdgeColors() {
+  const ids = edgesDS.getIds().filter(id => RAW_EDGES[id]);
+  if (typeof graphDark === 'function' && graphDark()) { _applyGraphThemeTo([], ids); return; }   // GRAPH_THEME 블록(아래 스크립트)
+  edgesDS.update(ids.map(id => ({ id, color: dimmedEdgeColor(RAW_EDGES[id]) })));
 }
 // 엣지 라벨은 '개발 목표'다 — 출발 노드에서 도착 노드를 만든 이유를 한두 단어로 적는다.
 // (2026-08-28: 활용 분야별로 갈라 놓았던 62개 엣지를 개발 목표 33개로 정리했다.)
@@ -1944,10 +1971,11 @@ LEGEND.forEach(c => {
 //   · 색의 정본은 그대로 RAW_NODES · RAW_EDGES(밝은 화면 값)다. 장식(decorateNodes) · 표 오버라이드 · 표에서 붙인 노드도
 //     밝은 값을 nodesDS 에 넣고, 어두울 때만 아래 리스너가 곧바로 어두운 화면용 값으로 바꿔 넣는다(같은 호출 안 — 깜빡이지 않는다).
 //   · 노드 원(면 · 테두리 · 파이)은 2026-12-01 부터 **밝은 화면 색 그대로**다(사용자 지시 — 어둡게 바꾼 색은 침침해서 진도가 잘 안
-//     읽혔다). 파이의 빈 칸도 흰색이고 범례 점도 밝은 화면 값이다. 다만 초고의 흐린 색(투명도 50%)은 밝은 화면에서 흰 바탕에
-//     비쳐 보이던 그 색을 불투명으로 굳혀 넣는다 — 어두운 바탕에 그대로 비치면 탁해진다(flatNodeColor).
+//     읽혔다). 파이의 빈 칸도 흰색이고 범례 점도 밝은 화면 값이다. 초고의 옅은 색도 같은 날부터 장식(onWhite)이 불투명으로
+//     칠하므로 어두운 바탕이 비치지 않는다.
 //   · 노드 글자는 원 밖 어두운 바탕에 찍히므로 밝은 회백(--dk-text)으로 바꾼다(사용자 확인 2026-12-01 — 진회색 그대로면 안 보인다).
-//   · 엣지는 출발 노드의 테두리색을 물려받는다 — 어두운 화면에서는 darkInk 로 조금 밝히고 투명도만 0.65 → 0.85.
+//   · 엣지는 출발 노드의 테두리색을 물려받는다(초고 노드 · 검정 테두리 노드에서 나가는 엣지는 dimmedEdgeColor 가 따로 칠한다)
+//     — 어두운 화면에서는 darkInk 로 조금 밝히고 투명도만 0.65 → 0.85.
 //     상 빨강 · 하 파랑은 어두운 바탕에서 잘 보이게 조금 밝히고(중 주황은 그대로), 그 밖의 어두운 표시색은 바탕과 4.5:1 이 될
 //     때까지 흰색 쪽으로 섞는다. 흐린 초고 색(투명도 50%)은 70% 로 올린다. 검정 테두리 노드에서 나가는 회색 엣지는 조금 밝은 회색이다.
 //     인접행렬의 칸 색도 darkInk 다.
@@ -1982,7 +2010,7 @@ function _themeLuminance(rgb) {
 }
 const DARK_BG_LUM = _themeLuminance(DARK_BG_RGB);
 const _contrastOnDark = rgb => (_themeLuminance(rgb) + 0.05) / (DARK_BG_LUM + 0.05);
-/* 작은 표시(엣지 · 인접행렬 칸)의 어두운 화면 색. 노드 원에는 쓰지 않는다(2026-12-01 — flatNodeColor). */
+/* 작은 표시(엣지 · 인접행렬 칸)의 어두운 화면 색. 노드 원에는 쓰지 않는다(2026-12-01 — 밝은 화면 색 그대로). */
 function darkInk(c) {
   const p = _themeRgba(c);
   if (!p) return c;
@@ -2004,19 +2032,7 @@ function darkFont(c) {
   const p = _themeRgba(c);
   return !p || _contrastOnDark(p) < 4.5 ? DARK_TEXT : c;
 }
-/* 어두운 화면의 노드 원 색 = 밝은 화면 색 그대로(2026-12-01). 반투명(초고 50%)만 흰 바탕에 비친 색으로 굳힌다 —
-   밝은 화면에서 보이던 그 색이고, 어두운 바탕에 그대로 비치면 탁한 색이 된다. 파이는 흰 빈 칸 위에 그리므로 같은 색이 나온다. */
-function flatNodeColor(color) {
-  if (typeof color === 'string') {
-    const p = _themeRgba(color);
-    if (!p || p[3] >= 1) return color;
-    return '#' + p.slice(0, 3).map(v => _themeHex2(v * p[3] + 255 * (1 - p[3]))).join('');
-  }
-  if (!color || typeof color !== 'object') return color;
-  const out = {};
-  Object.keys(color).forEach(k => { out[k] = flatNodeColor(color[k]); });
-  return out;
-}
+/* 어두운 화면의 노드 원 색 = 밝은 화면 색 그대로(2026-12-01). 노드 글자만 밝힌다(원 밖 어두운 바탕에 찍히므로). */
 function _themedNodePatch(id, dark) {
   const n = RAW_NODES.find(x => x.id === id);
   const item = nodesDS.get(id);
@@ -2024,7 +2040,7 @@ function _themedNodePatch(id, dark) {
   const fontColor = (n.font && n.font.color) || '#333333';
   return {
     id,
-    color: dark ? flatNodeColor(n.color) : n.color,
+    color: n.color,
     font: Object.assign({}, item.font || {}, { color: dark ? darkFont(fontColor) : fontColor }),
   };
 }
@@ -2448,7 +2464,7 @@ function pieInk(fill, border) {
 }
 
 /* 다크 모드도 밝은 화면과 같은 파이다(2026-12-01 사용자 지시 — 2026-11-21 의 어두운 빈 칸은 침침해서 진도가 잘 안 읽혔다).
-   빈 칸은 흰색, 자국은 등급 색. 초고의 반투명 색은 GRAPH_THEME 의 flatNodeColor 가 흰 바탕에 비친 색으로 굳혀 넣어 둔다. */
+   빈 칸은 흰색, 자국은 등급 색. 초고의 옅은 색은 장식(applyQualityDecoration 의 onWhite)이 불투명으로 넣어 둔다. */
 function drawNodePie(ctx, cx, cy, R, p, color, border) {
   const ink = pieInk(color, border);
   const blank = '#ffffff';   // 빈 칸 · 꽉 찬 원 위의 체크와 막대
@@ -3099,6 +3115,7 @@ async function attachTableNodes(rows, url, key) {
       _bottleneck: n._bottleneck, _project_path: n._project_path,
       _intro: INDUSTRIAL_EFFECTS[n.id] || n._intro, _closed: n._closed,
     })));
+    refreshEdgeColors();    // 초고 노드에서 나가는 엣지의 50% 색(draftEdgeInk)도 새 단계로
     syncQualityBoard();
     applyStageSizes();      // 위 갱신 뒤에도 지름을 NODE_SIZE 로 맞춰 둔다
     network.redraw();
