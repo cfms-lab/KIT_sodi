@@ -106,8 +106,9 @@
   /* ====================== 다크 모드 (2026-11-21 사용자 지시 — 다크 모드, 밤에 흰 화면이 눈부심) ======================
      theme.js 가 <html data-theme="dark"> 를 붙이면 켜진다. 위의 밝은 화면 규칙은 그대로 두고 여기서 덮어쓰기만 한다.
      저시력 · 눈부심을 고려한 대비 — 넓은 면(머리줄 · 패널 · 캔버스)은 어둡게, 작은 표시(선 · 글자 · 테두리)는 밝기를 올린다.
-     순검정 바탕 · 순백 글자는 쓰지 않는다(공용 --dk-* 값은 theme.js). 노드 면 · 등급 테두리 · 진도 아이콘 · 범례 견본은
-     스크립트가 칠하므로 본문 스크립트의 DARK_FACE · DARK_INK · DARK_UI 가 그릴 때만 바꾼다. */
+     순검정 바탕 · 순백 글자는 쓰지 않는다(공용 --dk-* 값은 theme.js). 등급 테두리 · 접기 단추 · 범례 견본은
+     스크립트가 칠하므로 본문 스크립트의 DARK_INK · DARK_UI 가 그릴 때만 바꾼다. 노드 안(면 · 글자 · 진도 아이콘)은
+     2026-12-01 부터 밝은 화면 색 그대로다(사용자 지시 — 어둡게 바꾼 면은 침침해서 노드 내용이 잘 안 보였다). */
   html[data-theme="dark"]{--line:var(--dk-border);--panel:var(--dk-surface);--bg:var(--dk-bg)}
   html[data-theme="dark"] header{background:var(--dk-surface)}
   html[data-theme="dark"] header a.home{color:var(--dk-text);background:var(--dk-raised)}
@@ -235,7 +236,7 @@
 <script src="stages.js"></script>
 <script>
 /* ====================== 버전 (배포 확인용) ====================== */
-const APP_VERSION='v2026-11-26-wheel';   // 파일을 고칠 때마다 이 값을 올리면, 화면 태그로 최신본 여부를 바로 확인할 수 있습니다.
+const APP_VERSION='v2026-12-01-nodecolor';   // 파일을 고칠 때마다 이 값을 올리면, 화면 태그로 최신본 여부를 바로 확인할 수 있습니다.
 
 /* ====================== 기본 데이터 (첫 실행 시드) ====================== */
 const DEFAULT_DATA = /*DATA_START*/{"version":1,"title":"CFMS 프로젝트 관계도 2026","showRel":true,"root":{"id":"root","title":"CFMS 연구실 2026","kind":"root","note":"두 워크스페이스의 세부 프로젝트 관계도","children":[{"id":"sftf","title":"__SFTF_Projects(2026)","kind":"group","note":"3D 프린팅 Support Flow Tensor Field 연구군 (D:\\__SFTF_Projects(2026))","children":[{"id":"tomo_sftf","title":"Tomo_SFTF_dev","kind":"core","status":"active","note":"SFTF 본체: 빌드방향 후보 생성(coarse-to-refine) + TOMO_CPU/GPU 엔진(DLL). 표준 템플릿의 기원."},{"id":"clustering","title":"SFTF_Clustering_dev","kind":"app","status":"active","note":"면별 SFTF 특징 → 출판지향 메쉬 분할(clustering). 한국섬유공학회지 투고."},{"id":"derivative","title":"SFTF_Derivative_dev","kind":"app","status":"active","note":"미분가능 SFTF 손실항 + GNN + 경사기반 빌드방향 최적화. TOMO 교차검증."},{"id":"composite","title":"SFTF_Composite_dev","kind":"app","status":"stub","note":"복합재 적용 (신규 스캐폴드)."},{"id":"injmold","title":"SFTF_InjMold_dev","kind":"app","status":"stub","note":"사출성형 적용 (신규 스캐폴드)."}]},{"id":"vscode","title":"__VSCode_Projects","kind":"group","note":"의복 CAD·영상계측·랩 웹앱·인프라 (D:\\__VSCode_Projects)","children":[{"id":"cadsuite","title":"의복 CAD 스위트","kind":"subgroup","note":"Clo3D 오픈소스 대안","children":[{"id":"cfmscad","title":"cfmsCAD2026_dev","kind":"app","status":"active","note":"3D 의복 CAD 에디터 (UI/패턴)."},{"id":"cfmsdrape","title":"cfmsDrape2026_dev","kind":"app","status":"active","note":"암시적 옷감 드레이프 솔버(DLL). SCAD/GarmentCode 입력, 인체 충돌·자기충돌."},{"id":"cfmssew","title":"cfmsSew2026_dev","kind":"app","status":"active","note":"2D 패턴 봉제대응 자동인식(휴리스틱→GNN). CAD/Drape에 병합 예정."},{"id":"cfmsshared","title":"cfmsShared2026_dev","kind":"infra","status":"infra","note":"CAD↔Drape 인터페이스 단일진실(contract/messages) 공유 git 채널."}]},{"id":"measure","title":"영상 계측","kind":"subgroup","children":[{"id":"dispersity","title":"cfmsDispersityKNN_Dev","kind":"app","status":"active","note":"광학현미경 입자 분산도 정량화(정적 kNN 에너지). C++Builder(Baraff 클로스심) 포팅."},{"id":"sem","title":"TSE_SEM2026_dev","kind":"app","status":"active","note":"SEM 섬유 영상 정량화(반지름·배향·기공) + metaball 3D 재구성."}]},{"id":"webapps","title":"랩 웹앱 (cfms-lab/KIT_sodi · Supabase)","kind":"subgroup","children":[{"id":"upjuk","title":"논문관리 (upjuk)","kind":"web","status":"active","url":"https://cfms-lab.github.io/KIT_sodi/upjuk.html","note":"업적 리스트 CRUD + PDF. draft는 RLS로 비로그인 숨김."},{"id":"timetable","title":"수업시간표 (TimeTable)","kind":"web","status":"active","url":"https://cfms-lab.github.io/KIT_sodi/timetable.html","note":"학기별 시간표 드래그 편성."},{"id":"jobgis","title":"취업현황 (JobGIS)","kind":"web","status":"active","url":"https://cfms-lab.github.io/KIT_sodi/jobgis.html","note":"졸업생 취업처 지도."},{"id":"mindmap","title":"이 관계도 (Mindmap)","kind":"web","status":"active","note":"프로젝트 관계도 (이 페이지, 로그인 전용)."}]},{"id":"infra","title":"인프라/템플릿","kind":"subgroup","children":[{"id":"template","title":"__vscode_AI_template","kind":"infra","status":"infra","note":"표준 프로젝트 템플릿(코드+논문, uv/xelatex/훅). 모든 *_dev의 기반. Tomo_SFTF에서 기원."},{"id":"hooks","title":"__클로드코드_훅설정","kind":"infra","status":"infra","note":"Claude Code 전역 훅 설정."}]}]}]},"links":[{"from":"tomo_sftf","to":"clustering","label":"코어 분리"},{"from":"tomo_sftf","to":"derivative","label":"코어 재사용"},{"from":"tomo_sftf","to":"composite","label":"파생"},{"from":"tomo_sftf","to":"injmold","label":"파생"},{"from":"clustering","to":"derivative","label":"코드 재사용"},{"from":"tomo_sftf","to":"template","label":"템플릿 기원"},{"from":"cfmsshared","to":"cfmscad","label":"contract"},{"from":"cfmsshared","to":"cfmsdrape","label":"contract"},{"from":"cfmssew","to":"cfmscad","label":"병합 예정"},{"from":"cfmssew","to":"cfmsdrape","label":"병합 예정"},{"from":"derivative","to":"cfmsdrape","label":"드레이프 응용 연계"},{"from":"dispersity","to":"cfmsdrape","label":"클로스심 계보"}]}/*DATA_END*/;
@@ -1941,23 +1942,13 @@ function branchMap(root){ const m={}; ((root&&root.children)||[]).forEach(top=>w
 /* ====== 다크 모드 색 (2026-11-21) ======
    theme.js 의 CFMS_THEME.dark 를 읽어 **그릴 때만** 색을 바꾼다. 클라우드 문서(mindmaps.data)에는 색이 없고(면색은 GROUP_FILLS,
    테두리는 KIND 로 렌더가 정한다) 아래 표도 문서에 쓰지 않으므로 마이그레이션이 없다. 밝은 화면에서는 아무것도 바꾸지 않는다.
-   · 넓은 면(가지 파스텔) → 같은 색상(hue)의 어두운 색조. 밝은 글자(#e6e9ed)와 7.4:1 이상, 가지끼리 ΔE 13 이상으로 골랐다.
-   · 작은 표시(등급 테두리 · 진도 아이콘 · 접기 단추) → 같은 색상으로 밝기를 올린다. 캔버스와 5.4:1 이상, 가지 면과 2.9:1 이상이다.
+   · 노드 안(가지 파스텔 면 · 글자 · 진도 아이콘)은 다크 모드에서도 밝은 화면 색 그대로다(2026-12-01 사용자 지시 — 11-21 에 둔
+     어두운 면 표 DARK_FACE 는 침침해서 노드 내용이 잘 안 보여 걷었다). 범례의 가지 견본도 같은 파스텔이다.
+     초안의 50% 면만 밝은 캔버스에 비친 색으로 굳힌다(draftFace) — 어두운 캔버스가 비치면 탁해진다.
+   · 노드 밖 작은 표시(등급 테두리 · 접기 단추 · 범례 견본) → 같은 색상으로 밝기를 올린다. 캔버스와 5.4:1 이상이다.
      ToDo 의 먹색은 어두운 바탕에서 사라지므로 밝은 회색으로 뒤집는다(밝은 화면의 제일 진한 테두리 = 다크 모드의 제일 밝은 테두리).
    · 표에 없는 색은 그대로 쓴다. 바뀌면 CFMS_THEME.onChange 가 render() 를 다시 부른다(applyBlink 아래). */
 function isDark(){ return !!(window.CFMS_THEME&&window.CFMS_THEME.dark); }
-const DARK_FACE={
-  '#bfe6d6':'#2a5042',   // 3D프린팅
-  '#f6e7a9':'#514821',   // Physics-AI
-  '#f5c6d5':'#5b2536',   // Rendering
-  '#f9d3b4':'#5e3a1e',   // Drape
-  '#c9bfe5':'#3a2e57',   // 이희란
-  '#adcdea':'#24405a',   // 은종현
-  '#e0e0e0':'#3b3f45',   // 김우석
-  '#d3e8b5':'#3c4e23',   // 전석진
-  '#d9cdb4':'#4a4232',   // 방대석
-  '#ffffff':'#2a2f35'    // 가지 없는 노드(기타 · root)
-};
 const DARK_INK={
   '#e02020':'#ff6b6b', '#f28e2b':'#f6a04d', '#2a78d6':'#5ea0f0',   // 상 · 중 · 하
   '#000000':'#e6e9ed',                                              // ToDo 테두리 · 아이콘(pieInk 가 흰 면 대신 고른 먹색)
@@ -1965,14 +1956,23 @@ const DARK_INK={
   '#374151':'#959da7', '#6b7280':'#a3aab3',                         // Closed 테두리 · 아이콘
   '#898781':'#a19f97'                                               // 그룹 테두리
 };
-/* 그 밖의 색. paper = 진도 아이콘의 종이색(링 · 빈 칸 · 체크) — 밝은 화면은 흰색, 다크 모드는 어두운 색이라 아이콘 둘레가 번쩍이지 않는다. */
+/* 그 밖의 색. ink · ink2 · paper(진도 아이콘의 링 · 빈 칸 · 체크) · cancelFill 은 노드 안 색이라 render 가 늘 LIGHT_UI 에서 읽는다
+   (2026-12-01). DARK_UI 의 cancelFill 은 범례 견본(어두운 패널 위)용이다. */
 const LIGHT_UI={ink:INK, ink2:INK2, note:MUTED, paper:'#ffffff', legendPaper:'#ffffff', swatch:'#fff', toggleFill:'#fcfcfb',
   cancelFill:'#e3e2de', cancelStroke:'#9d9c98', draftSwatch:'#999', draftAlpha:0.5};
-const DARK_UI={ink:'#e6e9ed', ink2:'#a7afb9', note:'#a7afb9', paper:'#1a1d21', legendPaper:'#22262b', swatch:'#22262b', toggleFill:'#1b1e22',
-  cancelFill:'#2b2e32', cancelStroke:'#80868e', draftSwatch:'#8b939d', draftAlpha:0.6};   // 초안 60% — 어두운 바탕에서 50% 는 테두리가 너무 흐리다
+const DARK_UI={note:'#a7afb9', legendPaper:'#22262b', swatch:'#22262b', toggleFill:'#1b1e22',
+  cancelFill:'#2b2e32', cancelStroke:'#80868e', draftSwatch:'#8b939d', draftAlpha:0.6};   // 초안 테두리 60% — 어두운 바탕에서 50% 는 너무 흐리다
 function themeUI(){ return isDark()?DARK_UI:LIGHT_UI; }
-function themeFace(c){ return isDark()&&DARK_FACE[c]||c; }
 function themeInk(c){ return isDark()&&DARK_INK[c]||c; }
+/* 초안 노드의 면. 밝은 화면은 파스텔 50% 라 캔버스(#fcfcfb)가 비친다. 다크 모드는 어두운 캔버스가 비치면 탁해지므로
+   밝은 화면에서 보이던 그 색을 불투명으로 굳혀 칠한다(2026-12-01). */
+function draftFace(hex){
+  const a=LIGHT_UI.draftAlpha;
+  if(!isDark()) return withAlpha(hex,a);
+  const v=hex.replace('#',''), bg=[0xfc,0xfc,0xfb];
+  const ch=v.length===3?v.split('').map(c=>c+c):[v.slice(0,2),v.slice(2,4),v.slice(4,6)];
+  return '#'+ch.map((c,i)=>Math.round(parseInt(c,16)*a+bg[i]*(1-a)).toString(16).padStart(2,'0')).join('');
+}
 const LEGACY_KIND={
   root:'group', subgroup:'group', core:'high', app:'medium', web:'high', infra:'closed'
 };
@@ -2051,9 +2051,9 @@ const isPaperNode=n=>PAPER_NODE_IDS.has(n.id)||PAPER_TRACKS_WITHOUT_NOTE.has(n.i
 function progInk(kind){
   const k=KIND[kind]||KIND.todo;
   const ink=STAGES?STAGES.pieInk(k.fill,k.stroke):k.fill;
-  // 2026-11-21 다크 모드: 같은 등급색을 밝혀 그린다(themeInk — ToDo 의 먹색은 밝은 회색). check-mindmap-html.mjs 는 이 함수만
-  // 떼어 돌려 graph 의 밝은 값과 맞대므로, themeInk 가 없는 곳에서는 밝은 값 그대로 낸다.
-  return typeof themeInk==='function'?themeInk(ink):ink;
+  // 2026-12-01: 아이콘은 노드 안(밝은 화면 색 그대로인 파스텔 면 위)에 있으므로 다크 모드에서도 밝은 화면 색이다
+  // (11-21~11-30 에는 themeInk 로 밝혔다). check-mindmap-html.mjs 가 이 값을 graph 의 밝은 값과 맞댄다.
+  return ink;
 }
 /* 크기 = 진도 (2026-09-19, 사용자 요청 — 출판이 투고의 두 배).
    반지름을 frac 에 그대로 비례시키면 submitted 0.5 · published 1 이라 정확히 두 배가 된다.
@@ -2196,14 +2196,15 @@ function render(){
   });
   if(showRel){ (DATA.links||[]).filter(l=>l.type!=='engine').forEach(l=>{ h+=relPath(l,''); }); }
   const branch=branchMap(DATA.root);   // 2026-10-31: 면색 = 최상위 가지(훌) 색, 테두리 = 등급
-  const u=themeUI();                   // 2026-11-21: 다크 모드 색은 그릴 때만 고른다(themeFace · themeInk) — 문서의 값은 그대로다
+  const u=themeUI();                   // 2026-11-21: 다크 모드 색은 그릴 때만 고른다(themeInk · themeUI) — 문서의 값은 그대로다
+  const L=LIGHT_UI;                    // 2026-12-01: 노드 안(면 · 글자 · 진도 아이콘)은 다크 모드에서도 밝은 화면 색. 테두리 · 접기 단추만 u · themeInk
   lay.placed.forEach(p=>{
     const n=p.node, st=KIND[n.kind]||KIND.todo;
-    const gf=groupFill(branch[n.id]), base=themeFace(gf?gf.fill:'#ffffff'), edge=themeInk(st.stroke);
+    const gf=groupFill(branch[n.id]), base=gf?gf.fill:'#ffffff', edge=themeInk(st.stroke);
     const cancelled=(n.status==='cancelled'), draft=(n.status==='draft');
-    const fill=cancelled?u.cancelFill:draft?withAlpha(base,u.draftAlpha):base;
+    const fill=cancelled?L.cancelFill:draft?draftFace(base):base;
     const stroke=cancelled?u.cancelStroke:draft?withAlpha(edge,u.draftAlpha):edge;
-    const textColor=cancelled?u.ink2:u.ink;   // 파스텔 면이라 글자는 늘 잉크색(다크 모드는 어두운 면에 밝은 글자)
+    const textColor=cancelled?L.ink2:L.ink;   // 파스텔 면이라 글자는 늘 잉크색(다크 모드도 같다)
     const dash=(n.status==='draft')?'stroke-dasharray="6 4"':'';
     const isMatch=q&&((n.title||'').toLowerCase().includes(q)||(n.note||'').toLowerCase().includes(q));
     const cls='node'+(n.id===sel?' sel':'')+(isMatch?' match':'');
@@ -2215,10 +2216,10 @@ function render(){
     h+=`<g class="${cls}" data-id="${n.id}" transform="translate(${p.x},${p.y})">`;
     h+=`<rect class="box" width="${p.w}" height="${lay.nodeH}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2" ${dash} data-act="sel" data-id="${n.id}"/>`;
     // 아이콘 색은 graph.html 노드와 같은 등급색이다(progInk). 파스텔 면과 가까운 색도 있어 흰 링(outline)을 두른다.
-    // 링 · 체크 · 빈 칸은 종이색(u.paper)이다 — 다크 모드에서는 어두운 링이 밝힌 등급색 아이콘을 면에서 떼어 놓는다.
-    if(prog)h+=progIcon(nodeStage(n), 22, titleY-4.5, progInk(n.kind), u.paper, u.paper);   // 2026-11-21: 표 단계(TABLE_STAGE)
+    // 링 · 체크 · 빈 칸은 종이색(흰색)이다 — 다크 모드도 노드 안은 밝은 화면 색이라 같다(2026-12-01).
+    if(prog)h+=progIcon(nodeStage(n), 22, titleY-4.5, progInk(n.kind), L.paper, L.paper);   // 2026-11-21: 표 단계(TABLE_STAGE)
     h+=`<text x="${titleX}" y="${titleY}" font-size="12.5" font-weight="700" fill="${textColor}" ${cancelled?'text-decoration="line-through"':''}>${esc(truncW(n.title, p.w-24-(n.url?16:0)-(prog?PROG_W:0), 12.5))}</text>`;
-    if(sub)h+=`<text x="12" y="${lay.nodeH-11}" font-size="10" fill="${cancelled?u.ink2:textColor}">${esc(sub)}</text>`;
+    if(sub)h+=`<text x="12" y="${lay.nodeH-11}" font-size="10" fill="${cancelled?L.ink2:textColor}">${esc(sub)}</text>`;
     if(n.url)h+=`<text x="${p.w-7}" y="15" text-anchor="end" font-size="10">🔗</text>`;
     h+=`<title>${esc(n.title)}${n.status?'\n상태: '+esc(STATUS[n.status]||n.status):''}${n.brief?'\n'+esc(n.brief):''}${n.note?'\n'+esc(n.note):''}${n.url?'\n'+esc(n.url):''}</title>`;
     if(hasKids){ const tx=-10,ty=lay.nodeH/2;
@@ -2231,10 +2232,10 @@ function render(){
 }
 function renderLegend(){
   // 2026-10-31: 면색 = 가지(훌), 테두리 = 등급. 가지 견본은 지금 문서의 최상위 가지에서 뽑는다.
-  // 2026-11-21: 다크 모드는 노드와 같은 표(themeFace · themeInk · themeUI)로 견본을 칠한다.
+  // 2026-11-21: 다크 모드는 노드와 같은 표(themeInk · themeUI)로 견본을 칠한다. 가지 견본은 노드 면과 같은 파스텔 그대로(2026-12-01).
   const u=themeUI(), seen=new Set();
   const groupsHtml=((DATA&&DATA.root&&DATA.root.children)||[]).map(t=>groupFill(t)).filter(g=>g&&!seen.has(g.id)&&seen.add(g.id))
-    .map(g=>`<span class="lg"><i style="border-color:${g.stroke};background:${themeFace(g.fill)}"></i>${g.label}</span>`).join('');
+    .map(g=>`<span class="lg"><i style="border-color:${g.stroke};background:${g.fill}"></i>${g.label}</span>`).join('');
   document.getElementById('legend').innerHTML=groupsHtml
     +`<span class="lg" style="margin-left:8px;color:${u.note}">테두리=등급</span>`
     +Object.keys(KIND).map(k=>

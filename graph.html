@@ -76,7 +76,8 @@
      켜고 끄는 값은 theme.js 가 <html data-theme> 에 적고, 바탕 · 글자 기본색과 --dk-* 변수도 거기서 온다.
      여기 규칙은 모두 html[data-theme="dark"] 아래라 밝은 화면은 그대로다. 저시력 · 눈부심을 고려해 순검정 바탕 · 순백 글자는
      쓰지 않고, 넓은 면(패널 · 표)은 어둡게, 글자는 바탕과 대비가 크게 둔다. 캔버스(노드 · 엣지 · 훌 · 파이) 색은 CSS 가
-     닿지 않으므로 스크립트의 GRAPH_THEME 블록 · 훌 면 · 노드 파이 · 라벨 그리기가 CFMS_THEME.dark 를 읽어 칠한다.
+     닿지 않으므로 스크립트의 GRAPH_THEME 블록 · 훌 면 · 라벨 그리기가 CFMS_THEME.dark 를 읽어 칠한다(노드 원 · 파이는
+     2026-12-01 부터 밝은 화면 색 그대로 — 노드 글자만 밝힌다).
      스크립트가 style 속성으로 박아 넣는 색(버튼 · 범례 · 로그인 상자)은 !important 로 덮는다. */
   #stats .cfms-theme-toggle { font-size: 14px; margin-left: 6px; }
   html[data-theme="dark"] #matrix-wrap { background: var(--dk-bg); }
@@ -1477,7 +1478,7 @@ function buildMatrix() {
     const newGrp = g !== prevGrp; prevGrp = g;
     html += '<tr data-row="' + esc(rn.id) + '">';
     html += '<th class="grp">' + (newGrp ? esc(g) : '') + '</th>';
-    // 다크 모드에서는 노드와 같은 어두운 화면용 색(GRAPH_THEME 의 darkInk)으로 칠한다.
+    // 다크 모드에서는 어두운 화면용 색(GRAPH_THEME 의 darkInk — 엣지와 같은 색)으로 칠한다. 노드 원은 2026-12-01 부터 밝은 화면 색이다.
     const ink = c => (graphDark() ? darkInk(c) : c);
     const sw = ink((rn.color && rn.color.background) || '#cccccc');
     html += '<th class="rowhead" data-row="' + esc(rn.id) + '" title="' + esc(rn.id) + '">'
@@ -1942,19 +1943,22 @@ LEGEND.forEach(c => {
 // 켜짐 여부는 theme.js(CFMS_THEME — 모든 페이지가 같이 쓴다)이고, 바뀌면 onChange 로 새로 고침 없이 다시 칠한다.
 //   · 색의 정본은 그대로 RAW_NODES · RAW_EDGES(밝은 화면 값)다. 장식(decorateNodes) · 표 오버라이드 · 표에서 붙인 노드도
 //     밝은 값을 nodesDS 에 넣고, 어두울 때만 아래 리스너가 곧바로 어두운 화면용 값으로 바꿔 넣는다(같은 호출 안 — 깜빡이지 않는다).
-//   · 등급 색은 뜻을 그대로 둔다: 상 빨강 · 하 파랑은 어두운 바탕에서 잘 보이게 조금 밝히고(중 주황은 그대로), ToDo 의
-//     흰 면 · 검정 테두리는 회백색 하나로 둔다(검정 테두리는 어두운 바탕에서 사라지고, 순백은 눈부시다).
-//     그 밖의 어두운 표시색은 바탕과 4.5:1 이 될 때까지 흰색 쪽으로 섞는다. 흐린 초고 색(투명도 50%)은 70% 로 올린다.
-//   · 노드 글자는 밝은 회백(--dk-text). 엣지는 출발 노드의 테두리색을 물려받으므로 노드 색을 따라오고, 투명도만 0.65 → 0.85.
-//     검정 테두리 노드에서 나가는 회색 엣지(dimmedEdgeColor)는 조금 밝은 회색이다.
-//   · 훌 면 · 훌 라벨 · 엣지 캡션 · 노드 파이는 그리는 순간 CFMS_THEME.dark 를 읽는다(아래 스크립트들 · 생성기 블록).
+//   · 노드 원(면 · 테두리 · 파이)은 2026-12-01 부터 **밝은 화면 색 그대로**다(사용자 지시 — 어둡게 바꾼 색은 침침해서 진도가 잘 안
+//     읽혔다). 파이의 빈 칸도 흰색이고 범례 점도 밝은 화면 값이다. 다만 초고의 흐린 색(투명도 50%)은 밝은 화면에서 흰 바탕에
+//     비쳐 보이던 그 색을 불투명으로 굳혀 넣는다 — 어두운 바탕에 그대로 비치면 탁해진다(flatNodeColor).
+//   · 노드 글자는 원 밖 어두운 바탕에 찍히므로 밝은 회백(--dk-text)으로 바꾼다(사용자 확인 2026-12-01 — 진회색 그대로면 안 보인다).
+//   · 엣지는 출발 노드의 테두리색을 물려받는다 — 어두운 화면에서는 darkInk 로 조금 밝히고 투명도만 0.65 → 0.85.
+//     상 빨강 · 하 파랑은 어두운 바탕에서 잘 보이게 조금 밝히고(중 주황은 그대로), 그 밖의 어두운 표시색은 바탕과 4.5:1 이 될
+//     때까지 흰색 쪽으로 섞는다. 흐린 초고 색(투명도 50%)은 70% 로 올린다. 검정 테두리 노드에서 나가는 회색 엣지는 조금 밝은 회색이다.
+//     인접행렬의 칸 색도 darkInk 다.
+//   · 훌 면 · 훌 라벨 · 엣지 캡션은 그리는 순간 CFMS_THEME.dark 를 읽는다(아래 스크립트들 · 생성기 블록).
 const DARK_BG_RGB = [26, 29, 33];   // theme.js --dk-bg #1a1d21
 const DARK_TEXT = '#dde1e6';        // theme.js --dk-text
 const DARK_INK = {
   '#e02020': '#ee4a40',   // 상
   '#2a78d6': '#4a90e8',   // 하
-  '#ffffff': '#e3e7ec',   // ToDo 면
-  '#000000': '#e3e7ec',   // ToDo · 대괄호 캡션의 검정 테두리
+  '#ffffff': '#e3e7ec',   // ToDo 면(인접행렬 칸)
+  '#000000': '#e3e7ec',   // ToDo · 대괄호 캡션의 검정 테두리(엣지)
   '#808080': '#9aa2ac',   // 검정 테두리 노드에서 나가는 엣지(lightenHalf)
 };
 const DARK_EDGE_OPACITY = 0.85;
@@ -1978,7 +1982,7 @@ function _themeLuminance(rgb) {
 }
 const DARK_BG_LUM = _themeLuminance(DARK_BG_RGB);
 const _contrastOnDark = rgb => (_themeLuminance(rgb) + 0.05) / (DARK_BG_LUM + 0.05);
-/* 작은 표시(노드 면 · 테두리 · 선)의 어두운 화면 색. */
+/* 작은 표시(엣지 · 인접행렬 칸)의 어두운 화면 색. 노드 원에는 쓰지 않는다(2026-12-01 — flatNodeColor). */
 function darkInk(c) {
   const p = _themeRgba(c);
   if (!p) return c;
@@ -2000,11 +2004,17 @@ function darkFont(c) {
   const p = _themeRgba(c);
   return !p || _contrastOnDark(p) < 4.5 ? DARK_TEXT : c;
 }
-function darkNodeColor(color) {
-  if (typeof color === 'string') return darkInk(color);
+/* 어두운 화면의 노드 원 색 = 밝은 화면 색 그대로(2026-12-01). 반투명(초고 50%)만 흰 바탕에 비친 색으로 굳힌다 —
+   밝은 화면에서 보이던 그 색이고, 어두운 바탕에 그대로 비치면 탁한 색이 된다. 파이는 흰 빈 칸 위에 그리므로 같은 색이 나온다. */
+function flatNodeColor(color) {
+  if (typeof color === 'string') {
+    const p = _themeRgba(color);
+    if (!p || p[3] >= 1) return color;
+    return '#' + p.slice(0, 3).map(v => _themeHex2(v * p[3] + 255 * (1 - p[3]))).join('');
+  }
   if (!color || typeof color !== 'object') return color;
   const out = {};
-  Object.keys(color).forEach(k => { out[k] = darkNodeColor(color[k]); });
+  Object.keys(color).forEach(k => { out[k] = flatNodeColor(color[k]); });
   return out;
 }
 function _themedNodePatch(id, dark) {
@@ -2014,7 +2024,7 @@ function _themedNodePatch(id, dark) {
   const fontColor = (n.font && n.font.color) || '#333333';
   return {
     id,
-    color: dark ? darkNodeColor(n.color) : n.color,
+    color: dark ? flatNodeColor(n.color) : n.color,
     font: Object.assign({}, item.font || {}, { color: dark ? darkFont(fontColor) : fontColor }),
   };
 }
@@ -2036,20 +2046,8 @@ function _applyGraphThemeTo(nodeIds, edgeIds) {
     }
   } finally { _graphThemeBusy = false; }
 }
-function paintLegendDots() {
-  const dark = graphDark();
-  const dots = legendEl.querySelectorAll('.legend-dot');
-  LEGEND.forEach((c, i) => {
-    const dot = dots[i];
-    if (!dot) return;
-    const fill = c.color, rim = c.border || c.color;
-    dot.style.background = dark ? darkInk(fill) : fill;
-    dot.style.borderColor = dark ? darkInk(rim) : rim;
-  });
-}
 function applyGraphTheme() {
   _applyGraphThemeTo(nodesDS.getIds(), edgesDS.getIds());
-  paintLegendDots();
   network.redraw();
 }
 // 밝은 값이 들어오는 길(표 오버라이드의 nodesDS.update · 표에서 붙인 노드와 선의 add)을 따라간다.
@@ -2449,14 +2447,11 @@ function pieInk(fill, border) {
   return SHARED_STAGES ? SHARED_STAGES.pieInk(fill, border) : fill;
 }
 
-/* 다크 모드(2026-11-21): 빈 칸은 흰색 대신 어두운 바탕색이고, 꽉 찬 원 위의 체크 · 막대도 그 색이다. 자국은 등급 색
-   그대로 — 어두운 빈 칸 위에서는 흰 ToDo 색도 보이므로 pieInk(흰색이면 테두리 색으로)를 거치지 않는다. 노드 색은
-   GRAPH_THEME 이 nodesDS 에 어두운 화면용으로 넣어 두었으므로 여기로 그 색이 들어온다. 밝은 화면은 예전과 같다. */
-const PIE_BLANK_DARK = '#1a1d21';   // theme.js --dk-bg
+/* 다크 모드도 밝은 화면과 같은 파이다(2026-12-01 사용자 지시 — 2026-11-21 의 어두운 빈 칸은 침침해서 진도가 잘 안 읽혔다).
+   빈 칸은 흰색, 자국은 등급 색. 초고의 반투명 색은 GRAPH_THEME 의 flatNodeColor 가 흰 바탕에 비친 색으로 굳혀 넣어 둔다. */
 function drawNodePie(ctx, cx, cy, R, p, color, border) {
-  const dark = !!(window.CFMS_THEME && window.CFMS_THEME.dark);
-  const ink = dark ? color : pieInk(color, border);
-  const blank = dark ? PIE_BLANK_DARK : '#ffffff';   // 빈 칸 · 꽉 찬 원 위의 체크와 막대
+  const ink = pieInk(color, border);
+  const blank = '#ffffff';   // 빈 칸 · 꽉 찬 원 위의 체크와 막대
   // 마지막에 두르는 등급 테두리의 색. 보통은 등급 색 그대로지만, 아래 ⛔ 가지에서
   // 원을 먹색으로 채우는 경우(ToDo)에는 흰 테두리가 먹색 원을 파고들므로 먹색으로 바꾼다.
   let ringColor = color;
@@ -2498,7 +2493,7 @@ function drawNodePie(ctx, cx, cy, R, p, color, border) {
     ctx.beginPath();
     ctx.moveTo(cx - 0.583 * R, cy);
     ctx.lineTo(cx + 0.583 * R, cy);
-    // 원이 언제나 꽉 차 있으므로 막대는 언제나 흰색이다(다크 모드에서는 어두운 바탕색).
+    // 원이 언제나 꽉 차 있으므로 막대는 언제나 흰색이다.
     ctx.strokeStyle = blank;
     ctx.lineWidth = 0.40 * R;
     ctx.stroke();
