@@ -131,6 +131,8 @@
   .jarrow{color:#b6bfcc;margin:0 3px}
   .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   tr.open .clamp{-webkit-line-clamp:unset;overflow:visible}
+  /* ToDo 칸 끝의 괄호 날짜(2026-12-03) — 글자색은 ToDo 와 같다. 날짜가 두 줄로 갈라지지 않게만 한다. */
+  .todo-date{white-space:nowrap;font-variant-numeric:tabular-nums}
   .legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:0 16px 26px;font-size:11.5px;color:var(--dim)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .empty{padding:22px;text-align:center;color:var(--dim)}
@@ -551,6 +553,29 @@ const 할일 = row => {
   return t === null || t === undefined ? row.gate : t;
 };
 
+/* ToDo 칸 끝의 괄호 날짜 (2026-12-03, 사용자 지시 — 「ToDo 칸에 최근 action date 를 괄호 안에. '심사 대기' 면 투고한 날짜」).
+   날짜는 「투고」 열 정렬이 쓰는 업적 날짜(행날짜) 그대로다 — upjuk 업적 행의 마지막 행동 날짜(투고 · 수정본 · 채택 · 교정쇄,
+   출판한 것은 게재일)라 「심사 대기 (투고일)」 · 「Rev1 판정 대기 (수정본 제출일)」이 된다. 붙이는 것은 투고 이후 단계뿐이다 —
+   초고 · 보류 · 미정 행의 업적 날짜는 계획일 가안(대개 2027년)이라 지나간 행동이 아니고, 오늘보다 뒤인 날짜도 붙이지 않는다.
+   ToDo 가 빈 칸(할 일 없음)이면 날짜도 없다. 검색 · 정렬은 ToDo 글만 본다(이 날짜는 화면과 툴팁에만 있다). */
+const 행동단계 = new Set(["submitted", "revision", "revision2", "accepted", "inprint", "published"]);
+function 할일날짜(row) {
+  if (!행동단계.has(row.stage)) return "";
+  const d = 행날짜(row);
+  const now = new Date();
+  if (!d || d > now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate()) return "";
+  const y = Math.floor(d / 10000), m = Math.floor(d / 100) % 100, day = d % 100;
+  if (!m) return String(y);                                   // 달 · 날이 빈 업적 행은 있는 데까지만
+  return day ? 날짜글(d) : `${y}-${String(m).padStart(2, "0")}`;
+}
+function 할일칸(row) {
+  const todo = 할일(row);
+  const 날짜 = todo && todo !== 빈값 ? 할일날짜(row) : "";
+  const 툴팁 = 날짜 ? `${todo} (${날짜})` : todo;
+  return `<div class="clamp" title="${esc(툴팁)}">${esc(todo)}`
+    + (날짜 ? ` <span class="todo-date">(${esc(날짜)})</span>` : "") + `</div>`;
+}
+
 function 행그리기(row) {
   const tr = document.createElement("tr");
   const stage = 단계정보(row.stage);
@@ -566,7 +591,7 @@ function 행그리기(row) {
     + `<td><span class="chip"><span class="dot" style="background:${QUALITY_COLORS[row.grade] || "var(--q-none)"}"></span>${esc(row.grade)}</span></td>`
     + `<td class="c-co">${공저자칸(row.coauthor)}</td>`
     + `<td><span class="journal" title="${esc(투고툴팁(row, stage))}">${파이칸(row, stage)}<span>${투고사슬(row)}</span></span></td>`
-    + `<td><div class="clamp" title="${esc(할일(row))}">${esc(할일(row))}</div></td>`
+    + `<td>${할일칸(row)}</td>`
     + `<td class="c-intro"><div class="clamp" title="${esc(row.intro)}">${esc(row.intro)}</div></td>`;
   // 긴 서술 두 열은 3줄에서 자른다. 줄을 누르면 그 행만 펼친다.
   // ↗·VS·투고 사이트 파이는 여기서 걸러 낸다 — 이 핸들러가 tbody 의 위임 핸들러보다 먼저 버블을 받으므로
