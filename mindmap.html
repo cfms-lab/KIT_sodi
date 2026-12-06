@@ -408,8 +408,8 @@ function applySubmissionPlan20260806(data){
   const compression=ensureNode('pftf_compression_submission',/PFTF_Compression/i,{
     title:'PFTF_Compression (우선 후보)',kind:'high',status:'draft',note:'실제 상완밴드 의복압 측정과 독립 3D 검증을 닫으면 정량 보정축으로 선행 투고.'
   });
-  const mold=ensureNode('pftf_mold_submission',/PFTF_Mold/i,{
-    title:'PFTF_Mold (대안)',kind:'medium',status:'draft',note:'solids4foam/OpenFOAM 독립 검증이 먼저 닫히면 Compression을 대체하는 정량 보정축.'
+  const mold=ensureNode('pftf_mold_submission',/PFTF_Mold|AnisoShrink/i,{
+    title:'AnisoShrink (대안)',kind:'medium',status:'draft',note:'solids4foam/OpenFOAM 독립 검증이 먼저 닫히면 Compression을 대체하는 정량 보정축.'
   });
   const pftf=ensureNode('pftf_framework_submission',/^#?\d*\.?\s*PFTF(?: framework)?$/i,{
     title:'#5 PFTF framework',kind:'medium',status:'draft',
@@ -515,7 +515,7 @@ function applyGraphMeta20260811(data){
     'n8t2x7d2':{b:'사출 금형 흐름으로 결함 적은 설계',p:'D:\\__SFTF_Projects(2026)\\SFTF_InjMold_dev'},
     'nokpy3z1':{b:'압박 의류의 압력을 방향별로 예측',p:'D:\\__PFTF_Projects(2026)\\PFTF_Compression_dev'},
     'n8q2k963':{b:'칩 열 배출 방향 찾아 과열 감소',p:'D:\\__SFTF_Projects(2026)\\SFTF_ThermalChip_dev'},
-    'pftf_mold_submission':{b:'금형 부품 수축량 예측해 오차 감소',p:'D:\\__PFTF_Projects(2026)\\PFTF_Mold_dev'},
+    'pftf_mold_submission':{b:'금형 부품 수축량 예측해 오차 감소',p:'D:\\__PFTF_Projects(2026)\\_PFTF_applications\\projects\\AnisoShrink_dev'},
     'nkytwti1':{b:'미분 가능한 지지 계산으로 설계 자동 개선',p:'D:\\__SFTF_Projects(2026)\\Tomo_DiffSupport_dev'},
     'nh2ivjs1':{b:'안 보이는 후보 걸러 3D 계산 절감',p:'D:\\__PFTF_Projects(2026)\\PFTF_VisCull_kDop_dev'},
     'n01wecm2':{b:'하수관망 흐름 방향으로 관망 해석',p:'D:\\__SFTF_Projects(2026)\\SFTF_SewerPOC_dev'},
@@ -577,7 +577,7 @@ function applyLinkFill20260820(data){
     'nd8ctbq4':                       {u:"https://github.com/cfms-lab/SFTF_PDNElectric_dev"},   // PDNElectric  ← SFTF_PDNElectric
     'n8q2k963':                       {u:"https://github.com/cfms-lab/SFTF_ThermalChip_dev"},   // ThermalChip  ← SFTF_ThermalChip
     'nca3mrq1':                       {u:"https://github.com/cfms-lab/SFTF_BatteryThermal_dev"},   // BatteryThermal  ← SFTF_BatteryThermal
-    'pftf_mold_submission':           {u:"https://github.com/cfms-lab/PFTF_Mold_dev"},   // PFTF_Mold  ← PFTF_Mold
+    'pftf_mold_submission':           {u:"https://github.com/cfms-lab/AnisoShrink_dev"},   // AnisoShrink  ← PFTF_Mold (2026-12-07 이름 변경)
     'n8t2x7d2':                       {u:"https://github.com/cfms-lab/SFTF_InjMold_dev"},   // InjectionMold  ← SFTF_InjMold
     'no1b3vw4':                       {u:"https://github.com/cfms-lab/SFTF_WarehouseAGV_dev"},   // WarehouseAGV  ← SFTF_WarehouseAGV
     'nbarkbz3':                       {u:"https://github.com/cfms-lab/SFTF_DataCenterTraffic_dev"},   // DataCenterTraffic  ← SFTF_DataCenterTraffic
