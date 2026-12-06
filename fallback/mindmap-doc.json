@@ -928,11 +928,11 @@
      "children": [
       {
        "id": "pftf_mold_submission",
-       "url": "https://github.com/cfms-lab/PFTF_Mold_dev",
+       "url": "https://github.com/cfms-lab/AnisoShrink_dev",
        "kind": "medium",
        "note": "solids4foam/OpenFOAM 독립 검증과 미분가능 melt-front 게이트가 닫혔다. Compression을 대체할 수 있는 정량 보정축.",
        "brief": "금형 부품 수축량 예측해 오차 감소",
-       "title": "PFTF_Mold",
+       "title": "AnisoShrink",
        "status": "draft",
        "children": [
         {
@@ -949,7 +949,7 @@
         }
        ],
        "collapsed": false,
-       "projectPath": "D:\\__PFTF_Projects(2026)\\_PFTF_applications\\projects\\PFTF_Mold_dev"
+       "projectPath": "D:\\__PFTF_Projects(2026)\\_PFTF_applications\\projects\\AnisoShrink_dev"
       }
      ],
      "collapsed": false

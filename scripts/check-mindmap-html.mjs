@@ -38,7 +38,7 @@ const expectedVaultGrades = {
   PFTF_DrapePrior_VisCull_kDop: ["gx_pftf_drapeprior_viscull_kdop", "none"],
   PFTF_FXShock: ["n28uhcb7", "medium"],
   PFTF_Inspection: ["n2jvi7n6", "low"],
-  PFTF_Mold: ["pftf_mold_submission", "medium"],
+  AnisoShrink: ["pftf_mold_submission", "medium"],
   PFTF_Radiotherapy: ["nece2i15", "low"],
   PFTF_RainNowcast: ["nj8l68c8", "low"],
   PFTF_Solar: ["n9udaty3", "low"],

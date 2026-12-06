@@ -215,7 +215,7 @@ if (nodes.some((node) => node.id === "PFTF_AsymTensor") || edges.some((edge) => 
   throw new Error("PFTF_AsymTensor is back on the graph — retired on 2026-11-01 (renamed to PFTF_OrientCert)");
 }
 // 2026-09-10: graph.html 의 POS + CURATED_POSITIONS 병합 결과 전체를 그대로 적는다.
-const expectedPositions = {"Tomo_SFTF":{"x":760,"y":190},"Tomo_SFTFSoft":{"x":480,"y":60},"SFTF_Clustering":{"x":460,"y":320},"PFTF":{"x":760,"y":380},"PartialCost":{"x":480,"y":460},"SFTF_Composite":{"x":760,"y":650},"SFTF_InjMold":{"x":910,"y":0},"PFTF_Mold":{"x":1010,"y":100},"PFTF_Compression":{"x":280,"y":710},"Tomo_DFSVR":{"x":150,"y":60},"PFTF_VisCull_kDop":{"x":40,"y":250},"SFTF_SewerPOC":{"x":1060,"y":560},"SFTFSoft_GNN":{"x":260,"y":190},"SFTF_DrapePrior":{"x":-220,"y":680},"PFTF_OrientCert":{"x":600,"y":650},"PFTF_DrapePrior_VisCull_kDop":{"x":-270,"y":540},"PFTF_GFiberCT":{"x":600,"y":850},"SFTF_QEM":{"x":470,"y":190},"SFTF_DynamicTargetSearch":{"x":270,"y":500},"DFSVR_VisCull":{"x":-80,"y":-150},"SFTFSoft_GNN_DFSVR":{"x":-80,"y":60},"SFTF_ActiveOverprint":{"x":40,"y":430},"SFTF_DrapeOverprint":{"x":100,"y":630},"ColdOndol":{"x":1230,"y":460},"ColdOndol_Positioning":{"x":1050,"y":360},"cfmsCIPC":{"x":-110,"y":920},"TSE_SEM1_Bezier":{"x":940,"y":650},"TSE_SEM2_Tensor":{"x":940,"y":850},"TSE_SEM3_AutoTune":{"x":940,"y":1110},"SFTF_HeatMethod":{"x":760,"y":850},"cfmsPINNDrape":{"x":-140,"y":1130},"cfmsDrape":{"x":-380,"y":1000},"cfmsMiindo":{"x":-170,"y":800},"SFTFSoft_DFSVR":{"x":160,"y":-150},"SFTF_UrbanTraffic":{"x":1230,"y":240},"cfmsAutoSew":{"x":460,"y":1280},"cfmsAutoPlace_IJCST":{"x":170,"y":1280},"cfmsAutoPlace_JCDE":{"x":-140,"y":1350},"cfmsDrapeSCAN":{"x":360,"y":980},"cfmsDrapeInverse":{"x":220,"y":840},"SFTF_Holonomy":{"x":760,"y":1050},"cfmsHipDetect":{"x":460,"y":1090},"cfmsDispersityKNN":{"x":600,"y":1050},"TSE_TomoSh4":{"x":460,"y":650},"TSE_TomoSh5":{"x":450,"y":850},"Jeon_DLPOrient":{"x":710,"y":-80},"cfmsDispersityProp":{"x":950,"y":1220},"cfmsHMDispersity":{"x":670,"y":1270},"dynamicDispersity":{"x":600,"y":1370},"cfmsAnatomy":{"x":-330,"y":810},"cfmsAutoGrading":{"x":70,"y":1430},"cfmsSXJacobian":{"x":-820,"y":1080}};
+const expectedPositions = {"Tomo_SFTF":{"x":760,"y":190},"Tomo_SFTFSoft":{"x":480,"y":60},"SFTF_Clustering":{"x":460,"y":320},"PFTF":{"x":760,"y":380},"PartialCost":{"x":480,"y":460},"SFTF_Composite":{"x":760,"y":650},"SFTF_InjMold":{"x":910,"y":0},"AnisoShrink":{"x":1010,"y":100},"PFTF_Compression":{"x":280,"y":710},"Tomo_DFSVR":{"x":150,"y":60},"PFTF_VisCull_kDop":{"x":40,"y":250},"SFTF_SewerPOC":{"x":1060,"y":560},"SFTFSoft_GNN":{"x":260,"y":190},"SFTF_DrapePrior":{"x":-220,"y":680},"PFTF_OrientCert":{"x":600,"y":650},"PFTF_DrapePrior_VisCull_kDop":{"x":-270,"y":540},"PFTF_GFiberCT":{"x":600,"y":850},"SFTF_QEM":{"x":470,"y":190},"SFTF_DynamicTargetSearch":{"x":270,"y":500},"DFSVR_VisCull":{"x":-80,"y":-150},"SFTFSoft_GNN_DFSVR":{"x":-80,"y":60},"SFTF_ActiveOverprint":{"x":40,"y":430},"SFTF_DrapeOverprint":{"x":100,"y":630},"ColdOndol":{"x":1230,"y":460},"ColdOndol_Positioning":{"x":1050,"y":360},"cfmsCIPC":{"x":-110,"y":920},"TSE_SEM1_Bezier":{"x":940,"y":650},"TSE_SEM2_Tensor":{"x":940,"y":850},"TSE_SEM3_AutoTune":{"x":940,"y":1110},"SFTF_HeatMethod":{"x":760,"y":850},"cfmsPINNDrape":{"x":-140,"y":1130},"cfmsDrape":{"x":-380,"y":1000},"cfmsMiindo":{"x":-170,"y":800},"SFTFSoft_DFSVR":{"x":160,"y":-150},"SFTF_UrbanTraffic":{"x":1230,"y":240},"cfmsAutoSew":{"x":460,"y":1280},"cfmsAutoPlace_IJCST":{"x":170,"y":1280},"cfmsAutoPlace_JCDE":{"x":-140,"y":1350},"cfmsDrapeSCAN":{"x":360,"y":980},"cfmsDrapeInverse":{"x":220,"y":840},"SFTF_Holonomy":{"x":760,"y":1050},"cfmsHipDetect":{"x":460,"y":1090},"cfmsDispersityKNN":{"x":600,"y":1050},"TSE_TomoSh4":{"x":460,"y":650},"TSE_TomoSh5":{"x":450,"y":850},"Jeon_DLPOrient":{"x":710,"y":-80},"cfmsDispersityProp":{"x":950,"y":1220},"cfmsHMDispersity":{"x":670,"y":1270},"dynamicDispersity":{"x":600,"y":1370},"cfmsAnatomy":{"x":-330,"y":810},"cfmsAutoGrading":{"x":70,"y":1430},"cfmsSXJacobian":{"x":-820,"y":1080}};
 const hyperedges = readJsonConstant("hyperedges", "[");
 const curatedHyperedgeMembers = readJsonConstant("CURATED_HYPEREDGE_MEMBERS", "{");
 for (const [label, nodeIds] of Object.entries(curatedHyperedgeMembers)) {
@@ -293,7 +293,7 @@ const expectedHulls = {
   "전석진 교수님": ["Jeon_DLPOrient"],
   // 2026-09-20: 세울 때는 후보 예외였으나 같은 날 볼트가 coauthors: [방대석] 으로
   // 확정했다. 둘을 묶는 실질 축은 금형(사출 성형 설계 · 수축 보정)이다.
-  "방대석 교수님": ["PFTF_Mold", "SFTF_InjMold"],
+  "방대석 교수님": ["AnisoShrink", "SFTF_InjMold"],
 };
 
 if (duplicateIds || danglingEdges.length || missingPositions.length || danglingHyperedges.length) {
@@ -392,7 +392,7 @@ const expectedSubmitDependencyEdges = [
   // 2026-11-15 투고 순서 재편(볼트 2026-11-15 투고순서 점검 노트, 사용자 「점선도 더한다」): 형제 간격 셋.
   ["PartialCost", "SFTF_QEM", "4~6주 뒤"],
   ["SFTFSoft_GNN", "Tomo_DFSVR", "4~6주 뒤"],
-  ["SFTF_InjMold", "PFTF_Mold", "2~4주 뒤"],
+  ["SFTF_InjMold", "AnisoShrink", "2~4주 뒤"],
 ];
 for (const [from, to, label] of expectedSubmitDependencyEdges) {
   const matches = shownEdges.filter((edge) => edge.from === from && edge.to === to);
