@@ -279,7 +279,7 @@ POS = {
     # 2026-09-20: 방대석 교수님 훌을 세우면서 PFTF_Mold 가 그래프에 처음 들어왔다.
     # SFTF_InjMold 와 같은 왼쪽 끝 열(x=-360), 한 칸 위인 y=190 행이다 — 그 행은
     # SFTFSoft_GNN_DFSVR·SFTF_QEM·Tomo_SFTF 가 쓰는 줄이라 격자에 맞는다.
-    "PFTF_Mold": (1010, 100),
+    "AnisoShrink": (1010, 100),
     "PFTF_Compression": (280, 710),
     "Tomo_DFSVR": (150, 60),
     "PFTF_VisCull_kDop": (40, 250),
@@ -660,7 +660,7 @@ HYPEREDGES = [
     # 그래서 SFTF_InjMold 를 3D프린팅 훌에서 뺀 사유(적층이 아니다)와 어긋나지 않는다.
     {"label": "방대석 교수님",
      "kind": "coauthor",
-     "nodes": ["PFTF_Mold", "SFTF_InjMold"],
+     "nodes": ["AnisoShrink", "SFTF_InjMold"],
      "fill": "#d9cdb4", "color": "#a89470", "labelColor": "#6e5a35",
      "fillAlpha": 1.0, "strokeAlpha": 0.80, "labelAlpha": 0.95,
      "lineWidth": 2.5, "dash": [8, 5], "scale": 1.10},
@@ -698,7 +698,7 @@ QUALITY_ROWS = [
     # 2026-10-24 신설(사용자): PFTF_AsymTensor 의 2편. 등급은 부모 노트의 中 을 이어받았다(트랙 노드 관례 — TSE_TomoSh5 와 같다).
     ("PFTF_OrientCert", "PFTF_OrientCert", "중", "옛 PFTF_AsymTensor 노트의 통합편(2026-10-24 2편으로 신설 → 2026-11-01 1편 병합·노트 개명) — 구면 분기한정으로 비볼록 부품 배향 점수의 전역 최솟값을 인증한다. 153 메쉬 패널 306 실행 중 299 가 30분 안에 점수 척도의 1e-6 으로 닫혔고, 조밀 표본은 닫힌 146 메쉬 중 144 에서 인증 최솟값 위였다. Computer-Aided Design 예정, 저자 박명진·은종현·설인환*(2026-11-01 확정; 10-24 에는 단독), 이중 익명 — 2·3절 초안"),
     ("PFTF_Compression", "PFTF_Compression", "중", "역설계·orthotropic contact·friction·held-out 원고; 임상 cohort 잔여"),
-    ("PFTF_Mold", "PFTF_Mold", "중", "IBOF 통일·사독 1차 대응 완료. melt-front 완화를 구현해 수반 경사를 1.0e-8 로 검증. held-out 은 사독 지적에 따라 '크기 전이 시험'으로 축소했다(옛 '일반화 0%' 는 철회). 투고 저널 미정"),
+    ("AnisoShrink", "AnisoShrink", "중", "IBOF 통일·사독 1차 대응 완료. melt-front 완화를 구현해 수반 경사를 1.0e-8 로 검증. held-out 은 사독 지적에 따라 '크기 전이 시험'으로 축소했다(옛 '일반화 0%' 는 철회). 투고 저널 미정"),
     ("PFTF_FXShock", "PFTF_FXShock", "중", "frozen/event holdout/falsification; n=8·실제 시장/인과 근거 제한"),
     ("PFTF_VisCull_kDop", "PFTF_VisCull_kDop", "중", "G1–G22 검증선·원고 2편(en/kr); 음성 timing 결과가 2번째 CPU 모델에서 복제(사전등록 R0–R3 통과); GPU contact 미구현"),
     ("SFTF_ThermalChip", "SFTF_ThermalChip", "중", "재현 가능한 PoC 한·영 원고·그림; 외부 칩/열해석 검증 부족"),
@@ -855,7 +855,7 @@ INTRODUCTIONS = {
     "SFTF_InjMold": "사출 금형에서 재료가 흐르는 방향을 보고 결함이 적은 설계를 고르는 방법이다.",
     "PFTF_Compression": "압박 의류가 몸을 누르는 정도를 방향별로 예측해 설계를 돕는다.",
     "SFTF_ThermalChip": "칩 안의 열이 잘 빠져나가는 방향을 찾아 과열을 줄이는 방법이다.",
-    "PFTF_Mold": "금형으로 만든 부품이 식으며 줄어드는 양을 예측해 치수 오차를 줄인다.",
+    "AnisoShrink": "금형으로 만든 부품이 식으며 줄어드는 양을 예측해 치수 오차를 줄인다.",
     "Tomo_DiffSupport": "지지 구조 계산을 미분 가능하게 만들어 설계 점수를 자동으로 개선하는 연구다.",
     "PFTF_VisCull_kDop": "보이지 않거나 충돌하지 않을 가능성이 큰 후보를 먼저 걸러 3D 계산을 줄이는 방법이다.",
     "SFTF_SewerPOC": "하수관망에서 물이 흐르는 방향을 이용해 관망 해석을 빠르게 시험하는 응용이다.",
@@ -1548,7 +1548,7 @@ if preserve_extended_quality:
         # 전부 충족), 볼트 노트에는 bottleneck 필드 자체가 없다. 없는 것을 없다고 두는 편이
         # 끝난 일을 막힌 일로 보이게 두는 것보다 낫다.
         remove=("TSE_SEM", "TSE_SEM_Bezier", "TSE_SEM_Tensor", "TSE_SEM_AutoTune",
-                "PFTF_ResearchOptimize", "PFTF_Mold"),
+                "PFTF_ResearchOptimize", "AnisoShrink"),
     )
     s = _update_json_object_constant(
         s,
@@ -1890,7 +1890,7 @@ PARTIALCOST_NODE = {
     "file_type": "concept",
     "degree": 1,
     "_intro": INTRODUCTIONS["PartialCost"],
-    "_project_path": PROJECT_PATHS.get("PartialCost", r"D:\__PFTF_Projects(2026)\PFTF_dev"),
+    "_project_path": PROJECT_PATHS.get("PartialCost", r"D:\__PFTF_Projects(2026)\PFTF_PartialCost_dev"),
 }
 
 
@@ -1976,22 +1976,24 @@ HMD_DISPERSITY_NODE = {
 # stage draft 는 둘 다 볼트 값이고, 색·community 는 quality_lookup 이 QUALITY_ROWS 의
 # 「중」으로 덮어쓰므로 여기 적은 값은 씨앗일 뿐이다. 단계(draft)는 NOTE_STAGES 가 볼트에서
 # 읽어 온다. 볼트 status 는 archived 지만 원고는 살아 있다(사독 2차 대응까지 끝났다).
+# 2026-12-07: 노트 · 폴더 · 리포가 PFTF_Mold 에서 AnisoShrink 로 개명됐다. graph.html 은 같은 날
+# 직접 고쳤고(id 까지), 이 정의도 따라 바꿔 재생성이 옛 이름을 되살리지 않게 한다.
 PFTF_MOLD_NODE = {
-    "id": "PFTF_Mold",
-    "label": "PFTF_Mold",
+    "id": "AnisoShrink",
+    "label": "AnisoShrink",
     "color": {"background": "#f28e2b", "border": "#f28e2b",
                "highlight": {"background": "#f28e2b", "border": "#f28e2b"}},
     "size": 13.7,
     "font": {"size": 13, "color": "#333333", "bold": False},
-    "title": "PFTF_Mold — 중: 비등방 수축 보정과 금형 조건 탐색. IBOF 통일·사독 1차 대응 완료, 투고 저널 미정",
+    "title": "AnisoShrink — 중: 비등방 수축 보정과 금형 조건 탐색. IBOF 통일·사독 1차 대응 완료, 투고 저널 미정",
     "community": 2,
     "community_name": "중",
-    "source_file": "PFTF_Mold.md",
+    "source_file": "AnisoShrink.md",
     "file_type": "concept",
     "degree": 0,
-    "_intro": INTRODUCTIONS["PFTF_Mold"],
+    "_intro": INTRODUCTIONS["AnisoShrink"],
     "_project_path": PROJECT_PATHS.get(
-        "PFTF_Mold", r"D:\__PFTF_Projects(2026)\_PFTF_applications\projects\PFTF_Mold_dev"),
+        "AnisoShrink", r"D:\__PFTF_Projects(2026)\_PFTF_applications\projects\AnisoShrink_dev"),
 }
 
 # 2026-07-30: mindmap Paper quality 기준 상으로 동기화. 원고 2편+설명서가 있고
@@ -2604,7 +2606,7 @@ JEON_GOAL_EDGES = [
 # SFTF_InjMold·SFTF_Composite 도 있지만, 한 노드에 부모 하나씩만 긋는다.
 MOLD_GOAL_EDGES = [
     _autoplace_goal_edge(
-        "PFTF", "PFTF_Mold", "수축 보정",
+        "PFTF", "AnisoShrink", "수축 보정",
         "방향 텐서의 Rayleigh 축약으로 이방성 수축을 통일하고, cavity 를 사전 변형하는 "
         "역문제로 물리 cut-and-try 반복을 계산 반복으로 대체한다",
         "확장",
@@ -2623,7 +2625,7 @@ MOLD_GOAL_EDGES = [
 CHO_GOAL_EDGES = [
     {
         **_autoplace_goal_edge(
-            "PFTF_Mold", "Cho_MoldWarpDIC", "휨 실측 대조",
+            "AnisoShrink", "Cho_MoldWarpDIC", "휨 실측 대조",
             "금형 온도별 휨 예측(자작 사슬·Moldflow)을 DIC 로 잰 실물 변형장에 처음으로 대고 잰다",
             "정확도",
         ),
@@ -2762,8 +2764,8 @@ SUBMIT_DEPENDENCY_EDGES = [
         "DFSVR 은 넷 중 마지막으로 SFTFSoft_GNN 투고 4~6주 뒤에 낸다. JCDE 에는 SFTF_InjMold 와 이 편 중 먼저 준비된 편이 먼저 간다(Tomo_DFSVR.md next_gate, 2026-11-15 사용자 승인)",
     ),
     _submit_dependency_edge(
-        "SFTF_InjMold", "PFTF_Mold", "2~4주 뒤",
-        "Mold 는 InjMold 와 같은 날이 아니라 그 2~4주 뒤에 낸다 — 옛 「함께 나간다」를 대신한다(PFTF_Mold.md next_gate, 2026-11-15 사용자 승인)",
+        "SFTF_InjMold", "AnisoShrink", "2~4주 뒤",
+        "Mold 는 InjMold 와 같은 날이 아니라 그 2~4주 뒤에 낸다 — 옛 「함께 나간다」를 대신한다(AnisoShrink.md next_gate, 2026-11-15 사용자 승인)",
     ),
 ]
 

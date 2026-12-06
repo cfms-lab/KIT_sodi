@@ -510,7 +510,7 @@ function applyGraphMeta20260811(data){
     'sftf':{b:'가장 안정적인 3D 출력 방향 찾기',p:'D:\\__SFTF_Projects(2026)\\Tomo_SFTF_dev'},
     'ny0tqz74':{b:'부드러운 점수로 최적 출력 방향 탐색',p:'D:\\__SFTF_Projects(2026)\\Tomo_SFTFSoft_dev'},
     'tomo_sftf':{b:'면을 묶어 지지 구조 빠르게 분석',p:'D:\\__SFTF_Projects(2026)\\Tomo_SFTFCluster_dev'},
-    'n0llvuh1':{b:'방향 정보를 행렬로 정리한 일반 이론',p:'D:\\__PFTF_Projects(2026)\\PFTF_dev'},
+    'n0llvuh1':{b:'방향 정보를 행렬로 정리한 일반 이론',p:'D:\\__PFTF_Projects(2026)\\PFTF_PartialCost_dev'},   // 2026-12-07 PFTF_dev → PFTF_PartialCost_dev 개명
     'nxt5kwi1':{b:'복합재 섬유 방향 고려한 제작 방향',p:'D:\\__SFTF_Projects(2026)\\SFTF_Composite_dev'},
     'n8t2x7d2':{b:'사출 금형 흐름으로 결함 적은 설계',p:'D:\\__SFTF_Projects(2026)\\SFTF_InjMold_dev'},
     'nokpy3z1':{b:'압박 의류의 압력을 방향별로 예측',p:'D:\\__PFTF_Projects(2026)\\PFTF_Compression_dev'},
@@ -547,7 +547,7 @@ function applyGraphMeta20260811(data){
     'gx_pftf_cnc':{b:'CNC 가공 가능한 방향 선택',p:'D:\\__PFTF_Projects(2026)\\PFTF_CNC_dev'},
     'gx_pftf_assetshock':{b:'경제 충격의 자산별 위험 비교',p:'D:\\__PFTF_Projects(2026)\\PFTF_AssetShock_dev'},
     'gx_pftf_drapeprior_viscull_kdop':{b:'드레이프 예측과 충돌 필터 결합 가속',p:'D:\\__PFTF_Projects(2026)\\PFTF_DrapePrior_VisCull_kDop_dev'},
-    'cfmsdrape':{p:'D:\\__VSCode_Projects\\cfmsMiindo_dev'}   // 'cfms미인도' — VSCODE 폴더 열기 버튼용 경로
+    'cfmsdrape':{p:'D:\\__VSCode_Projects\\cfmsMiindo_drape_improve_dev'}   // 'cfms미인도' — VSCODE 폴더 열기 버튼용 경로 (2026-12-07 cfmsMiindo_dev 가 갈라져 모노레포는 cfmsMiindo_drape_improve_dev)
   };
   let changed=false;
   Object.keys(META).forEach(id=>{
@@ -570,10 +570,10 @@ function applyLinkFill20260820(data){
   if(data.linkFillVersion===LINK_FILL_VERSION) return false;
   const root=data.root;
   const FILL={
-    'pftf_submission_lane_20260806':{u:"https://github.com/cfms-lab/PFTF_dev",p:"D:\\__PFTF_Projects(2026)\\PFTF_dev"},   // PFTF (투고경로 노드)  ← PFTF
+    'pftf_submission_lane_20260806':{u:"https://github.com/cfms-lab/PFTF_PartialCost_dev",p:"D:\\__PFTF_Projects(2026)\\PFTF_PartialCost_dev"},   // PFTF (투고경로 노드)  ← PFTF (2026-12-07 PFTF_dev → PFTF_PartialCost_dev 개명)
     'nowmyrt1':                       {p:"D:\\__SFTF_Projects(2026)\\Tomo_Shell2026-dev"},   // Tomo_Shell2026의 draft2/3  ← Tomo_Shell2026
     'nc593kj6':                       {p:"D:\\__KIT_projects\\cfmsDispersityKNN_Dev"},   // cfmsDispersityKNN  ← cfmsDispersityKNN (2026-09-24 개명, 옛 cfmsDispersity)
-    'nro5uca3':                       {p:"D:\\__SFTF_Projects(2026)\\SFTF_HeatMethod_dev"},   // SFTF_HeatMethod  ← SFTF_HeatMethod
+    'nro5uca3':                       {p:"D:\\__SFTF_Projects(2026)\\SFTF_Holonomy_dev"},   // SFTF_HeatMethod  ← SFTF_HeatMethod (2026-12-07 폴더 SFTF_HeatMethod_dev → SFTF_Holonomy_dev 개명)
     'nd8ctbq4':                       {u:"https://github.com/cfms-lab/SFTF_PDNElectric_dev"},   // PDNElectric  ← SFTF_PDNElectric
     'n8q2k963':                       {u:"https://github.com/cfms-lab/SFTF_ThermalChip_dev"},   // ThermalChip  ← SFTF_ThermalChip
     'nca3mrq1':                       {u:"https://github.com/cfms-lab/SFTF_BatteryThermal_dev"},   // BatteryThermal  ← SFTF_BatteryThermal
@@ -584,7 +584,7 @@ function applyLinkFill20260820(data){
     'sftf':                           {u:"https://github.com/cfms-lab/Tomo_SFTF_dev"},   // #1 Tomo_SFTF  ← Tomo_SFTF
     'nh2ivjs1':                       {u:"https://github.com/cfms-lab/PFTF_VisCull_kDop_dev"},   // PFTF_VisCull_kDop  ← PFTF_VisCull_kDop
     'gx_pftf_drapeprior_viscull_kdop':{u:"https://github.com/cfms-lab/PFTF_DrapePrior_VisCull_kDop_dev"},   // PFTF_DrapePrior_VisCull_kDop  ← PFTF_DrapePrior_VisCull_kDop
-    'n0llvuh1':                       {u:"https://github.com/cfms-lab/PFTF_dev"},   // PFTF framework  ← PFTF
+    'n0llvuh1':                       {u:"https://github.com/cfms-lab/PFTF_PartialCost_dev"},   // PFTF framework  ← PFTF (2026-12-07 PFTF_dev → PFTF_PartialCost_dev 개명)
     'n1krev41':                       {u:"https://github.com/cfms-lab/PFTF_Assembly_dev"},   // PFTF_Assembly  ← PFTF_Assembly
     'n28uhcb7':                       {u:"https://github.com/cfms-lab/PFTF_FXShock_dev"},   // PFTF_FXShock  ← PFTF_FXShock
     'n9udaty3':                       {u:"https://github.com/cfms-lab/PFTF_Solar_dev"},   // PFTF_Solar  ← PFTF_Solar
