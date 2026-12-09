@@ -151,10 +151,11 @@ if (!/window\.cfmsTodoReady\.then\(ok => \{ if \(ok && ROWS\.length\) 그리기\
 const banFn = publisher.match(/function 공개금지\(text\) \{[\s\S]*?\n\}/);
 if (!banFn) throw new Error("publish-portfolio.mjs lost 공개금지()");
 const ban = runInNewContext(`${banFn[0]}; 공개금지`, {});
-for (const bad of ["리젝", "Desk", "심사위원", "Reviewer", "a@example.org", "https://example.org/x", "submission-details", "\uC0B4\uB77C\uBBF8 점검"]) {   // 전략 낱말은 공개 파일에 글자로 쓰지 않는다
+for (const bad of ["리젝", "Desk", "심사위원", "Reviewer", "Reviewer 2 asks for more tests", "Awaiting Reviewer Assignment · reviewer comments", "a@example.org", "https://example.org/x", "submission-details", "\uC0B4\uB77C\uBBF8 점검"]) {   // 전략 낱말은 공개 파일에 글자로 쓰지 않는다
   if (!ban(bad)) throw new Error(`공개금지() let a private phrase through: ${bad}`);
 }
-for (const fine of ["Rev2 판정 대기", "공저자 회신 대기 · 2027년 투고", "심사 대기", "본문 4천 단어로 · 커버레터", ""]) {
+for (const fine of ["Rev2 판정 대기", "공저자 회신 대기 · 2027년 투고", "심사 대기", "본문 4천 단어로 · 커버레터", "",
+                    "Awaiting Reviewer Assignment", "Awaiting EIC", "Under review", "Out for Review", "Editor Assignment Pending"]) {   // 포털 상태 이름은 공개해도 된다(2026-12-09)
   if (ban(fine)) throw new Error(`공개금지() blocked a public line: ${fine}`);
 }
 if (!/const leak = 공개금지\(todo\);/.test(publisher)) throw new Error("publish-portfolio.mjs must run 공개금지() on every ToDo line");

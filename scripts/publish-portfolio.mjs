@@ -531,7 +531,10 @@ export function buildRows(vaultRoot) {
    원고별 주소)이 섞이면 발행을 멈춘다 — 볼트 노트에 있을 때는 괜찮던 말도 여기서는 공개가 된다.
    전략 낱말은 이 공개 저장소에도 글자로 쓰지 않으려고 \u 이스케이프로 적었다. */
 function 공개금지(text) {
-  const hit = String(text).match(/리젝|reject|desk|\uC0B4\uB77C\uBBF8|심사위원|심사자|reviewer|referee|submission-details|@|https?:\/\//i);
+  // 저널 포털의 상태 이름은 심사 경위가 아니다 — 「Awaiting Reviewer Assignment」(2026-12-09 사용자 지시) 같은 표준 상태만
+  // 지운 뒤 검사한다. 「Reviewer 2 …」 같은 의견 문장이나 낱말 하나는 그대로 막힌다.
+  const 상태빼기 = String(text).replace(/\bAwaiting Reviewer (?:Assignment|Selection|Invitation|Scores)\b|\bReviewers? (?:Assigned|Invited)\b/gi, "");
+  const hit = 상태빼기.match(/리젝|reject|desk|\uC0B4\uB77C\uBBF8|심사위원|심사자|reviewer|referee|submission-details|@|https?:\/\//i);
   return hit ? hit[0] : null;
 }
 
