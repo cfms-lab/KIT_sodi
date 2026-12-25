@@ -132,6 +132,30 @@ const expect = (got, want, what) => {
   expect(await t.window.cfmsTodoReady, false, "cfmsTodoReady with no table, no cache, no fallback");
   expect(t.window.cfmsTodo("PFTF_Mold"), null, "nothing known without table, cache or fallback");
 }
+{
+  // 마감 세기(2026-12-25~) — 볼트 줄의 「D-YYYY-MM-DD」를 오늘 기준 「D-N」 · 「D-day」 · 「D+N」으로, 원문은 cfmsTodoRaw 로.
+  const ymd = (n) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const t = load({ rows: [
+    { id: "Due_Later", todo: `Revision needed(D-${ymd(83)})` },
+    { id: "Due_Today", todo: `Revision needed(D-${ymd(0)})` },
+    { id: "Due_Past", todo: `Revision needed(D-${ymd(-3)})` },
+    { id: "No_Due", todo: "D-2 원고 정리" },
+  ] });
+  await t.window.cfmsTodoReady;
+  expect(t.window.cfmsTodo("Due_Later"), "Revision needed(D-83)", "deadline 83 days ahead");
+  expect(t.window.cfmsTodo("due_today"), "Revision needed(D-day)", "deadline today (normalized lookup)");
+  expect(t.window.cfmsTodo("Due_Past"), "Revision needed(D+3)", "deadline passed 3 days ago");
+  expect(t.window.cfmsTodo("No_Due"), "D-2 원고 정리", "text without a full date stays as it is");
+  expect(t.window.cfmsTodoRaw("Due_Later"), `Revision needed(D-${ymd(83)})`, "raw line keeps the date");
+  expect(t.window.cfmsTodo("unknown_project"), null, "unknown id still null with the deadline converter");
+}
+if (!/\.todo-due\{color:/.test(portfolio) || !/html\[data-theme="dark"\] \.todo-due\{color:/.test(portfolio) || !/todo-due/.test(portfolio.match(/function 할일칸\(row\) \{[\s\S]*?\n\}/)?.[0] || "")) {
+  throw new Error("portfolio.html must paint deadline ToDo lines red (.todo-due, light and dark) in 할일칸()");
+}
 
 // ③ 두 화면.
 for (const [name, html] of [["graph.html", graph], ["portfolio.html", portfolio]]) {

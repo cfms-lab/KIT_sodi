@@ -44,7 +44,7 @@
 
   /* 조회기.  **없으면 null** 이다 — 빈 문자열("")은 「할 일 없음」이라는 뜻이라
      호출부가 옛 문장으로 떨어지면 안 된다.  그래서 「모름」과 「빈 칸」을 구분한다. */
-  window.cfmsTodo = function (...ids) {
+  function lookup(ids) {
     if (!known) return null;
     for (const id of ids) {
       if (!id) continue;
@@ -53,7 +53,24 @@
       if (k && Object.prototype.hasOwnProperty.call(BY_NORM, k)) return BY_NORM[k];
     }
     return null;
-  };
+  }
+
+  /* 마감 세기 (2026-12-25, 사용자 지시 — 「Revision needed(D-83)」처럼 남은 날을 보이게).
+     볼트 줄에는 기한을 「D-2027-03-17」 꼴로 적고, 화면은 보는 사람의 오늘 날짜로 「D-82」(남음) ·
+     「D-day」(당일) · 「D+3」(지남)으로 바꿔 보인다. 날짜를 적어 두므로 줄을 매일 고칠 필요가 없다.
+     cfmsTodoRaw 는 바꾸기 전 원문이다(기한 날짜를 툴팁에 쓸 때). */
+  const DUE = /\bD-(\d{4})-(\d{2})-(\d{2})\b/g;
+  function dday(text) {
+    if (!text) return text;
+    return text.replace(DUE, (m, y, mo, d) => {
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const n = Math.round((Date.UTC(+y, +mo - 1, +d) - today) / 86400000);
+      return n > 0 ? "D-" + n : n === 0 ? "D-day" : "D+" + (-n);
+    });
+  }
+  window.cfmsTodoRaw = (...ids) => lookup(ids);
+  window.cfmsTodo = (...ids) => dday(lookup(ids));
 
   /* 쿠키 · 사이트 데이터가 막힌 브라우저에서는 localStorage 접근 자체가 예외를 던진다 — 전부 감싼다. */
   const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };

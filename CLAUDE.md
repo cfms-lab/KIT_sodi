@@ -62,6 +62,8 @@ SFTF 7편 지도(볼트 노트 + artifact)의 파이는 표를 못 읽으므로 
 Supabase `todo_lines` 로 올리고, `todo.js` 는 그 표를 받아 오는 로더다 — todo.js 를 고치거나 커밋할 일은 없다.
 표는 **anon 읽기**라 발행기 `공개금지()` 가 리젝 · 심사 경위 · 이메일 · 주소 같은 낱말을 막는다. 키는 노트 · 트랙 이름
 (research_outputs 노드 행 id 와 다르다 — TSE_SEM 트랙 · TSE_TomoSh4/5).
+기한을 세어 보이려면 줄에 `D-YYYY-MM-DD` 를 적는다(2026-12-25~, 예 `Revision needed(D-2027-03-17)`) — `todo.js` 가 보는 날 기준
+`D-N` · `D-day` · `D+N` 으로 바꾸고, portfolio 는 그 줄을 빨간색으로 칠하며 괄호 날짜를 붙이지 않는다. 줄을 매일 고칠 필요가 없다.
 
 ## 새 노드 — 노트의 node_parent
 

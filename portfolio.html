@@ -133,6 +133,9 @@
   tr.open .clamp{-webkit-line-clamp:unset;overflow:visible}
   /* ToDo 칸 끝의 괄호 날짜(2026-12-03) — 글자색은 ToDo 와 같다. 날짜가 두 줄로 갈라지지 않게만 한다. */
   .todo-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+  /* 기한이 걸린 ToDo(2026-12-25, 사용자 지시 — 「Revision needed(D-83)」을 빨간색으로, 잊지 않게). 볼트 줄의 「D-YYYY-MM-DD」를
+     todo.js 가 보는 날 기준 「D-N」 · 「D-day」 · 「D+N」으로 바꾼 줄이다. */
+  .todo-due{color:#a51a1a;font-weight:700}   /* 흰 바탕 7.6:1 · 줄 hover 7.3:1 */
   .legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:0 16px 26px;font-size:11.5px;color:var(--dim)}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .empty{padding:22px;text-align:center;color:var(--dim)}
@@ -188,6 +191,7 @@
   html[data-theme="dark"] .jarrow{color:var(--dk-faint)}
   html[data-theme="dark"] .site-link:hover{box-shadow:0 0 0 2px #4d79b3}
   html[data-theme="dark"] .site-link:focus-visible{outline-color:var(--dk-link)}
+  html[data-theme="dark"] .todo-due{color:#ffa39b}   /* 어두운 바탕 7.9:1 · 줄 hover 7.0:1 (--dk-red 는 6.3:1 이라 한 단계 밝게) */
   html[data-theme="dark"] .toast{background:#3b424b;color:var(--dk-strong);border:1px solid var(--dk-border);box-shadow:var(--dk-shadow)}
 </style>
 <!-- 저자 관점의 ToDo 한 줄. 이 파일이 DB 값보다 먼저다 (2026-09-21). -->
@@ -568,11 +572,17 @@ function 할일날짜(row) {
   if (!m) return String(y);                                   // 달 · 날이 빈 업적 행은 있는 데까지만
   return day ? 날짜글(d) : `${y}-${String(m).padStart(2, "0")}`;
 }
+/* 기한이 걸린 줄(2026-12-25~)은 빨간색이고 끝의 괄호 날짜를 붙이지 않는다 — 남은 날(D-N)이 이미 때를 말한다.
+   기한인지는 todo.js 의 원문(cfmsTodoRaw)에 「D-YYYY-MM-DD」가 있는지로 가린다(「D-2」 같은 보통 글은 아니다).
+   툴팁에는 그 기한 날짜를 적는다. */
 function 할일칸(row) {
   const todo = 할일(row);
-  const 날짜 = todo && todo !== 빈값 ? 할일날짜(row) : "";
-  const 툴팁 = 날짜 ? `${todo} (${날짜})` : todo;
-  return `<div class="clamp" title="${esc(툴팁)}">${esc(todo)}`
+  const 원문 = todo && todo !== 빈값 && window.cfmsTodoRaw ? window.cfmsTodoRaw(row.id, row.name) : null;
+  const 기한 = 원문 ? ((원문.match(/\bD-(\d{4}-\d{2}-\d{2})\b/) || [])[1] || "") : "";
+  const 마감 = !!기한;
+  const 날짜 = todo && todo !== 빈값 && !마감 ? 할일날짜(row) : "";
+  const 툴팁 = 날짜 ? `${todo} (${날짜})` : 기한 ? `${todo} — 기한 ${기한}` : todo;
+  return `<div class="clamp${마감 ? " todo-due" : ""}" title="${esc(툴팁)}">${esc(todo)}`
     + (날짜 ? ` <span class="todo-date">(${esc(날짜)})</span>` : "") + `</div>`;
 }
 
