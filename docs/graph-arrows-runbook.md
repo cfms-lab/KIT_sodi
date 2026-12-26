@@ -16,7 +16,8 @@
 
 ## 1. 방향을 다시 맞출 때 (투고순서가 바뀌었을 때)
 
-1. 비교 규칙: 이미 나간 원고(published·accepted·submitted)는 순서 1. **양끝 모두 순서가 있는 쌍만** 비교한다 — 엔진·미정 노드
+1. 비교 규칙: 이미 나간 원고(published·accepted·submitted)는 순서 0 으로 본다 — 2026-12-26 부터 `투고순서` 는 아직 안 낸 원고의
+   낼 차례(1~7)이고 나간 원고는 표에 `—` 다(그전에는 임박도 1~4 라 나간 원고가 1 이었다). **양끝 모두 순서가 있는 쌍만** 비교한다 — 엔진·미정 노드
    (cfmsDrape·cfmsMiindo·cfmsDrapeInverse·SFTF_ActiveOverprint 등)가 낀 선과 동률은 그대로. 이미 투고된 논문에 닿는 선은 손대지 않는다(사용자).
 2. 분석은 10-31 의 스크래치 스크립트 꼴로: `RAW_EDGES` + **큐레이션 배열**(CURATED_GARMENT_EDGES·SFTF_HOLONOMY_EDGES·HIPDETECT_EDGES·
    TOMO_SHELL_EDGES)을 합치고 → `EDGE_DIRECTION_FIXES` 적용 → `EDGE_PRUNE_PAIRS` 제외 → 양끝 order 비교. 큐레이션 배열을 빠뜨리면
