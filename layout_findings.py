@@ -266,99 +266,104 @@ NODE_SOURCE_FILES = {
 # ----------------------------------------------------------------- 좌표 (발견 기준)
 POS = {
     # 2026-08-31: 사용자가 graph.html에서 조정한 34-node 배치를 정본으로 승격.
-    "Tomo_SFTF": (760, 190),
-    "Tomo_SFTFSoft": (480, 60),
-    "SFTF_Clustering": (460, 320),
-    "PFTF": (760, 380),
+    "Tomo_SFTF": (340, 280),
+    "Tomo_SFTFSoft": (390, 20),
+    "SFTF_Clustering": (640, 150),
+    # 2026-12-29: SFTF_OrientCand(2026-12-03 표에서 node_parent 로 붙은 노드)를 파일에 구웠다 — 오프라인 · graph3d 에도 보이게.
+    # 자리는 표(graph_positions)에 저장된 웹 좌표 그대로다(부모 Tomo_SFTF 오른쪽 위).
+    "SFTF_OrientCand": (450, 190),
+    "PFTF": (530, 420),
     # 2026-10-24: PFTF 의 자식 PartialCost 를 세웠다(사용자). 자리는 같은 날 14:54 에 저장된 웹 배치(PFTF 620,420)
     # 에서 잰 PFTF 왼쪽 아래 빈 칸이다 — 부모까지의 선이 엇갈리는 곡선 0, 가장 가까운 노드 221 · 곡선 63px, 훌 밖.
     # 파일 씨앗의 PFTF 자리(760,380)와는 맞춰 두지 않았다 — 웹 배치가 정본이고 표(graph_positions)에도 같은 값을 넣었다.
-    "PartialCost": (480, 460),
-    "SFTF_Composite": (760, 650),
-    "SFTF_InjMold": (910, 0),
+    "PartialCost": (950, 50),
+    "SFTF_Composite": (830, 680),
+    "SFTF_InjMold": (140, 430),
     # 2026-09-20: 방대석 교수님 훌을 세우면서 PFTF_Mold 가 그래프에 처음 들어왔다.
     # SFTF_InjMold 와 같은 왼쪽 끝 열(x=-360), 한 칸 위인 y=190 행이다 — 그 행은
     # SFTFSoft_GNN_DFSVR·SFTF_QEM·Tomo_SFTF 가 쓰는 줄이라 격자에 맞는다.
-    "AnisoShrink": (1010, 100),
-    "PFTF_Compression": (280, 710),
-    "Tomo_DFSVR": (150, 60),
-    "PFTF_VisCull_kDop": (40, 250),
-    "SFTF_SewerPOC": (1060, 560),
-    "SFTFSoft_GNN": (260, 190),
-    "SFTF_DrapePrior": (-220, 680),
+    "AnisoShrink": (300, 470),
+    "PFTF_Compression": (250, 680),
+    "Tomo_DFSVR": (120, -90),
+    "PFTF_VisCull_kDop": (-420, 40),
+    "SFTF_SewerPOC": (950, 280),
+    "SFTFSoft_GNN": (-90, 150),
+    "SFTF_DrapePrior": (-610, 780),
     # 2026-10-24: PFTF_AsymTensor 의 2편(OrientCert, Computer-Aided Design 예정)을 자식 노드로 세웠다(사용자). 자리는 같은 날 21:10 에
     # 저장된 웹 배치(PFTF 610,430 · AsymTensor 610,680)에서 잰 부모 위-왼쪽 빈 칸 — 가장 가까운 노드 상자 59px(TSE_TomoSh4) · 엣지 57px,
     # 은종현 훌 밖 74px(2편은 설인환 단독이라 훌에 넣지 않는다), 부모까지의 직선이 다른 선과 엇갈리지 않는다. 파일 씨앗의 부모 자리
     # (600,650)와는 맞춰 두지 않았다 — 웹 배치가 정본이고 표(graph_positions)에도 같은 값을 넣었다(PartialCost 와 같다).
-    "PFTF_OrientCert": (600, 650),   # 2026-11-01 옛 PFTF_AsymTensor 자리(600,650)를 잇는다 — 노드 대체(사용자). 표 좌표도 같은 날 610,680 으로 옮겼다
-    "PFTF_DrapePrior_VisCull_kDop": (-270, 540),
-    "PFTF_GFiberCT": (600, 850),
-    "SFTF_QEM": (470, 190),
+    # 2026-11-01 옛 PFTF_AsymTensor 자리(600,650)를 잇는다 — 노드 대체(사용자). 표 좌표도 같은 날 610,680 으로 옮겼다.
+    # (2026-12-29 줄 끝에서 이 줄로 옮겼다 — pull-graph-positions 는 줄 끝에 주석이 붙은 좌표 줄을 못 읽는다.)
+    "PFTF_OrientCert": (620, 880),
+    "PFTF_DrapePrior_VisCull_kDop": (-640, 520),
+    "PFTF_GFiberCT": (620, 680),
+    "SFTF_QEM": (130, 220),
     # 2026-10-15 넷째: 사용자가 웹에서 AO 와 가로로 다시 놓았다 — 아래 둘째·셋째 판 설명은 그 전 자리의 것이다.
     # 2026-10-15 둘째 판: Tomo_SFTF(760,190) 와 AO 사이에 두어 사슬이 위에서 아래로 읽힌다. 이 자리는
     # PFTF→PFTF_VisCull_kDop·SFTF_Clustering→SFTF_SewerPOC(위)와 PFTF→PFTF_Compression(아래) 세 선
     # 사이의 띠라 여유가 43~51px 뿐이다 — Tomo_SFTF 바로 아래가 PFTF 와 그 나가는 선들로 차 있어
     # 더 곧은 사슬은 다른 노드를 옮기지 않고는 안 된다. Tomo_SFTFSoft→DTS 점선은 SFTF_QEM 을 46px 로
     # 지난다(Soft 가 QEM 바로 위라 어디로 가도 가깝다). 셋째 판에서 AO 와 함께 「Physics-AI」 훌이 됐다.
-    "SFTF_DynamicTargetSearch": (270, 500),
-    "DFSVR_VisCull": (-80, -150),
-    "SFTFSoft_GNN_DFSVR": (-80, 60),
+    "SFTF_DynamicTargetSearch": (-470, 370),
+    "DFSVR_VisCull": (-100, -170),
+    "SFTFSoft_GNN_DFSVR": (-100, -40),
     # 2026-10-15: 다음 과제 주제. 첫 판은 Tomo_SFTF → AO 실선을 긋고 AO 를 (560,420)에 두었으나,
     # 둘째 판에서 AO 가 손자(Tomo_SFTF → DTS → AO)로 정리되며 실선을 걷고 사슬 맨 아래로 내렸다.
     # 셋째 판: AO 가 3D프린팅 훌을 떠나 DTS 와 「Physics-AI」 훌(과제 훌)이 됐다. DTS 를 훌 밖에 두던
     # 제약이 없어져 (340,510)으로 조금 올려 사슬 각을 146°→150° 로 폈다. 캡슐 훌은 SFTF_Clustering
     # 과 68px, 3D프린팅 훌(AO 없이)은 DTS 와 118px 떨어진다. PFTF→PFTF_Compression 선과는 65px.
     # 표(graph_positions)에는 tmp/graph-positions-2026-10-15-activeoverprint.sql 로 같은 값을 올린다.
-    "SFTF_ActiveOverprint": (40, 430),
+    "SFTF_ActiveOverprint": (-240, 460),
     # 2026-10-15: AO 의 자식. 같은 날 사용자가 웹에서 DTS·AO 를 가로로 다시 놓았고(DTS 350,470 · AO 150,470,
     # 그 밖에 여덟 노드도 옮겼다 — 위 값은 그 표를 되받은 것이다), 그 배치에서 AO 바로 아래를 재서 골랐다.
     # Drape 훌의 SFTF_DrapePrior 와 이희란 훌의 PFTF_Compression 사이라 의복 쪽과 Physics-AI 쪽을 잇는다.
     # 모든 노드와 130px 이상, 새 선 둘은 다른 노드와 66px 이상, 훌 여유 55px 이상(tmp/ao/search_child.py).
-    "SFTF_DrapeOverprint": (100, 630),
-    "ColdOndol": (1230, 460),
-    "ColdOndol_Positioning": (1050, 360),
-    "cfmsCIPC": (-110, 920),
+    "SFTF_DrapeOverprint": (0, 550),
+    "ColdOndol": (950, 410),
+    "ColdOndol_Positioning": (1160, 350),
+    "cfmsCIPC": (-160, 1010),
     # 2026-09-11: TSE_SEM 을 논문 3편 트랙으로 나눴다.  ① 은 옛 TSE_SEM 자리를 잇고
     # ②·③ 은 SFTF_Composite → ① 방향을 따라 위쪽으로 한 칸씩 이어진다.
-    "TSE_SEM1_Bezier": (940, 650),
-    "TSE_SEM2_Tensor": (940, 850),
-    "TSE_SEM3_AutoTune": (940, 1110),
-    "SFTF_HeatMethod": (760, 850),
-    "cfmsPINNDrape": (-140, 1130),
-    "cfmsDrape": (-380, 1000),
-    "cfmsMiindo": (-170, 800),
-    "SFTFSoft_DFSVR": (160, -150),
+    "TSE_SEM1_Bezier": (1060, 680),
+    "TSE_SEM2_Tensor": (1060, 880),
+    "TSE_SEM3_AutoTune": (1060, 1110),
+    "SFTF_HeatMethod": (830, 880),
+    "cfmsPINNDrape": (-150, 1160),
+    "cfmsDrape": (-580, 1060),
+    "cfmsMiindo": (-180, 710),
+    "SFTFSoft_DFSVR": (430, -170),
     # Restored from the last pre-archive graph snapshot.
-    "SFTF_UrbanTraffic": (1230, 240),
-    "cfmsAutoSew": (460, 1280),
-    "cfmsAutoPlace_IJCST": (170, 1280),
-    "cfmsAutoPlace_JCDE": (-140, 1350),
+    "SFTF_UrbanTraffic": (760, 350),
+    "cfmsAutoSew": (440, 1270),
+    "cfmsAutoPlace_IJCST": (100, 1260),
+    "cfmsAutoPlace_JCDE": (-550, 1320),
     # 2026-09-01: ToDo DrapeSCAN onboarding from the Obsidian project note.
-    "cfmsDrapeSCAN": (360, 980),
+    "cfmsDrapeSCAN": (250, 880),
     # 2026-09-18: 93196cb 가 graph.html 에만 넣어 둔 노드를 여기로 들여왔다. 파일 씨앗이
     # 이 노드를 몰라서 전체 재생성이 좌표를 날려 버리고 있었다.
-    "cfmsDrapeInverse": (220, 840),
+    "cfmsDrapeInverse": (250, 1120),
     # 2026-09-07: graph.html 의 큐레이션 노드(SFTF_HOLONOMY_NODE)와 짝을 이룬다.
-    "SFTF_Holonomy": (760, 1050),
+    "SFTF_Holonomy": (830, 1120),
     # 2026-09-10: graph.html 의 큐레이션 노드(HIPDETECT_NODE)와 짝을 이룬다.
     # 2026-10-23: 노드 id HIPDetect → cfmsHipDetect (저장소·볼트 노트와 같은 이름, cfmsPINNCAD 를 흡수).
-    "cfmsHipDetect": (460, 1090),
+    "cfmsHipDetect": (440, 1120),
     # 2026-09-14: graph.html 의 큐레이션 노드(CFMSDISPERSITY_NODE)와 짝을 이룬다.
     # 이미 나온 논문인데 그래프에 없었다. 자리는 은종현 교수님 묶음 오른쪽의 빈 곳이다.
-    "cfmsDispersityKNN": (600, 1050),
+    "cfmsDispersityKNN": (620, 1120),
     # 2026-09-14: graph.html 의 큐레이션 노드(TOMO_SHELL_NODES)와 짝을 이룬다.
     # 포트폴리오 표에는 두 트랙이 있는데 그래프에는 노드가 없었다(사용자 지적).
     # 자리는 이희란 교수님 묶음 왼쪽 아래의 빈 곳이다 — 파일 씨앗과 표(graph_positions)
     # 양쪽에서 가장 한산한 자리를 골랐다.
-    "TSE_TomoSh4": (460, 650),
-    "TSE_TomoSh5": (450, 850),
+    "TSE_TomoSh4": (440, 680),
+    "TSE_TomoSh5": (440, 880),
     # 2026-09-19: 전석진 교수님 후보 둘. 김우석 묶음(y<=470) 아래, 은종현 묶음(x<=914)
     # 오른쪽의 빈 자리다. 드래그 격자(10)에 맞춰 두었다 — 웹에서 옮기면 표가 정본이 된다.
-    "Jeon_DLPOrient": (710, -80),
+    "Jeon_DLPOrient": (680, -60),
     # 2026-09-19: 볼트에서 Jeon_DispersityProp → cfmsDispersityProp 로 개명되고 공저
     # 후보도 전석진 → 은종현 으로 바뀌었다. 자리도 은종현 묶음 안으로 옮긴다 —
     # 부모 cfmsDispersityKNN 바로 아래이고 그 묶음의 격자 간격(180)과 같은 칸이다.
-    "cfmsDispersityProp": (950, 1220),
+    "cfmsDispersityProp": (1060, 1320),
     # 2026-09-22: 볼트에 Cho_MoldWarpDIC 가 섰다(조범곤 교수 공저 **후보**, ToDo·undecided). 자리는
     # 방대석 훌(SFTF_InjMold 860 · PFTF_Mold 980, y −150) 바로 오른쪽 빈 칸 — 부모가 PFTF_Mold 라
     # 같은 줄에 둔다. 후보라 훌에는 넣지 않는다(노드 정보의 「공저 후보」 줄로만 보인다).
@@ -367,29 +372,29 @@ POS = {
     # cfmsDispersityKNN 이고 cfmsDispersityProp 과는 형제지만 「별도 보존 연구선」이라 둘 사이엔
     # 선을 긋지 않는다(사용자: 4촌처럼). 자리는 Prop 와 같은 줄. 같은 날 사용자 지시로 은종현 훌에
     # 넣었으므로 이제 훌 안쪽 오른쪽 아래 모서리가 된다.
-    "cfmsHMDispersity": (670, 1270),
+    "cfmsHMDispersity": (830, 1320),
     # 2026-09-24: 분산도 사슬의 맨 앞(2013 JAPS). 자식 cfmsDispersityKNN 은 은종현 훌 안인데
     # 이 노드는 **훌 밖이어야 한다**(사용자 지시 — 공저자가 Young Seok Song 이지 은종현이 아니다).
     # 훌을 피하면서 자식과 가장 가까운 칸을 재서 골랐다: 은종현 훌 밖 57px · 최근접 노드
     # (cfmsHMDispersity) 150px · 자식으로 가는 엣지가 어떤 노드도 45px 안으로 스치지 않는다.
     # 자식 위쪽은 은종현 훌이 통째로 덮고 있어 「조상은 위」 배치가 안 됐다 — 훌 밖에서 가장
     # 가까운 위쪽 자리는 460px 떨어진 (1040, 970) 인데 그 엣지가 SFTF_Holonomy 를 스친다.
-    "dynamicDispersity": (600, 1370),
+    "dynamicDispersity": (620, 1320),
     # 2026-09-28: 볼트에 cfmsAnatomy 가 섰다(ToDo·undecided, 이희란 교수 공저 **후보**). 부모는
     # cfmsMiindo 다(볼트 depends_on 의 mhcore 가 그 모노레포 안에 있다). 후보라 훌에 넣지 않으므로
     # Drape 훌 왼쪽 바깥의 빈 칸, 부모와 같은 줄(y 720)에 둔다.
-    "cfmsAnatomy": (-330, 810),
+    "cfmsAnatomy": (-450, 750),
     # 2026-10-18: 볼트에 cfmsAutoGrading 이 섰다(ToDo·undecided). 그날 graph.html 에 바로 세웠고(525e9ab)
     # 2026-10-19 에 이리로 옮겼다 — 생성기에 없으니 전체 재생성이 좌표·엣지·단계·등급 행을 되돌렸다.
     # 처음 자리는 Drape 훌 왼쪽 아래 바깥 (-400, 1360) 이었다. 사용자가 웹에서 JCDE 바로 아래로 옮겼고
     # 같은 날 Drape 훌에 들어갔다(HYPEREDGES). 2026-10-19 pull-graph-positions 로 그 웹 좌표를 받았다.
-    "cfmsAutoGrading": (70, 1430),
+    "cfmsAutoGrading": (-140, 1360),
     # 2026-11-14: 볼트에 cfmsSXJacobian 이 섰다(2026-11-12 착수, ToDo·undecided, 공저자 없음). 부모는
     # cfmsDrape — 생성한 힘·Jacobian 커널이 그 엔진에 들어간다. 자리는 웹 배치(graph_positions) 기준으로
     # cfmsDrape(-580, 1060) 바로 왼쪽, 같은 줄이다. 엔진에서 나가는 선 아홉이 모두 오른쪽으로 뻗고
     # x < -640 에는 노드가 없어서, 가장 가까운 노드·선이 둘 다 241px 이고 Drape 훌은 빈 왼쪽으로만 는다.
     # 훌 안쪽 빈칸 (-360, 1190) 은 IJCST–cfmsDrape 선과 63px 라 버렸다. 표에 행이 없으니 웹도 이 씨앗을 쓴다.
-    "cfmsSXJacobian": (-820, 1080),
+    "cfmsSXJacobian": (-170, 850),
 }
 
 # 노드 id 가 노트 이름에서 규칙으로 나오지 않는 트랙 노드 → (볼트 노트 stem,
@@ -499,7 +504,9 @@ HYPEREDGES = [
     {"label": "3D프린팅",
      "kind": "topic",
      "nodes": ["Tomo_SFTF", "Tomo_SFTFSoft", "SFTF_Clustering",
-               "SFTFSoft_GNN", "SFTF_QEM"],
+               "SFTFSoft_GNN", "SFTF_QEM",
+               # 2026-12-29: SFTF_OrientCand — 볼트 노트 node_hull: 3D프린팅(12-03 표에서 붙던 것을 파일에 구웠다)
+               "SFTF_OrientCand"],
      "fill": "#bfe6d6", "color": "#2f8f7a", "labelColor": "#1f6b5a",
      "fillAlpha": 1.0, "strokeAlpha": 0.85, "labelAlpha": 0.95,
      "lineWidth": 3, "dash": [12, 6], "scale": 1.14},
@@ -685,6 +692,8 @@ QUALITY_ROWS = [
     ("Tomo_SFTFSoft", "Tomo_SFTFSoft", "상", "적합 계수 없는 출력 방향 순위 규칙과 그 미분가능형을 사전등록 봉인 홀드아웃·두 슬라이서로 검증한 원고; 2026-11-06 IJAMT 투고(JAMT-S-26-11299)"),
     ("SFTFSoft_GNN", "SFTFSoft_GNN", "상", "3,817 mesh·held-out·Cura 재라벨·Prusa 교차검증"),
     ("SFTF_Clustering", "SFTF_Clustering", "상", "SFTFCluster 계열 RPJ 투고 원고(2026-11-05)·cross-slicer/partition 자산"),
+    # 2026-12-29: 표에서만 붙던 SFTF_OrientCand 를 구웠다. 등급은 볼트 grade(上 — 투고 저널 TDP 의 급)와 같다.
+    ("SFTF_OrientCand", "SFTF_OrientCand", "상", "Tomo_SFTF 후속 평가 논문 — 출력 방향 후보 출처(구면 표본·면 법선·볼록 껍질 면·파일 좌표축)를 같은 슬라이서 실행 횟수에서 비교한다. 2026-12-03 TDP 투고"),
     # 2026-10-19: 보류 해제 → draft(사용자). 볼트 grade_note 와 같은 문구다 — 공개 파일이라 방법·제목은 특허 게이트 뒤에.
     # 2026-10-24: 中 → ToDo · draft → 보류(사용자) — 프레임워크 자체는 성과가 없었고, 그 원고는 PartialCost 로 갈랐다.
     # ToDo(흰 바탕·검정 테두리)에 보류가 겹쳐 파이가 검정 ⛔ 로 칠해진다(SFTF_HeatMethod 10-21 과 같다).
@@ -850,6 +859,8 @@ INTRODUCTIONS = {
     "Tomo_SFTF": "3D 프린터가 물체를 만들 때 가장 안정적인 방향을 찾는 기본 방법이다.",
     "Tomo_SFTFSoft": "값싼 지표 가운데 실제 슬라이서의 지지량을 따르는 것을 가려내, 맞출 계수가 없는 출력 방향 순위 규칙과 그 미분 가능한 형태를 제시한다.",
     "SFTF_Clustering": "비슷한 면들을 묶어 복잡한 물체의 지지 구조를 빠르게 분석하는 방법이다.",
+    # 2026-12-29: 볼트 SFTF_OrientCand intro 와 같은 문구다.
+    "SFTF_OrientCand": "3D 프린팅 출력 방향을 고르는 도구가 후보 방향을 어디서 가져오느냐(구면 표본·면 법선·볼록 껍질 면·파일 좌표축)에 따라 지지대 양이 얼마나 달라지는지, 슬라이서 실행 횟수를 같게 두고 비교한다.",
     "PFTF": "방향 정보를 행렬로 정리해 여러 응용 문제에 재사용하는 일반 이론이다.",
     # 2026-10-24: 볼트 PartialCost.md intro 와 같은 문구다 — 목적만 적고 방법은 적지 않는다(특허 게이트 전).
     "PartialCost": "부품을 여러 조각으로 나눠 3D 프린팅할 때, 지지대가 생기는지 슬라이서로 확인하는 데 드는 시간을 줄이는 방법이다.",
@@ -1439,6 +1450,8 @@ if preserve_extended_quality:
             # 2026-11-12: initial screening 통과 — 심사 진입(ScholarOne Author update 메일, Tomo_SFTFSoft 11-11 과 같은 꼴).
             # 앞 값: 「RPJ 투고 완료 (2026-11-05, RPJ-11-2026-0777)」
             "SFTF_Clustering": "RPJ 동료심사 중 (2026-11-12 데스크 통과, RPJ-11-2026-0777)",
+            # 2026-12-29: 표에서만 붙던 노드를 구웠다. 볼트 badge 와 같은 문구다.
+            "SFTF_OrientCand": "TDP 투고 완료 (2026-12-03, 3DP-2026-0179)",
             # 2026-11-18 ScholarOne Awaiting Reviewer Selection(사용자 전달, 11-09 편집자 배정 뒤). 앞 값: 「M&M 투고 완료 (2026-11-05, MAM-26-327)」
             # 2026-11-21 저널 약어 M&M → MAM(사용자 지시 — MAM 이 저널 약어).
             "cfmsDispersityProp": "MAM 심사자 선정 대기 (2026-11-05 투고, MAM-26-327)",
@@ -1554,6 +1567,8 @@ if preserve_extended_quality:
             "PFTF_OrientCert": "1편 내용(층 분할 탐색·동결 하이브리드·60° 반증) 병합(2026-11-01) → 4·5절 → 6·7·1절·초록 → CRediT 분담 기록 → CAD 투고(이중 익명·Highlights·데이터 Option C)",
             # 2026-11-15 TVC 투고. 공개 칸이라 짧게 둔다(볼트 bottleneck 과 같다 — 원고번호 대기는 볼트 next_gate).
             "cfmsSXJacobian": "심사 대기",
+            # 2026-12-29: 표에서만 붙던 노드를 구웠다(볼트 bottleneck 과 같다).
+            "SFTF_OrientCand": "심사 대기",
         },
         # 2026-09-21: PFTF_Mold 를 걷는다. 파일에 구워져 있던 「solids4foam 사슬 IBOF
         # 재채점·외부 물리 검증」은 볼트가 이미 닫은 일이고(grade_note — 선언한 아홉 관문
@@ -1928,6 +1943,28 @@ ORIENTCERT_NODE = {
 }
 
 
+# 2026-12-29: SFTF_OrientCand — 2026-12-03 볼트 노트 node_parent(Tomo_SFTF) · node_hull(3D프린팅)로 표에서 붙던 노드를
+# 파일에 구웠다(사용자 지시 — 표를 못 읽으면 graph 가 이 노드를 빼고 그렸다). Tomo_SFTF 저장소 안 draft_OrientCand 원고,
+# TDP 투고(2026-12-03). 색·community 는 quality_lookup 이 QUALITY_ROWS 로 덮으므로 씨앗이다. 부모 화살표는 ORIENTCAND_GOAL_EDGES.
+# 노트의 node_parent 는 그대로 둔다 — 파일에 있으면 graph 는 「이미 있다」로 보고 다시 붙이지 않는다(mindmap 은 계속 그 칸으로 붙인다).
+ORIENTCAND_NODE = {
+    "id": "SFTF_OrientCand",
+    "label": "SFTF_OrientCand",
+    "color": {"background": "#e02020", "border": "#e02020",
+               "highlight": {"background": "#e02020", "border": "#e02020"}},
+    "size": 13.7,
+    "font": {"size": 13, "color": "#333333", "bold": False},
+    "title": "SFTF_OrientCand — 상: 같은 슬라이서 예산에서 출력 방향 후보 출처 비교(TDP 투고 2026-12-03)",
+    "community": 1,
+    "community_name": "상",
+    "source_file": "SFTF_OrientCand.md",
+    "file_type": "concept",
+    "degree": 1,
+    "_intro": INTRODUCTIONS["SFTF_OrientCand"],
+    "_project_path": PROJECT_PATHS.get("SFTF_OrientCand", r"D:\__SFTF_Projects(2026)\Tomo_SFTF_dev\draft_OrientCand"),
+}
+
+
 # 2026-09-23: 볼트에 새로 선 HMD(Harmonic Multiscale Dispersity). status: todo · grade: ToDo ·
 # stage: undecided 라 흰 바탕·검정 외곽선(community 4). 공저자는 볼트 coauthors: [은종현](2026-09-23 확정)이라
 # 은종현 훌에 넣는다. 투고지는 미정.
@@ -2052,6 +2089,7 @@ TODO_NODES = [
     CFMS_SXJACOBIAN_NODE,
     PARTIALCOST_NODE,
     ORIENTCERT_NODE,
+    ORIENTCAND_NODE,
 ]
 
 TODO_EDGES = [
@@ -2728,6 +2766,18 @@ ORIENTCERT_GOAL_EDGES = [
     ),
 ]
 
+# ------------------------------------------------ SFTF_OrientCand 의 부모 (2026-12-29)
+# 12-03 부터 표(node_parent)로 붙던 캡션 없는 선을 파일 정본으로 올렸다. Tomo_SFTF 저장소의 실험을 그대로 쓰는 후속 평가 원고라
+# 계보가 분명하다 — 실선. 범주는 가드 어휘(확장·가속·정확도·통합) 중 정확도 — 후보 출처가 같은 예산에서 찾는 방향의 질을 바꾼다.
+# 방향은 투고 순서대로 Tomo_SFTF(2026-08-13) → SFTF_OrientCand(2026-12-03)다.
+ORIENTCAND_GOAL_EDGES = [
+    _autoplace_goal_edge(
+        "Tomo_SFTF", "SFTF_OrientCand", "후보 출처 비교",
+        "출력 방향 후보를 어디서 가져오는지(구면 표본·면 법선·볼록 껍질 면·파일 좌표축)를 같은 슬라이서 실행 횟수에서 견주는 후속 평가 논문(2026-12-03 TDP 투고)",
+        "정확도",
+    ),
+]
+
 # ------------------------------------------------ 투고 의존 (2026-10-31 사용자 지시)
 # 「화살표를 볼트에 적힌 submit dependency 로 재구성」 — 먼저 나가야 하는 편 → 그것을 기다리는 편. 미투고 논문끼리만 보고
 # 이미 투고된 논문에 닿는 선은 손대지 않는다(사용자). 사용자가 고른 범위는 **의존 선 추가만** — 기존 계보 선은 그대로다.
@@ -3142,7 +3192,7 @@ def _preserve_goal_edges(match):
         for edge in DYNAMIC_TARGET_SEARCH_GOAL_EDGES + COAUTHOR_KIM_GOAL_EDGES
         + JEON_GOAL_EDGES + MOLD_GOAL_EDGES + CHO_GOAL_EDGES + DISPERSITY_GOAL_EDGES
         + ANATOMY_GOAL_EDGES + AUTOGRADING_GOAL_EDGES + SXJACOBIAN_GOAL_EDGES
-        + PARTIALCOST_GOAL_EDGES + ORIENTCERT_GOAL_EDGES
+        + PARTIALCOST_GOAL_EDGES + ORIENTCERT_GOAL_EDGES + ORIENTCAND_GOAL_EDGES
         + SUBMIT_DEPENDENCY_EDGES
     }
     # 2026-09-24: 사슬이 바뀌면서 cfmsDispersityKNN → cfmsHMDispersity 가 없어졌다. 위 목록에서
@@ -3178,6 +3228,7 @@ def _preserve_goal_edges(match):
     edges.extend(copy.deepcopy(SXJACOBIAN_GOAL_EDGES))
     edges.extend(copy.deepcopy(PARTIALCOST_GOAL_EDGES))
     edges.extend(copy.deepcopy(ORIENTCERT_GOAL_EDGES))
+    edges.extend(copy.deepcopy(ORIENTCAND_GOAL_EDGES))
     edges.extend(copy.deepcopy(SUBMIT_DEPENDENCY_EDGES))
     edges.extend(copy.deepcopy(DISPERSITY_GOAL_EDGES))
     edges.extend(copy.deepcopy(AUTOPLACE_GOAL_EDGES))
