@@ -1,7 +1,7 @@
 {
- "bakedAt": "2026-11-21",
+ "bakedAt": "2026-12-29",
  "source": "mindmaps:cfms",
- "docUpdatedAt": "2026-11-21T09:40:23.192+00:00",
+ "docUpdatedAt": "2026-12-23T13:44:45.077+00:00",
  "data": {
   "root": {
    "id": "root",
@@ -50,18 +50,6 @@
          "projectPath": "D:\\__SFTF_Projects(2026)\\Tomo_SFTFSoft_dev"
         },
         {
-         "id": "nafefnc3",
-         "url": "https://github.com/cfms-lab/SFTF_QEM_dev",
-         "kind": "high",
-         "note": "",
-         "brief": "지지비용 계산의 검증 방법 자체 연구",
-         "title": "SFTF_QEM",
-         "status": "draft",
-         "children": [],
-         "collapsed": false,
-         "projectPath": "D:\\__SFTF_Projects(2026)\\SFTF_QEM_dev"
-        },
-        {
          "id": "tomo_sftf",
          "url": "https://github.com/cfms-lab/Tomo_SFTFCluster_dev",
          "kind": "high",
@@ -69,13 +57,38 @@
          "brief": "면을 묶어 지지 구조 빠르게 분석",
          "title": "SFTF_Cluster",
          "status": "submitted",
-         "children": [],
+         "children": [
+          {
+           "id": "nafefnc3",
+           "url": "https://github.com/cfms-lab/SFTF_QEM_dev",
+           "kind": "high",
+           "note": "",
+           "brief": "지지비용 계산의 검증 방법 자체 연구",
+           "title": "SFTF_QEM",
+           "status": "draft",
+           "children": [],
+           "collapsed": false,
+           "projectPath": "D:\\__SFTF_Projects(2026)\\SFTF_QEM_dev"
+          }
+         ],
          "collapsed": false,
          "projectPath": "D:\\__SFTF_Projects(2026)\\Tomo_SFTFCluster_dev"
         },
         {
+         "id": "SFTF_OrientCand",
+         "url": "https://github.com/cfms-lab/Tomo_SFTF_dev",
+         "kind": "high",
+         "note": "Tomo_SFTF 후속 평가 논문 — 출력 방향 후보 출처(구면 표본·면 법선·볼록 껍질 면·파일 좌표축)를 같은 슬라이서 실행 횟수에서 비교한다. 2026-12-03 TDP 투고(3DP-2026-0179).",
+         "brief": "같은 슬라이서 예산에서 출력 방향 후보 출처 비교",
+         "title": "SFTF_OrientCand",
+         "status": "submitted",
+         "children": [],
+         "fromTable": true,
+         "projectPath": "D:\\__SFTF_Projects(2026)\\Tomo_SFTF_dev\\draft_OrientCand"
+        },
+        {
          "id": "pftf_submission_lane_20260806",
-         "url": "https://github.com/cfms-lab/PFTF_dev",
+         "url": "https://github.com/cfms-lab/PFTF_PartialCost_dev",
          "kind": "group",
          "note": "VisCull_kDop → Composite → Ground-node evidence(비투고) → Compression/Mold 중 하나 → PFTF framework. (2026-08-13: #2 VisCull_kDop 은 저자·COI·최종빌드만 남아 지금 보낼 수 있다.)",
          "title": "PFTF",
@@ -197,24 +210,24 @@
              "title": "PFTF_AssetShock",
              "status": "draft",
              "projectPath": "D:\\__PFTF_Projects(2026)\\_PFTF_applications\\projects\\PFTF_AssetShock_dev"
-            },
-            {
-             "id": "PartialCost",
-             "url": "https://github.com/cfms-lab/PFTF_PartialCost_dev",
-             "kind": "medium",
-             "note": "PFTF 저장소에서 갈라진 원고(2026-10-24). TDP 단독 투고 준비 — 원고는 2026-10-19 에 닫혔고 미투고.",
-             "brief": "조각 출력 후보의 슬라이서 검증 시간 줄이기",
-             "title": "PartialCost",
-             "status": "draft",
-             "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_PartialCost_dev"
             }
            ],
            "collapsed": true,
            "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_PartialCost_dev"
+          },
+          {
+           "id": "PartialCost",
+           "url": "https://github.com/cfms-lab/PFTF_PartialCost_dev",
+           "kind": "medium",
+           "note": "PFTF 저장소에서 갈라진 원고(2026-10-24). TDP 단독 투고 준비 — 원고는 2026-10-19 에 닫혔고 미투고.",
+           "brief": "조각 출력 후보의 슬라이서 검증 시간 줄이기",
+           "title": "PartialCost",
+           "status": "draft",
+           "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_PartialCost_dev"
           }
          ],
-         "collapsed": true,
-         "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_dev"
+         "collapsed": false,
+         "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_PartialCost_dev"
         }
        ],
        "collapsed": false,
@@ -312,23 +325,26 @@
            "brief": "옷 주름 가림을 재관측으로 풀어 덧출력",
            "title": "SFTF_DrapeOverprint",
            "status": "submitted",
+           "children": [
+            {
+             "id": "nkj1hir1",
+             "kind": "closed",
+             "note": "",
+             "title": "새과제:SFTF+로컬AI+3D프린팅?",
+             "status": "draft",
+             "children": []
+            },
+            {
+             "id": "nr8ssdt1",
+             "kind": "closed",
+             "note": "",
+             "title": "의복조작 로봇학습의 태스크생성?",
+             "status": "draft",
+             "children": []
+            }
+           ],
+           "collapsed": false,
            "projectPath": "D:\\__SFTF_Projects(2026)\\SFTF_DrapeOverprint_dev"
-          },
-          {
-           "id": "nkj1hir1",
-           "kind": "closed",
-           "note": "",
-           "title": "새과제:SFTF+로컬AI+3D프린팅?",
-           "status": "draft",
-           "children": []
-          },
-          {
-           "id": "nr8ssdt1",
-           "kind": "closed",
-           "note": "",
-           "title": "의복조작 로봇학습의 태스크생성?",
-           "status": "draft",
-           "children": []
           }
          ],
          "collapsed": false,
@@ -378,7 +394,21 @@
              "brief": "GNN 제안과 DFSVR 정밀화 결합",
              "title": "SFTFSoft_GNN_DFSVR",
              "status": "blocked",
-             "children": []
+             "children": [
+              {
+               "id": "nh2ivjs1",
+               "url": "https://github.com/cfms-lab/PFTF_VisCull_kDop_dev",
+               "kind": "medium",
+               "note": "C&G 제출 패키지 폐쇄. 저자·소속·COI와 최종 빌드 후 선행 투고.",
+               "brief": "안 보이는 후보 걸러 3D 계산 절감",
+               "title": "PFTF_VisCull_kDop",
+               "status": "blocked",
+               "children": [],
+               "collapsed": false,
+               "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_VisCull_kDop_dev"
+              }
+             ],
+             "collapsed": false
             }
            ],
            "collapsed": false,
@@ -388,20 +418,8 @@
          "collapsed": true
         }
        ],
-       "collapsed": false,
+       "collapsed": true,
        "projectPath": "D:\\__SFTF_Projects(2026)\\Tomo_DFSVR_dev"
-      },
-      {
-       "id": "nh2ivjs1",
-       "url": "https://github.com/cfms-lab/PFTF_VisCull_kDop_dev",
-       "kind": "medium",
-       "note": "C&G 제출 패키지 폐쇄. 저자·소속·COI와 최종 빌드 후 선행 투고.",
-       "brief": "안 보이는 후보 걸러 3D 계산 절감",
-       "title": "PFTF_VisCull_kDop",
-       "status": "blocked",
-       "children": [],
-       "collapsed": false,
-       "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_VisCull_kDop_dev"
       }
      ],
      "collapsed": false
@@ -413,7 +431,7 @@
      "children": [
       {
        "id": "cfmsdrape",
-       "url": "https://github.com/cfms-lab/cfmsMiindo_dev",
+       "url": "https://github.com/cfms-lab/cfmsMiindo_drape_improve_dev",
        "kind": "none",
        "note": "의복 시뮬레이션/CAD",
        "title": "미인도 프로젝트",
@@ -501,102 +519,68 @@
           }
          ],
          "collapsed": true
-        },
+        }
+       ],
+       "collapsed": false,
+       "projectPath": "D:\\__VSCode_Projects\\cfmsMiindo_drape_improve_dev"
+      },
+      {
+       "id": "nptj5211",
+       "url": "https://github.com/cfms-lab/cfmsDrape_dev",
+       "kind": "none",
+       "note": "",
+       "title": "cfmsDrape",
+       "status": "draft",
+       "children": [
         {
-         "id": "nptj5211",
-         "url": "https://github.com/cfms-lab/cfmsMiindo_dev",
-         "kind": "none",
-         "note": "",
-         "title": "cfmsDrape",
-         "status": "draft",
+         "id": "njkskwe4",
+         "url": "https://github.com/cfms-lab/SFTF_DrapePrior_dev",
+         "kind": "low",
+         "note": "섬유공학회지 63권 5호. 2026-08 투고 → 2026-09-17 게재확정 → 2026-10-31 발행.",
+         "brief": "옷감 접촉 예측해 천 시뮬레이션 가속",
+         "title": "SFTF_DrapePrior",
+         "status": "published",
          "children": [
           {
-           "id": "njkskwe4",
-           "url": "https://github.com/cfms-lab/SFTF_DrapePrior_dev",
+           "id": "n2dzarb3",
+           "url": "https://github.com/cfms-lab/cfmsCIPC_dev",
            "kind": "low",
-           "note": "섬유공학회지 63권 5호. 2026-08 투고 → 2026-09-17 게재확정 → 2026-10-31 발행.",
-           "brief": "옷감 접촉 예측해 천 시뮬레이션 가속",
-           "title": "SFTF_DrapePrior",
-           "status": "published",
+           "note": "",
+           "brief": "옷감 관통 여부 기준 엔진과 벤치마크",
+           "title": "cfmsCIPC",
+           "status": "inprint",
            "children": [
             {
-             "id": "n2dzarb3",
-             "url": "https://github.com/cfms-lab/cfmsCIPC_dev",
-             "kind": "low",
-             "note": "",
-             "brief": "옷감 관통 여부 기준 엔진과 벤치마크",
-             "title": "cfmsCIPC",
-             "status": "submitted",
-             "children": [
-              {
-               "id": "nzk1z3i1",
-               "kind": "closed",
-               "note": "+cfmsBlockPrecond",
-               "title": "Contact Tensor",
-               "status": "cancelled",
-               "children": [],
-               "collapsed": false,
-               "projectPath": "D:\\__VSCode_Projects\\cfmsContactTensor_dev"
-              }
-             ],
-             "collapsed": true,
-             "projectPath": "D:\\__VSCode_Projects\\cfmsCIPC_dev"
+             "id": "nzk1z3i1",
+             "kind": "closed",
+             "note": "+cfmsBlockPrecond",
+             "title": "Contact Tensor",
+             "status": "cancelled",
+             "children": [],
+             "collapsed": false,
+             "projectPath": "D:\\__VSCode_Projects\\cfmsContactTensor_dev"
             }
            ],
-           "collapsed": false,
-           "projectPath": "D:\\__CFMS_Projects\\SFTF_DrapePrior_dev"
-          },
-          {
-           "id": "cfmsSXJacobian",
-           "url": "https://github.com/cfms-lab/cfmsSXJacobian_dev",
-           "kind": "high",
-           "note": "암시적 의복 시뮬레이션에서 굽힘 미분의 두 어림(길이를 상수로 둔 미분 · 블록 대칭 Jacobian)이 만드는 공유 모서리의 가짜 힘과 수치 끌림을, 조건 함수 한 줄에서 생성한 정확 · Gauss–Newton 미분과 견줘 식과 측정으로 밝힌 원고다(2026-11-12 착수, 2026-11-15 The Visual Computer 투고). 바탕은 힘 · Jacobian · SoA 코드를 C++ 로 만드는 생성기이고, 생성 커널은 cfmsDrape 엔진에 들어갔다.",
-           "brief": "굽힘 미분 어림이 만드는 가짜 모서리 힘·수치 끌림",
-           "title": "cfmsSXJacobian",
-           "status": "submitted",
-           "projectPath": "D:\\__CFMS_Projects\\cfmsSXJacobian_dev"
+           "collapsed": true,
+           "projectPath": "D:\\__VSCode_Projects\\cfmsCIPC_dev"
           }
          ],
          "collapsed": false,
-         "projectPath": "D:\\__VSCode_Projects\\cfmsMiindo_dev\\drape"
+         "projectPath": "D:\\__CFMS_Projects\\SFTF_DrapePrior_dev"
         },
         {
-         "id": "cfmsAutoPlace_JCDE",
-         "dir": "v",
-         "url": "https://github.com/cfms-lab/cfmsAutoPlace2026_dev",
-         "kind": "medium",
-         "note": "cfmsAutoPlace2026_dev의 IJCST 패턴 논문 트랙.",
-         "brief": "IJCST 패턴 관점의 라벨 없는 패턴 배치·조립 유효성 검증",
-         "title": "cfmsAutoPlace_JCDE",
-         "status": "blocked",
-         "children": [],
-         "collapsed": false,
-         "projectPath": "D:\\__CFMS_Projects\\cfmsAutoPlace2026_dev"
+         "id": "cfmsSXJacobian",
+         "url": "https://github.com/cfms-lab/cfmsSXJacobian_dev",
+         "kind": "high",
+         "note": "암시적 의복 시뮬레이션에서 굽힘 미분의 두 어림(길이를 상수로 둔 미분 · 블록 대칭 Jacobian)이 만드는 공유 모서리의 가짜 힘과 수치 끌림을, 조건 함수 한 줄에서 생성한 정확 · Gauss–Newton 미분과 견줘 식과 측정으로 밝힌 원고다(2026-11-12 착수, 2026-11-15 The Visual Computer 투고). 바탕은 힘 · Jacobian · SoA 코드를 C++ 로 만드는 생성기이고, 생성 커널은 cfmsDrape 엔진에 들어갔다.",
+         "brief": "굽힘 미분 어림이 만드는 가짜 모서리 힘·수치 끌림",
+         "title": "cfmsSXJacobian",
+         "status": "submitted",
+         "projectPath": "D:\\__CFMS_Projects\\cfmsSXJacobian_dev"
         }
        ],
-       "collapsed": true,
-       "projectPath": "D:\\__VSCode_Projects\\cfmsMiindo_dev"
-      },
-      {
-       "id": "nf18t2n5",
-       "url": "https://github.com/cfms-lab/cfmsPINNDrape_dev",
-       "kind": "low",
-       "note": "그럴싸함. 의복추가 필요.",
-       "title": "cfmsPINNDrape",
-       "status": "blocked",
-       "children": [],
        "collapsed": false,
-       "projectPath": "D:\\__VSCode_Projects\\cfmsPINNDrape_dev"
-      },
-      {
-       "id": "gx_pftf_drapeprior_viscull_kdop",
-       "url": "https://github.com/cfms-lab/PFTF_DrapePrior_VisCull_kDop_dev",
-       "kind": "none",
-       "note": "옷감의 좋은 시작 상태와 안전한 충돌 필터를 결합해 천 계산을 빠르게 하려는 새 연구선이다. (graph: SFTF_DrapePrior 보완 + PFTF_VisCull_kDop 확장)",
-       "brief": "드레이프 예측과 충돌 필터 결합 가속",
-       "title": "PFTF_DrapePrior_VisCull_kDop",
-       "status": "blocked",
-       "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_DrapePrior_VisCull_kDop_dev"
+       "projectPath": "D:\\__VSCode_Projects\\cfmsDrape_dev\\drape"
       }
      ],
      "collapsed": false
@@ -614,7 +598,7 @@
        "kind": "low",
        "note": "draft2/3 폴더. 지언",
        "title": "TomoSh4",
-       "status": "accepted",
+       "status": "inprint",
        "children": [
         {
          "id": "ny81ju21",
@@ -622,7 +606,7 @@
          "kind": "low",
          "note": "마네킨 특징점 찾기 개선",
          "title": "TomoSh5",
-         "status": "accepted",
+         "status": "inprint",
          "children": [],
          "projectPath": "D:\\__SFTF_Projects(2026)\\Tomo_Shell2026-dev"
         }
@@ -647,19 +631,7 @@
          "brief": "압박 의류의 압력을 방향별로 예측",
          "title": "PFTF_Compression",
          "status": "draft",
-         "children": [
-          {
-           "id": "ngi2vmc1",
-           "url": "https://github.com/cfms-lab/cfmsDrapeSCAN_dev",
-           "kind": "todo",
-           "note": "Gate 0 GO. 실 스캔 데이터·마네킹 파일럿 전이며 cfmsDrape/cfmsMiindo를 핵심 실행 기반으로 사용한다.",
-           "brief": "고정형·핸드헬드 스캔 패치를 물리 정합으로 결합하는 인체 계측 연구선",
-           "title": "cfmsDrapeSCAN",
-           "status": "blocked",
-           "children": [],
-           "projectPath": "D:\\__VSCode_Projects\\cfmsDrapeSCAN_dev"
-          }
-         ],
+         "children": [],
          "collapsed": false,
          "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_Compression_dev"
         }
@@ -683,9 +655,45 @@
          "note": "1-click 반자동봉제. 드레이프 엉망임.",
          "title": "cfmsAutoSew",
          "status": "blocked",
-         "children": [],
+         "children": [
+          {
+           "id": "nf18t2n5",
+           "url": "https://github.com/cfms-lab/cfmsPINNDrape_dev",
+           "kind": "low",
+           "note": "그럴싸함. 의복추가 필요.",
+           "title": "cfmsPINNDrape",
+           "status": "blocked",
+           "children": [
+            {
+             "id": "gx_pftf_drapeprior_viscull_kdop",
+             "url": "https://github.com/cfms-lab/PFTF_DrapePrior_VisCull_kDop_dev",
+             "kind": "none",
+             "note": "옷감의 좋은 시작 상태와 안전한 충돌 필터를 결합해 천 계산을 빠르게 하려는 새 연구선이다. (graph: SFTF_DrapePrior 보완 + PFTF_VisCull_kDop 확장)",
+             "brief": "드레이프 예측과 충돌 필터 결합 가속",
+             "title": "PFTF_DrapePrior_VisCull_kDop",
+             "status": "blocked",
+             "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_DrapePrior_VisCull_kDop_dev"
+            }
+           ],
+           "collapsed": true,
+           "projectPath": "D:\\__VSCode_Projects\\cfmsPINNDrape_dev"
+          }
+         ],
          "collapsed": false,
          "projectPath": "D:\\__VSCode_Projects\\cfmsAutoSew2026_dev"
+        },
+        {
+         "id": "cfmsAutoPlace_JCDE",
+         "dir": "v",
+         "url": "https://github.com/cfms-lab/cfmsAutoPlace2026_dev",
+         "kind": "medium",
+         "note": "cfmsAutoPlace2026_dev의 IJCST 패턴 논문 트랙.",
+         "brief": "IJCST 패턴 관점의 라벨 없는 패턴 배치·조립 유효성 검증",
+         "title": "cfmsAutoPlace_JCDE",
+         "status": "blocked",
+         "children": [],
+         "collapsed": false,
+         "projectPath": "D:\\__CFMS_Projects\\cfmsAutoPlace2026_dev"
         }
        ],
        "collapsed": false,
@@ -693,12 +701,26 @@
       },
       {
        "id": "nio1pg21",
+       "url": "https://github.com/cfms-lab/cfmsDrapeInverse_dev",
        "kind": "todo",
        "note": "",
        "title": "cfmsDrapeInverse",
        "status": "draft",
-       "children": [],
-       "collapsed": false
+       "children": [
+        {
+         "id": "ngi2vmc1",
+         "url": "https://github.com/cfms-lab/cfmsDrapeSCAN_dev",
+         "kind": "todo",
+         "note": "Gate 0 GO. 실 스캔 데이터·마네킹 파일럿 전이며 cfmsDrape/cfmsMiindo를 핵심 실행 기반으로 사용한다.",
+         "brief": "고정형·핸드헬드 스캔 패치를 물리 정합으로 결합하는 인체 계측 연구선",
+         "title": "cfmsDrapeSCAN",
+         "status": "blocked",
+         "children": [],
+         "projectPath": "D:\\__VSCode_Projects\\cfmsDrapeSCAN_dev"
+        }
+       ],
+       "collapsed": false,
+       "projectPath": "D:\\__CFMS_Projects\\cfmsDrapeInverse_dev"
       }
      ],
      "collapsed": false
@@ -731,7 +753,7 @@
            "id": "cfmsHMDispersity",
            "url": "https://github.com/cfms-lab/cfmsHMDispersity_dev",
            "kind": "high",
-           "note": "Journal of Microscopy 투고(2026-11-05, JMI-26-00455). 입자 분산 상태를 국소 질서와 공간 상관으로 보고하는 절차 논문.",
+           "note": "Journal of Microscopy 투고(2026-11-05, JMI-26-00455) → Major revision(2026-12-17). 입자 분산 상태를 국소 질서와 공간 상관으로 보고하는 절차 논문.",
            "brief": "조화함수 기반 다중척도 분산도",
            "title": "cfmsHMDispersity",
            "status": "submitted",
@@ -746,30 +768,20 @@
        "projectPath": "D:\\__KIT_projects\\cfmsDispersityKNN_Dev"
       },
       {
-       "id": "PFTF_OrientCert",
-       "url": "https://github.com/cfms-lab/PFTF_OrientCert_dev",
-       "kind": "medium",
-       "note": "2026-11-01 통합편 — 옛 1편 AsymTensor(층 분할 탐색)와 2편 인증을 한 편으로. Computer-Aided Design 예정, 저자 박명진 · 은종현 · 설인환*",
-       "brief": "배향 점수 전역 최솟값의 인증(층 분할 탐색 포함)",
-       "title": "PFTF_OrientCert",
-       "status": "draft",
-       "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_OrientCert_dev"
-      },
-      {
        "id": "nuzx6yz7",
        "url": "https://github.com/cfms-lab/TSE_SEM2026_dev",
        "kind": "low",
-       "note": "한국복합재료학회지 투고 2026-09-22 (은종현 교수 측 투고, 박명진·은종현*·설인환*, 접수번호 S-26-0085) → 1차 수정후 게재 → 2026-11-12 수정본 → 2026-11-12 게재가(원고번호 PAPER-26-081). 최종본 제출 남음.",
+       "note": "한국복합재료학회지 투고 2026-09-22 (은종현 교수 측 투고, 박명진·은종현*·설인환*, 접수번호 S-26-0085) → 1차 수정후 게재 → 2026-11-12 수정본 → 2026-11-12 게재가(원고번호 PAPER-26-081) → 2026-12-22 교정본 수령 · 교정 회신 · 인쇄중(Vol. 39 No. 6).",
        "title": "TSE_SEM1_Bezier",
-       "status": "accepted",
+       "status": "inprint",
        "children": [
         {
          "id": "n9ccnpv1",
          "url": "https://github.com/cfms-lab/TSE_SEM2026_dev",
          "kind": "low",
-         "note": "한국섬유공학회지 투고 2026-10-09 (학문후속세대논문상 트랙, 박명진·은종현*·설인환) → 2026-10-22 수정본(26M-10-043) → 2026-10-23 게재가. 최종본 제출 남음.",
+         "note": "한국섬유공학회지 투고 2026-10-09 (학문후속세대논문상 트랙, 박명진·은종현*·설인환) → 2026-10-22 수정본(26M-10-043) → 2026-10-23 게재가 → 2026-12-02 in print(2026-12-31 발행 예정).",
          "title": "TSE_SEM2_Tensor",
-         "status": "accepted",
+         "status": "inprint",
          "children": [
           {
            "id": "nggbas52",
@@ -796,7 +808,7 @@
        "note": "두 겹 점데이터 응용분야?",
        "brief": "떨어진 두 표면 분리로 위상 오류 감소",
        "title": "PFTF_GFiberCT",
-       "status": "accepted",
+       "status": "inprint",
        "children": [],
        "collapsed": false,
        "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_GFiberCT_dev"
@@ -805,7 +817,7 @@
        "id": "SFTF_Holonomy",
        "url": "https://github.com/cfms-lab/SFTF_Holonomy_dev",
        "kind": "high",
-       "note": "JCDE·IJMF 를 거쳐 Fibers and Polymers 에 투고했다(2026-11-03, FIPO-D-26-01939). 적합 파라미터 0개로 치수 기입된 반구 성형 실측 29점을 MAE 0.57° 로 맞힌다.",
+       "note": "JCDE·IJMF·Fibers and Polymers·Applied Composite Materials 를 거쳐 The Journal of The Textile Institute 에 투고했다(2026-11-25). 적합 파라미터 0개로 치수 기입된 반구 성형 실측 29점을 MAE 0.57° 로 맞힌다.",
        "brief": "전단각은 망이 둘러싼 총 Gauss 곡률이라는 항등식",
        "title": "SFTF_Holonomy",
        "status": "submitted",
@@ -818,7 +830,18 @@
          "brief": "복합재 섬유 방향 고려한 제작 방향",
          "title": "SFTF_Composite",
          "status": "draft",
-         "children": [],
+         "children": [
+          {
+           "id": "PFTF_OrientCert",
+           "url": "https://github.com/cfms-lab/PFTF_OrientCert_dev",
+           "kind": "medium",
+           "note": "2026-11-01 통합편 — 옛 1편 AsymTensor(층 분할 탐색)와 2편 인증을 한 편으로. Computer-Aided Design 예정, 저자 박명진 · 은종현 · 설인환*",
+           "brief": "배향 점수 전역 최솟값의 인증(층 분할 탐색 포함)",
+           "title": "PFTF_OrientCert",
+           "status": "draft",
+           "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_OrientCert_dev"
+          }
+         ],
          "collapsed": false,
          "projectPath": "D:\\__SFTF_Projects(2026)\\SFTF_Composite_dev"
         }
@@ -893,7 +916,7 @@
          "projectPath": "D:\\__SFTF_Projects(2026)\\SFTF_SewerPOC_dev"
         }
        ],
-       "collapsed": false,
+       "collapsed": true,
        "projectPath": "D:\\__SFTF_Projects(2026)\\_SFTF_applications\\projects\\SFTF_UrbanTraffic_dev"
       }
      ],
@@ -948,7 +971,7 @@
          "projectPath": "D:\\__SFTF_Projects(2026)\\SFTF_InjMold_dev"
         }
        ],
-       "collapsed": false,
+       "collapsed": true,
        "projectPath": "D:\\__PFTF_Projects(2026)\\_PFTF_applications\\projects\\AnisoShrink_dev"
       }
      ],
@@ -1142,6 +1165,12 @@
     "from": "nafefnc3",
     "type": "engine",
     "label": "지지 점수 시험"
+   },
+   {
+    "to": "SFTF_DrapeOverprint",
+    "from": "cfmsdrape",
+    "type": "engine",
+    "label": "착장 형상"
    }
   ],
   "title": "CFMS 프로젝트 관계도 2026",
@@ -1167,7 +1196,7 @@
   "statusCleanupVersion": "2026-08-22",
   "bezierAcceptedVersion": "2026-11-12",
   "choMoldWarpDICVersion": "2026-09-22",
-  "drapeOverprintVersion": "2026-11-21",
+  "drapeOverprintVersion": "2026-11-21b",
   "gfiberCtRenameVersion": "2026-09-11",
   "hipDetectMergeVersion": "2026-10-23",
   "hipDetectSplitVersion": "2026-09-10",
