@@ -42,13 +42,17 @@ const ALWAYS = [STRATEGY, "리젝", "desk.?reject", "submission-details", "snapp
 const REVIEW = ["reject", "desk", "심사위원", "심사자", "reviewer", "referee"];
 const banned = (words) => new RegExp(words.join("|"), "i");
 export const BAN = { mindmap: banned([...ALWAYS, ...REVIEW]), todo: banned([...ALWAYS, ...REVIEW]), upjuk: banned(ALWAYS) };
+// 저널 포털의 표준 상태 이름은 심사 경위가 아니다 — publish-portfolio.mjs 공개금지() 의 「상태빼기」와 같은 목록을 지운 뒤 검사한다.
+// 발행기는 2026-12-09 사용자 지시로 이 이름들을 통과시키는데 여기만 막아 굳히기가 멈췄다(2026-12-29, cfmsDispersityProp ToDo 「Awaiting
+// Reviewer Scores」). 「Reviewer」 단독이나 의견 문장은 그대로 막힌다. 두 목록이 같은지는 check-fallbacks.mjs 가 본다.
+export const PORTAL_STATUS = /\bAwaiting Reviewer (?:Assignment|Selection|Invitation|Scores)\b|\bReviewers? (?:Assigned|Invited)\b/gi;
 
 // 값 속 모든 글자를 훑어 걸린 곳을 「경로: 낱말」로 돌려준다(값 전체는 찍지 않는다).
 export function leaks(value, re, label) {
   const hits = [];
   const walk = (v, at) => {
     if (typeof v === "string") {
-      const m = v.match(re);
+      const m = v.replace(PORTAL_STATUS, "").match(re);
       if (m) hits.push(`${at}: 「${m[0].includes("@") ? m[0].replace(/^[^@]+/, "…") : m[0]}」`);
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${at}[${i}]`));
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${at}.${k}`);

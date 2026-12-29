@@ -10,10 +10,19 @@
 // 실제 브라우저로 표를 막아 보는 시험은 scripts/check-offline.mjs(크롬 필요, 따로 돌린다)다.
 import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { BAN, UPJUK_FIELDS, leaks } from "./bake-fallbacks.mjs";
+import { BAN, PORTAL_STATUS, UPJUK_FIELDS, leaks } from "./bake-fallbacks.mjs";
 
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
 const fail = (message) => { throw new Error(message); };
+
+// 포털 표준 상태 이름은 통과, 「Reviewer」 단독 · 의견 문장은 막힘 — 발행기(publish-portfolio.mjs 공개금지)와 같은 목록이어야 한다(2026-12-29).
+if (!read("scripts/publish-portfolio.mjs").includes(`/${PORTAL_STATUS.source}/gi`)) fail("bake-fallbacks.mjs PORTAL_STATUS must match the 상태빼기 regex in publish-portfolio.mjs 공개금지()");
+for (const ok of ["Awaiting Reviewer Assignment", "Awaiting Reviewer Selection", "Awaiting Reviewer Invitation", "Awaiting Reviewer Scores", "Reviewers Assigned", "Reviewer Invited"]) {
+  if (leaks([ok], BAN.todo, "t").length) fail(`portal status 「${ok}」 must pass the ToDo guard`);
+}
+for (const bad of ["Reviewer", "Reviewer 2 asked for more data", "Awaiting Reviewer Scores · referee 1 critique"]) {
+  if (!leaks([bad], BAN.todo, "t").length) fail(`「${bad}」 must be blocked by the ToDo guard`);
+}
 
 // ① 예비 파일
 const files = {
