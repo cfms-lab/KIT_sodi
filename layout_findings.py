@@ -271,7 +271,7 @@ POS = {
     "SFTF_Clustering": (640, 150),
     # 2026-12-29: SFTF_OrientCand(2026-12-03 표에서 node_parent 로 붙은 노드)를 파일에 구웠다 — 오프라인 · graph3d 에도 보이게.
     # 자리는 표(graph_positions)에 저장된 웹 좌표 그대로다(부모 Tomo_SFTF 오른쪽 위).
-    "SFTF_OrientCand": (450, 190),
+    "SFTF_OrientCand": (530, 80),
     "PFTF": (530, 420),
     # 2026-10-24: PFTF 의 자식 PartialCost 를 세웠다(사용자). 자리는 같은 날 14:54 에 저장된 웹 배치(PFTF 620,420)
     # 에서 잰 PFTF 왼쪽 아래 빈 칸이다 — 부모까지의 선이 엇갈리는 곡선 0, 가장 가까운 노드 221 · 곡선 63px, 훌 밖.
