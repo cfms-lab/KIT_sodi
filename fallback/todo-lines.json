@@ -11,7 +11,7 @@
   {"id":"cfmsDrape","todo":"논문 트랙 아님 — 엔진"},
   {"id":"cfmsDrapeInverse","todo":"직물 촬영 필요"},
   {"id":"cfmsDrapeSCAN","todo":"마네킹 스캔 촬영 필요"},
-  {"id":"cfmsGNM","todo":"실제 인체 계측 자료와 대조"},
+  {"id":"cfmsGNM","todo":"가슴 규칙 시험(새 50구)"},
   {"id":"cfmsHipDetect","todo":"Awaiting EIC"},
   {"id":"cfmsHMDispersity","todo":"Revision needed(D-2027-03-17)"},
   {"id":"cfmsMiindo","todo":"논문 트랙 아님 — 모노레포"},
