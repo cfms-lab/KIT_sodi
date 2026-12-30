@@ -271,7 +271,7 @@ POS = {
     "SFTF_Clustering": (640, 150),
     # 2026-12-29: SFTF_OrientCand(2026-12-03 표에서 node_parent 로 붙은 노드)를 파일에 구웠다 — 오프라인 · graph3d 에도 보이게.
     # 자리는 표(graph_positions)에 저장된 웹 좌표 그대로다(부모 Tomo_SFTF 오른쪽 위).
-    "SFTF_OrientCand": (530, 80),
+    "SFTF_OrientCand": (520, 80),
     "PFTF": (530, 420),
     # 2026-10-24: PFTF 의 자식 PartialCost 를 세웠다(사용자). 자리는 같은 날 14:54 에 저장된 웹 배치(PFTF 620,420)
     # 에서 잰 PFTF 왼쪽 아래 빈 칸이다 — 부모까지의 선이 엇갈리는 곡선 0, 가장 가까운 노드 221 · 곡선 63px, 훌 밖.
@@ -395,6 +395,9 @@ POS = {
     # x < -640 에는 노드가 없어서, 가장 가까운 노드·선이 둘 다 241px 이고 Drape 훌은 빈 왼쪽으로만 는다.
     # 훌 안쪽 빈칸 (-360, 1190) 은 IJCST–cfmsDrape 선과 63px 라 버렸다. 표에 행이 없으니 웹도 이 씨앗을 쓴다.
     "cfmsSXJacobian": (-170, 850),
+    # 2026-12-30: cfmsGNM(2026-12-29 표에서 node_parent 로 붙은 노드)을 파일에 구웠다 — 오프라인 · graph3d 에도 보이게.
+    # 자리는 표(graph_positions)에 저장된 웹 좌표 그대로다(부모 cfmsMiindo 왼쪽 아래).
+    "cfmsGNM": (-330, 630),
 }
 
 # 노드 id 가 노트 이름에서 규칙으로 나오지 않는 트랙 노드 → (볼트 노트 stem,
@@ -589,7 +592,9 @@ HYPEREDGES = [
      "kind": "topic",
      "nodes": ["cfmsMiindo", "cfmsDrape", "cfmsCIPC", "cfmsPINNDrape", "cfmsPINNCAD",
                "cfmsAutoPlace_JCDE", "SFTF_DrapePrior", "PFTF_DrapePrior_VisCull_kDop",
-               "cfmsAutoGrading", "cfmsSXJacobian"],
+               "cfmsAutoGrading", "cfmsSXJacobian",
+               # 2026-12-30: cfmsGNM — 볼트 노트 node_hull: Drape(12-29 표에서 붙던 것을 파일에 구웠다)
+               "cfmsGNM"],
      "fill": "#f9d3b4", "color": "#e8955a", "labelColor": "#b35f24",
      "fillAlpha": 1.0, "strokeAlpha": 0.85, "labelAlpha": 0.95,
      "lineWidth": 3, "dash": [12, 6], "scale": 1.10},
@@ -852,6 +857,9 @@ QUALITY_ROWS = [
     # cfmsDrape 엔진 연결은 작은 천에서 확인, 실제 의복 검증 전」. 투고본(굽힘 미분 근사의 두 효과)에 맞춰 바꿨다.
     # 볼트 Rules §8 대로 grade_note · next_gate · 게이트 수치를 옮기지 않고 소개와 단계만 싣는다.
     ("cfmsSXJacobian", "cfmsSXJacobian", "상", "근사한 굽힘 미분이 암시적 의복 시뮬레이션에 만드는 가짜 모서리 힘과 수치 끌림을, 조건 함수 한 줄에서 생성한 정확·Gauss–Newton 미분과 견준 원고; 2026-11-15 TVC 투고(원고번호 할당중)"),
+    # 2026-12-30: 표에서만 붙던 cfmsGNM 을 구웠다. 등급은 볼트 grade(ToDo — 2026-12-29 착수, 판정 보류)와 같다.
+    # 공개 툴팁이라 시험 판정 · 수치는 옮기지 않고 무엇을 하는 설계선인지만 적는다(cfmsSXJacobian 과 같은 규칙).
+    ("cfmsGNM", "cfmsGNM", "ToDo", "공개 통계 인체 모델(GNM Body)에서 의복용 치수를 재고 치수에서 체형을 만드는 설계선; 2026-12-29 착수, 같은 사람의 스캔 · 손 계측과 대조 중"),
 ]
 QUALITY_ROWS = [row for row in QUALITY_ROWS if row[0] not in HIDDEN_NODE_IDS]
 
@@ -918,6 +926,8 @@ INTRODUCTIONS = {
     "cfmsAutoGrading": "이미 그린 옷 패턴을 입는 사람의 몸 특징점 좌표로 다시 적어, 치수가 달라도 같은 값을 내는 스타일 코드와 그레이딩 불변 점수를 만드는 도구다.",
     # 2026-11-15 투고본(굽힘 미분 어림의 두 효과)에 맞춤(사용자 승인, 볼트 intro 와 같다). 앞 문구: 「의복 시뮬레이션에서 힘의 식 한 줄만 쓰면, 그 미분(Jacobian)과 빠른 데이터 배치(SoA)를 자동으로 만들어 주는 도구다.」
     "cfmsSXJacobian": "옷 시뮬레이션에서 굽힘 힘의 미분을 어림하면 천 가장자리를 당기는 가짜 힘과 움직임을 늦추는 수치 끌림이 생긴다는 것을, 프로그램이 유도한 정확한 미분과 견줘 밝히고 그 크기를 식으로 맞힌 연구다.",
+    # 2026-12-30: 볼트 cfmsGNM intro 와 같은 문구다.
+    "cfmsGNM": "구글이 공개한 3차원 사람 몸 모델에서 옷 만들 때 쓰는 치수를 재고, 거꾸로 치수를 넣으면 그 치수의 몸을 만들어 주는 방법을 찾는 연구다.",
     "TSE_SEM3_AutoTune": "정답을 모르는 실제 사진에서도 측정기의 손잡이를 스스로 안전하게 맞추는 방법을 다루는 연구다.",
 }
 
@@ -1910,6 +1920,29 @@ CFMS_SXJACOBIAN_NODE = {
 }
 
 
+# 2026-12-30: cfmsGNM — 2026-12-29 볼트 노트 node_parent(cfmsMiindo) · node_hull(Drape)로 표에서 붙던 노드를
+# 파일에 구웠다(사용자 지시 — 표를 못 읽으면 graph 가 이 노드를 빼고 그렸다). status todo · grade ToDo · stage undecided 라
+# 흰 바탕 · 검정 외곽선(community 4). 공개 통계 인체 모델 GNM Body 로 의복 치수를 재고 치수에서 체형을 만드는 연구다.
+# 부모 화살표는 GNM_GOAL_EDGES. 노트의 node_parent 는 그대로 둔다 — 파일에 있으면 graph 는 「이미 있다」로 보고 다시 붙이지
+# 않는다(mindmap 은 계속 그 칸으로 붙인다).
+CFMS_GNM_NODE = {
+    "id": "cfmsGNM",
+    "label": "cfmsGNM",
+    "color": {"background": "#ffffff", "border": "#000000",
+               "highlight": {"background": "#ffffff", "border": "#000000"}},
+    "size": 15.4,
+    "font": {"size": 13, "color": "#333333", "bold": False},
+    "title": "cfmsGNM — ToDo: GNM 인체 모델에서 의복 치수를 재고 치수로 체형을 만든다",
+    "community": 4,
+    "community_name": "ToDo",
+    "source_file": "cfmsGNM.md",
+    "file_type": "concept",
+    "degree": 1,
+    "_intro": INTRODUCTIONS["cfmsGNM"],
+    "_project_path": PROJECT_PATHS.get("cfmsGNM", r"D:\__CFMS_Projects\cfmsGNM_dev"),
+}
+
+
 # 2026-10-24: 볼트에 새로 선 PartialCost(사용자 지시). PFTF 프레임워크가 성과 없이 보류되면서, 같은 저장소
 # (PFTF_dev, draft_keyword PartialCost)에서 따로 준비한 TDP 예정 원고를 PFTF 의 자식 노드로 세웠다. 등급 中 ·
 # stage draft 는 둘 다 볼트 값이고, 색·community 는 quality_lookup 이 QUALITY_ROWS 로 덮으므로 여기 적은 값은
@@ -2101,6 +2134,7 @@ TODO_NODES = [
     PARTIALCOST_NODE,
     ORIENTCERT_NODE,
     ORIENTCAND_NODE,
+    CFMS_GNM_NODE,
 ]
 
 TODO_EDGES = [
@@ -2753,6 +2787,19 @@ SXJACOBIAN_GOAL_EDGES = [
     },
 ]
 
+# ------------------------------------------------ cfmsGNM 의 부모 (2026-12-30)
+# 12-29 부터 표(node_parent)로 붙던 캡션 없는 실선을 파일 정본으로 올렸다. 볼트 depends_on = [mhcore] 가 근거다 — mhcore 는
+# cfmsMiindo 모노레포 안의 표준 바디 엔진이라 cfmsAnatomy 와 같은 부모다. Anatomy · AutoGrading 은 실측 대조 전이라 점선 · 잠정이지만
+# 이 노드는 같은 사람의 스캔 · 손 계측과 이미 대조했으므로(볼트 grade_note) 표에서 보이던 대로 실선이다.
+# 범주는 확장 — 표준 바디를 공개 통계 인체 모델로 넓혀 치수와 체형을 오간다. 둘 다 투고 전이라 방향은 부모 → 자식(표의 선과 같다).
+GNM_GOAL_EDGES = [
+    _autoplace_goal_edge(
+        "cfmsMiindo", "cfmsGNM", "치수·체형 변환",
+        "표준 바디 엔진(mhcore)을 가진 의복 모노레포에서, 공개 통계 인체 모델(GNM Body)로 의복 치수를 재고 치수에서 체형을 만드는 쪽으로 넓힌다",
+        "확장",
+    ),
+]
+
 # ------------------------------------------------ PartialCost 의 부모 (2026-10-24 사용자 지시)
 # 볼트 depends_on = [PFTF] 이고 같은 저장소·같은 draft/ 에서 갈라진 원고라(cfmsPINNCAD → cfmsHipDetect 와 같은 형태)
 # 계보가 분명하다 — 실선이다. 공개 툴팁이라 방법은 적지 않는다(특허 게이트 전).
@@ -3203,7 +3250,7 @@ def _preserve_goal_edges(match):
         for edge in DYNAMIC_TARGET_SEARCH_GOAL_EDGES + COAUTHOR_KIM_GOAL_EDGES
         + JEON_GOAL_EDGES + MOLD_GOAL_EDGES + CHO_GOAL_EDGES + DISPERSITY_GOAL_EDGES
         + ANATOMY_GOAL_EDGES + AUTOGRADING_GOAL_EDGES + SXJACOBIAN_GOAL_EDGES
-        + PARTIALCOST_GOAL_EDGES + ORIENTCERT_GOAL_EDGES + ORIENTCAND_GOAL_EDGES
+        + PARTIALCOST_GOAL_EDGES + ORIENTCERT_GOAL_EDGES + ORIENTCAND_GOAL_EDGES + GNM_GOAL_EDGES
         + SUBMIT_DEPENDENCY_EDGES
     }
     # 2026-09-24: 사슬이 바뀌면서 cfmsDispersityKNN → cfmsHMDispersity 가 없어졌다. 위 목록에서
@@ -3240,6 +3287,7 @@ def _preserve_goal_edges(match):
     edges.extend(copy.deepcopy(PARTIALCOST_GOAL_EDGES))
     edges.extend(copy.deepcopy(ORIENTCERT_GOAL_EDGES))
     edges.extend(copy.deepcopy(ORIENTCAND_GOAL_EDGES))
+    edges.extend(copy.deepcopy(GNM_GOAL_EDGES))
     edges.extend(copy.deepcopy(SUBMIT_DEPENDENCY_EDGES))
     edges.extend(copy.deepcopy(DISPERSITY_GOAL_EDGES))
     edges.extend(copy.deepcopy(AUTOPLACE_GOAL_EDGES))
