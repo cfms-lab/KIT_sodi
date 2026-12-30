@@ -1,7 +1,7 @@
 {
- "bakedAt": "2026-12-29",
+ "bakedAt": "2026-12-30",
  "source": "mindmaps:cfms",
- "docUpdatedAt": "2026-12-23T13:44:45.077+00:00",
+ "docUpdatedAt": "2026-12-30T12:54:59.642+00:00",
  "data": {
   "root": {
    "id": "root",
@@ -519,6 +519,18 @@
           }
          ],
          "collapsed": true
+        },
+        {
+         "id": "cfmsGNM",
+         "url": "https://github.com/cfms-lab/cfmsGNM_dev",
+         "kind": "todo",
+         "note": "공개 통계 인체 모델 GNM Body 에서 의복용 치수 20종을 재고, 치수에서 체형을 만드는 연구(2026-12-29 착수). 실제 인체 계측 자료와의 대조 전.",
+         "brief": "GNM 인체 모델에서 의복 치수를 재고 치수로 체형을 만든다",
+         "title": "cfmsGNM",
+         "status": "draft",
+         "children": [],
+         "fromTable": true,
+         "projectPath": "D:\\__CFMS_Projects\\cfmsGNM_dev"
         }
        ],
        "collapsed": false,
@@ -548,7 +560,7 @@
            "note": "",
            "brief": "옷감 관통 여부 기준 엔진과 벤치마크",
            "title": "cfmsCIPC",
-           "status": "inprint",
+           "status": "published",
            "children": [
             {
              "id": "nzk1z3i1",
@@ -598,7 +610,7 @@
        "kind": "low",
        "note": "draft2/3 폴더. 지언",
        "title": "TomoSh4",
-       "status": "inprint",
+       "status": "published",
        "children": [
         {
          "id": "ny81ju21",
@@ -606,7 +618,7 @@
          "kind": "low",
          "note": "마네킨 특징점 찾기 개선",
          "title": "TomoSh5",
-         "status": "inprint",
+         "status": "published",
          "children": [],
          "projectPath": "D:\\__SFTF_Projects(2026)\\Tomo_Shell2026-dev"
         }
@@ -779,9 +791,9 @@
          "id": "n9ccnpv1",
          "url": "https://github.com/cfms-lab/TSE_SEM2026_dev",
          "kind": "low",
-         "note": "한국섬유공학회지 투고 2026-10-09 (학문후속세대논문상 트랙, 박명진·은종현*·설인환) → 2026-10-22 수정본(26M-10-043) → 2026-10-23 게재가 → 2026-12-02 in print(2026-12-31 발행 예정).",
+         "note": "한국섬유공학회지 투고 2026-10-09 (학문후속세대논문상 트랙, 박명진·은종현*·설인환*) → 2026-10-22 수정본(26M-10-043) → 2026-10-23 게재가 → 2026-12-02 in print → 2026-12-31 출판(63권 6호 389-402쪽).",
          "title": "TSE_SEM2_Tensor",
-         "status": "inprint",
+         "status": "published",
          "children": [
           {
            "id": "nggbas52",
