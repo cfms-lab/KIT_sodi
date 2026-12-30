@@ -1,7 +1,7 @@
 {
  "bakedAt": "2026-12-30",
  "source": "mindmaps:cfms",
- "docUpdatedAt": "2026-12-30T12:54:59.642+00:00",
+ "docUpdatedAt": "2026-12-30T13:12:42.232+00:00",
  "data": {
   "root": {
    "id": "root",
@@ -524,7 +524,7 @@
          "id": "cfmsGNM",
          "url": "https://github.com/cfms-lab/cfmsGNM_dev",
          "kind": "todo",
-         "note": "공개 통계 인체 모델 GNM Body 에서 의복용 치수 20종을 재고, 치수에서 체형을 만드는 연구(2026-12-29 착수). 실제 인체 계측 자료와의 대조 전.",
+         "note": "공개 통계 인체 모델 GNM Body 에서 의복용 치수 20종을 재고, 치수에서 체형을 만드는 연구(2026-12-29 착수). 80명의 스캔 · 손 계측과 대조해 보니 기본 치수는 재현되고 몸통 형상은 미리 정한 기준에 못 미쳤다.",
          "brief": "GNM 인체 모델에서 의복 치수를 재고 치수로 체형을 만든다",
          "title": "cfmsGNM",
          "status": "draft",
