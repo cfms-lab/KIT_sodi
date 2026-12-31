@@ -35,7 +35,7 @@
   {"id":"PFTF_kDop","todo":"PFTF_VisCull_kDop 로 통합"},
   {"id":"PFTF_LostPuppy","todo":"논문 트랙 아님"},
   {"id":"PFTF_Minesweeper","todo":"논문 트랙 아님"},
-  {"id":"PFTF_OrientCert","todo":"과제 병기 → 공저자 동의 → CAD (다음 투고)"},
+  {"id":"PFTF_OrientCert","todo":"최종 빌드 → CAD (다음 투고)"},
   {"id":"PFTF_Radiotherapy","todo":"공개 코호트 검증 필요"},
   {"id":"PFTF_RainNowcast","todo":"국내 사례 추가 필요"},
   {"id":"PFTF_Solar","todo":"실측 기상데이터 확보"},
