@@ -31,20 +31,24 @@
   body{margin:0;font-family:"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:#222;font-size:14px}
   header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   header h1{font-size:18px;margin:0;font-weight:600}
-  header .sub{font-size:12px;opacity:.85}
   .authbar{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px}
   .authbar input{padding:5px 7px;border:1px solid rgba(255,255,255,.5);border-radius:5px;font-size:12px;background:rgba(255,255,255,.92)}
   .pill{background:rgba(255,255,255,.15);padding:4px 10px;border-radius:12px}
-  /* 저자 거르기 — 2027-01-01 「검색」 입력 칸 줄을 걷으며 머리글 띠로 옮겼다. 모양은 로그인 칸 입력과 같다. */
-  .hdr-author{display:flex;align-items:center;gap:6px;font-size:12px}
-  .hdr-author select{padding:4px 6px;border:1px solid rgba(255,255,255,.5);border-radius:5px;font-size:12px;background:rgba(255,255,255,.92);color:#222;max-width:230px}
+  /* 통계 제목 줄 — 제목 왼쪽, 저자 거르기 오른쪽. 저자 칸은 2027-01-01 「검색」 입력 칸 줄을 걷으며 머리글 띠로 갔다가 같은 날 여기로 왔다(사용자 지시). */
+  .stats-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}
+  .stats-head h3{margin:0;color:var(--green-ink);font-size:14px}
+  .stats-author{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx-label)}
+  .stats-author select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:12px;background:#fff;color:#222;max-width:230px}
   .btn{background:var(--green);color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600}
   .btn:hover{background:var(--green-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
   .btn.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
   .btn.danger{background:#c62828}
   .btn.sm{padding:5px 10px;font-size:12px}
-  .layout{display:flex} .sidebar{width:500px;min-width:500px;padding:16px;border-right:1px solid var(--line);background:#fafbfa;height:calc(100vh - 108px);overflow:auto}
-  .main{flex:1;padding:16px 22px;height:calc(100vh - 108px);overflow:auto}
+  /* 2027-01-01: 높이를 calc(100vh - 108px) 로 박던 것을 걷었다 — 108px 는 머리글 띠 + 「검색」 입력 칸 줄이었고, 입력 칸 줄을 걷자
+     화면 아래에 56px 빈 띠가 남았다. 이제 body 를 세로 flex 로 두고 머리글 띠(줄이 넘쳐 두 줄이 돼도) · 알림 줄 밑을 두 칸이 채운다. */
+  body{display:flex;flex-direction:column;height:100vh}
+  .layout{display:flex;flex:1;min-height:0} .sidebar{width:500px;min-width:500px;padding:16px;border-right:1px solid var(--line);background:#fafbfa;overflow:auto}
+  .main{flex:1;padding:16px 22px;overflow:auto}
   .stats-table{border-collapse:collapse;width:100%;font-size:12px}
   .stats-table th,.stats-table td{border:1px solid var(--line);padding:3px;text-align:center;white-space:nowrap}
   .stats-table th{background:var(--green);color:#fff;line-height:1.15} .stats-table .yr{background:#eef3ee;font-weight:600}
@@ -61,6 +65,20 @@
   .stats-table th button.hl{background:none;border:0;padding:0;color:inherit;font:inherit;line-height:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
   .stats-table th button.hl:hover{text-decoration-thickness:2px}
   .stats-hint{margin:0 2px 6px;font-size:11.5px;line-height:1.45;color:var(--tx-label)} .stats-hint b{color:var(--green-ink)}
+  /* SCIE · 국내논문 출판 편수 그래프 (2027-01-01 사용자 지시 — 통계표 아래 여백). 막대 색은 dataviz 기본 팔레트 1 · 2번(파랑 · 주황)을
+     사이드바 바탕에서 검증했다 — 밝은 #fafbfa 에서 주황이 2.77:1 이라 줄 이름표와 위 통계표(숫자 표)가 보충하고, 어두운 #22262b 는 모두 3:1 이상.
+     글자는 글자 색만 쓴다(막대 색 아님). 눈금선 · 기준선은 1px 실선. */
+  .ychart{margin:18px 0 4px;position:relative;--yc-s1:#257de0;--yc-s2:#f47230;--yc-grid:#e4e7e4;--yc-axis:#c2c6c2;--yc-ink:#222;--yc-ink2:var(--tx-label);--yc-sel:rgba(46,125,50,.13);--yc-hover:rgba(0,0,0,.05)}
+  .ychart h4{margin:0 0 2px;font-size:13px;color:var(--green-ink)}
+  .ychart .ysub{margin:0 0 8px;font-size:11.5px;line-height:1.45;color:var(--tx-label)}
+  .ychart svg{display:block;overflow:visible}
+  .ychart svg *{pointer-events:none} .ychart svg .band{pointer-events:all;cursor:pointer;fill:transparent}
+  .ychart .band.on{fill:var(--yc-sel)} .ychart .band.hover{fill:var(--yc-hover)} .ychart .band.on.hover{fill:var(--yc-sel)}
+  .ychart .tip{position:absolute;pointer-events:none;display:none;z-index:5;background:#fff;color:var(--yc-ink);border:1px solid rgba(11,11,11,.12);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:6px 9px;font-size:12px;line-height:1.55;white-space:nowrap}
+  .ychart .tip .t{color:var(--yc-ink2);font-size:11px}
+  .ychart .tip b{font-variant-numeric:tabular-nums;margin-right:5px}
+  .ychart .tip i{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:6px}
+  .ychart .tip small{color:var(--yc-ink2)}
   .cnt{background:none;border:none;color:var(--green);cursor:pointer;font-weight:600;font-size:12px;text-decoration:underline}
   .yearsep{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
   .yearsep .y{font-size:20px;font-weight:700;color:var(--green-d)} .yearsep .ln{flex:1;height:2px;background:var(--line)}
@@ -122,6 +140,7 @@
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;opacity:0;transition:.3s;z-index:99}
   .toast.show{opacity:1}
   @media (max-width:1100px){
+    body{display:block;height:auto}
     .layout{display:block}
     .sidebar{width:100%;min-width:0;height:auto;max-height:48vh;border-right:0;border-bottom:1px solid var(--line)}
     .main{height:auto;min-height:52vh}
@@ -140,7 +159,7 @@
     --green-ink:var(--dk-green); --tx-label:var(--dk-muted); --tx-note:var(--dk-muted); --tx-faint:var(--dk-faint)}
   html[data-theme="dark"] header{background:linear-gradient(135deg,#255a2b,#173d1b);color:var(--dk-strong)}
   html[data-theme="dark"] .authbar input{background:var(--dk-raised);color:var(--dk-text);border-color:var(--dk-border)}
-  html[data-theme="dark"] .hdr-author select{background:var(--dk-raised);color:var(--dk-text);border-color:var(--dk-border)}
+  html[data-theme="dark"] .stats-author select{background:var(--dk-raised);color:var(--dk-text);border-color:var(--dk-border)}
   html[data-theme="dark"] .btn{background:#2b6e30;color:var(--dk-strong)}
   html[data-theme="dark"] .btn:hover{background:#235a28}
   html[data-theme="dark"] .btn.secondary{background:var(--dk-raised);color:var(--dk-green);border-color:#4f8f57}
@@ -152,6 +171,8 @@
   html[data-theme="dark"] .stats-table .sum td{background:#1f3a24}
   html[data-theme="dark"] .stats-table th.on,html[data-theme="dark"] .stats-table td.yr.on{background:var(--dk-green);color:#10261a;box-shadow:none}
   html[data-theme="dark"] .stats-table td.yr.on a{color:#10261a}
+  html[data-theme="dark"] .ychart{--yc-s1:#338ced;--yc-s2:#e76624;--yc-grid:#353b43;--yc-axis:#525a64;--yc-ink:var(--dk-text);--yc-sel:rgba(124,196,138,.16);--yc-hover:rgba(255,255,255,.06)}
+  html[data-theme="dark"] .ychart .tip{background:var(--dk-raised);border-color:var(--dk-border);box-shadow:var(--dk-shadow)}
   html[data-theme="dark"] .cnt{color:var(--dk-green)}
   html[data-theme="dark"] .yearsep .y{color:var(--dk-green)}
   html[data-theme="dark"] .paper{background:var(--dk-surface);border-color:var(--dk-border-soft)}
@@ -184,8 +205,6 @@
 <header>
   <a href="index.html" style="color:inherit;text-decoration:none;font-size:13px;background:rgba(255,255,255,.18);padding:4px 11px;border-radius:12px">← 홈</a>
   <h1>KIT CFMS Journal List</h1>
-  <span class="sub">클라우드 · 종류별 검색 (정본은 옵시디언 볼트)</span>
-  <label class="hdr-author">저자<select id="fAuthor" onchange="doSearch()"><option value="ALL">ALL</option></select></label>
   <div class="hdr-end">
     <span class="theme-slot" data-theme-toggle></span>
     <div class="authbar" id="authbar"></div>
@@ -194,11 +213,13 @@
 
 <div class="banner" id="banner"></div>
 <!-- 2027-01-01 사용자 지시: 「검색」 입력 칸 줄(종류 · 저자 · 평가연도 From/To · 검색 · 새로고침 · 깜빡임 · 읽기 전용 안내)을 걷었다.
-     종류 · 평가연도는 통계표 클릭(FILTER), 저자는 위 머리글 띠로 옮겼다. 깜빡임은 graph · mindmap · portfolio 의 공용 스위치를 따른다. -->
+     종류 · 평가연도는 통계표 클릭(FILTER), 저자는 머리글 띠로 옮겼다가 같은 날 통계 제목 줄 오른쪽으로 다시 옮겼다(사용자 지시).
+     깜빡임은 graph · mindmap · portfolio 의 공용 스위치를 따른다. 머리글 띠의 부제목(「클라우드 · 종류별 검색 …」)도 같은 날 뺐다. -->
 
 <div class="layout">
   <aside class="sidebar">
-    <h3 style="margin:4px 0 10px;color:var(--green-ink);font-size:14px">통계 (Statistics)</h3>
+    <div class="stats-head"><h3>통계 (Statistics)</h3>
+      <label class="stats-author">저자<select id="fAuthor" onchange="doSearch()"><option value="ALL">ALL</option></select></label></div>
     <div id="statsArea"></div>
   </aside>
   <main class="main">
@@ -404,7 +425,7 @@ let URL_YEAR_PENDING=(()=>{const y=parseInt(new URLSearchParams(location.search)
 let URL_CATEG_PENDING=(()=>{const c=(new URLSearchParams(location.search).get("categ")||"").trim().toUpperCase();return /^[A-Z]{2,4}$/.test(c)?c:null;})();
 // 2027-01-01: 통계표 평가연도를 처음 누른 해(시작 연도). 다음에 다른 해를 누르면 그 둘 사이가 범위가 되고 비워진다(yearLink).
 let YEAR_ANCHOR=null;
-/* 2027-01-01: 거르기 상태 — 「검색」 입력 칸(fCateg · fFrom · fTo)을 걷고 이 값을 통계표 클릭이 바꾼다(사용자 지시). 저자는 머리글 띠의 fAuthor.
+/* 2027-01-01: 거르기 상태 — 「검색」 입력 칸(fCateg · fFrom · fTo)을 걷고 이 값을 통계표 클릭이 바꾼다(사용자 지시). 저자는 통계 제목 줄의 fAuthor.
    to=9999 는 「아직 안 정함」 — initUI 가 첫 화면 최댓값으로 바꾼다. LAST_MAX_Y 는 그 최댓값(다시 그릴 때 「모든 해」였는지 가리는 데 쓴다). */
 const FILTER={categ:"ALL",from:1998,to:9999};
 let LAST_MAX_Y=-Infinity;
@@ -736,8 +757,75 @@ function renderStats(){const cats=presentCategs().filter(c=>c!=="TODO"); // ToDo
     h+=`<td><button class="cnt" onclick="quickFilter('ALL',${y})"><b>${formatPublicationCounts(row)}</b></button></td></tr>`;}
   h+='<tr class="sum"><td>Sum</td>'+cats.map(c=>`<td>${formatPublicationCounts(sums[c])}</td>`).join("")+`<td>${formatPublicationCounts(grand)}</td></tr></table>`;
   document.getElementById("statsArea").innerHTML=h;
+  renderYearChart();
   markStats();
 }
+/* ===== SCIE · 국내논문 출판 편수 그래프 (2027-01-01 사용자 지시 — 「통계 테이블 아래 여백에 연도별로 간단히」) =====
+   통계표 밑에 작은 막대그래프 두 줄(SCIE 위 · 국내논문 아래)을 그린다. 두 줄은 세로 눈금과 연도 축이 같아 위아래로 견줄 수 있다.
+   · 숫자는 출판(PrintStatus 1)만 — 통계표 칸의 앞 숫자와 같다. 로그인하면 보이는 진행 중 원고는 툴팁에만 「진행 중 n」으로.
+   · 줄마다 이름표가 있어 색에만 기대지 않고, 숫자를 읽는 표는 바로 위 통계표다(툴팁은 거들 뿐).
+   · 연도 띠를 누르면 통계표의 평가연도를 누른 것과 같다(yearLink — 두 번 누르면 범위). 고른 범위는 띠를 옅게 칠한다(markStats).
+   · 색은 .ychart 의 CSS 변수라 다크 모드는 CSS 만으로 바뀐다. 툴팁 글은 textContent 로 넣는다. */
+const YC_SERIES=[{c:"IJ",name:"SCIE",v:"--yc-s1"},{c:"DJ",name:"국내논문",v:"--yc-s2"}];
+function renderYearChart(){
+  const area=document.getElementById("statsArea"); if(!area)return;
+  const ys=PAPERS.map(evalYear).filter(y=>y>=1900); if(!ys.length)return;
+  const y0=Math.min(...ys), y1=Math.max(...ys), n=y1-y0+1;
+  const data={};   // data[종류][연도] = {published, other}
+  for(const s of YC_SERIES){data[s.c]={};for(let y=y0;y<=y1;y++)data[s.c][y]=publicationCounts(PAPERS.filter(p=>p.CATEG===s.c&&evalYear(p)===y));}
+  const max=Math.max(1,...YC_SERIES.flatMap(s=>Object.values(data[s.c]).map(d=>d.published)));
+  const top=max<=2?2:Math.ceil(max/2)*2;   // 짝수로 올려 가운데 눈금도 정수
+  const W=Math.max(280,Math.floor(area.clientWidth||440)), L=22, R=4, ROW=76, TITLE=18, PH=ROW-TITLE, GAP=10, XB=18;
+  const plotB=YC_SERIES.length*ROW+(YC_SERIES.length-1)*GAP, H=plotB+XB;
+  const band=(W-L-R)/n, bw=Math.max(3,Math.min(24,Math.round(band*0.62)));
+  const X=y=>L+(y-y0)*band, f1=v=>Math.round(v*10)/10;
+  let s='';
+  for(let y=y0;y<=y1;y++)s+=`<rect class="band" data-y="${y}" x="${f1(X(y))}" y="0" width="${f1(band)}" height="${plotB}"/>`;
+  YC_SERIES.forEach((ser,i)=>{
+    const rt=i*(ROW+GAP), base=rt+ROW, total=Object.values(data[ser.c]).reduce((a,d)=>a+d.published,0);
+    s+=`<rect x="${L}" y="${rt+3}" width="9" height="9" rx="2" fill="var(${ser.v})"/>`+
+       `<text x="${L+14}" y="${rt+12}" font-size="12" fill="var(--yc-ink)"><tspan font-weight="600">${ser.name}</tspan><tspan dx="6" font-size="11" fill="var(--yc-ink2)">출판 ${total}편</tspan></text>`;
+    for(const v of [top/2,top]){const gy=f1(base-v/top*PH);
+      s+=`<line x1="${L}" x2="${W-R}" y1="${gy}" y2="${gy}" stroke="var(--yc-grid)" stroke-width="1"/>`+
+         `<text x="${L-5}" y="${gy+3.5}" font-size="10" text-anchor="end" fill="var(--yc-ink2)">${v}</text>`;}
+    for(let y=y0;y<=y1;y++){const v=data[ser.c][y].published; if(!v)continue;
+      const h=v/top*PH, x0=X(y)+(band-bw)/2, r=Math.min(2,bw/2,h), t=base-h;
+      s+=`<path d="M${f1(x0)},${base}V${f1(t+r)}Q${f1(x0)},${f1(t)} ${f1(x0+r)},${f1(t)}H${f1(x0+bw-r)}Q${f1(x0+bw)},${f1(t)} ${f1(x0+bw)},${f1(t+r)}V${base}Z" fill="var(${ser.v})"/>`;}
+    s+=`<line x1="${L}" x2="${W-R}" y1="${base+.5}" y2="${base+.5}" stroke="var(--yc-axis)" stroke-width="1"/>`;
+  });
+  for(let y=y0;y<=y1;y++)if(y%5===0){const cx=f1(X(y)+band/2);
+    s+=`<line x1="${cx}" x2="${cx}" y1="${plotB}" y2="${plotB+3}" stroke="var(--yc-axis)" stroke-width="1"/><text x="${cx}" y="${H-3}" font-size="10" text-anchor="middle" fill="var(--yc-ink2)">${y}</text>`;}
+  const fig=document.createElement("figure");
+  fig.className="ychart"; fig.id="yChart";
+  fig.innerHTML=`<h4>SCIE · 국내논문 출판 편수</h4><p class="ysub">평가연도별 · 막대에 올리면 편수, 누르면 그해로 거릅니다(두 번 누르면 범위).</p>`+
+    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="평가연도 ${y0}~${y1} SCIE · 국내논문 출판 편수 막대그래프 — 숫자는 위 통계표에 있습니다">${s}</svg><div class="tip"></div>`;
+  area.appendChild(fig);
+  const svg=fig.querySelector("svg"), tip=fig.querySelector(".tip");
+  let cur=null;
+  const show=(ev,b)=>{
+    const y=+b.dataset.y;
+    if(cur!==b){if(cur)cur.classList.remove("hover");b.classList.add("hover");cur=b;
+      tip.replaceChildren();
+      const hd=document.createElement("div");hd.className="t";hd.textContent=`${y} 평가연도 (${y}.3~${y+1}.2)`;tip.appendChild(hd);
+      for(const ser of YC_SERIES){const d=data[ser.c][y], row=document.createElement("div");
+        const key=document.createElement("i");key.style.background=`var(${ser.v})`;
+        const num=document.createElement("b");num.textContent=String(d.published);
+        row.append(key,num,document.createTextNode(ser.name));
+        if(d.other){const sm=document.createElement("small");sm.textContent=` · 진행 중 ${d.other}`;row.appendChild(sm);}
+        tip.appendChild(row);}
+      tip.style.display="block";}
+    const fr=fig.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+    let lx=ev.clientX-fr.left+12; if(lx+tw>fr.width)lx=ev.clientX-fr.left-tw-12;
+    tip.style.left=Math.max(0,lx)+"px"; tip.style.top=Math.max(0,ev.clientY-fr.top-th-10)+"px";
+  };
+  const hide=()=>{if(cur)cur.classList.remove("hover");cur=null;tip.style.display="none";};
+  svg.addEventListener("pointermove",ev=>{const b=ev.target.closest&&ev.target.closest(".band");if(b)show(ev,b);else hide();});
+  svg.addEventListener("pointerleave",hide);
+  svg.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest(".band");if(b)yearLink(ev,+b.dataset.y);});
+}
+let YC_RESIZE=0;   // 사이드바 폭이 바뀌면(좁은 화면 · 창 크기) 다시 그린다
+addEventListener("resize",()=>{clearTimeout(YC_RESIZE);YC_RESIZE=setTimeout(()=>{if(PAPERS.length&&document.getElementById("yChart")){const w=document.getElementById("statsArea").clientWidth;
+  if(Math.abs(w-(+document.querySelector("#yChart svg").getAttribute("width")))>8){document.getElementById("yChart").remove();renderYearChart();markStats();}}},150);});
 // 칸 숫자 · 행 끝 「계」 버튼 — 그 종류(ALL) · 그해 한 해 · 저자 ALL. 평가연도 시작 연도 표시(YEAR_ANCHOR)는 지운다.
 function quickFilter(c,y){FILTER.categ=(c==="ALL"||presentCategs().includes(c))?c:"ALL";
   YEAR_ANCHOR=null;
@@ -750,7 +838,7 @@ function quickFilter(c,y){FILTER.categ=(c==="ALL"||presentCategs().includes(c))?
      전에는 연도 링크가 종류를, 종류 링크가 연도를 ALL 로 되돌렸다(12-31 · 01-01 첫 판). 첫 화면은 모든 종류 · 모든 해라 처음 누를 때는 같다.
    · 되돌리기: 머리글 「평가연도」 = 모든 해 · 「계」 = 모든 종류 · 고른 종류 머리글을 다시 누르면 모든 종류.
    · 지금 고른 것은 표에 칠한다(markStats) — 종류 머리글은 뒤집고 평가연도 칸은 진하게(모든 해면 칠하지 않음). 입력 칸이 없으니 상태는 여기서 보인다.
-   · 입력 칸 줄은 같은 날 걷었다 — 상태는 FILTER(종류 · 평가연도)와 머리글 띠의 저자 칸(fAuthor)이다.
+   · 입력 칸 줄은 같은 날 걷었다 — 상태는 FILTER(종류 · 평가연도)와 통계 제목 줄의 저자 칸(fAuthor)이다.
    · 링크(?year=Y · ?categ=C)는 그대로라 Ctrl · Shift · Alt · ⌘ 클릭은 브라우저에 맡긴다(새 탭 · 새 창). */
 function yearBounds(){const ys=PAPERS.map(evalYear).filter(y=>y>=1900);return{lo:Math.min(1998,...ys),hi:maxEvalYear()};}
 function setYears(a,b){FILTER.from=Math.min(a,b);FILTER.to=Math.max(a,b);}
@@ -764,6 +852,7 @@ function markStats(){
   area.querySelectorAll("td.yr").forEach(td=>{const y=+td.dataset.y;
     td.classList.toggle("on",!allY&&y>=f.from&&y<=f.to);td.classList.toggle("anchor",y===YEAR_ANCHOR);});
   area.querySelectorAll("th[data-c]").forEach(th=>th.classList.toggle("on",th.dataset.c===f.categ));
+  area.querySelectorAll("#yChart .band").forEach(b=>{const y=+b.dataset.y;b.classList.toggle("on",!allY&&y>=f.from&&y<=f.to);});   // 그래프 연도 띠도
   const hint=document.getElementById("statsHint");
   if(hint)hint.innerHTML=YEAR_ANCHOR!==null
     ?`<b>${YEAR_ANCHOR}~</b> 끝 연도를 누르면 ${YEAR_ANCHOR}부터 그 해까지 봅니다. 같은 해를 다시 누르면 ${YEAR_ANCHOR} 한 해로 끝냅니다.`
@@ -954,7 +1043,7 @@ function logout(){SESSION=null;localStorage.removeItem("cfms_session");renderAut
 function renderAuthbar(){
   const bar=document.getElementById("authbar");
   if(isLoggedIn()){
-    bar.innerHTML=`<span class="pill">✔ ${esc(SESSION.email)} (진행 중 업적·PDF 열람)</span>
+    bar.innerHTML=`<span class="pill">✔ ${esc(SESSION.email)}</span>
       <button class="btn secondary sm" onclick="openUpload()" title="PDF 원문 업로드">PDF 업로드</button>
       <button class="btn secondary sm" onclick="logout()">로그아웃</button>`;
   }else{
