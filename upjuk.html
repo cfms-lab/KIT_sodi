@@ -52,6 +52,8 @@
   .stats-table .sum td{background:#e8f5e9;font-weight:700}
   .stats-table .yr a{color:var(--green-ink);text-decoration:underline;text-underline-offset:2px}
   .stats-table .yr a:hover{text-decoration-thickness:2px}
+  .stats-table th a{color:inherit;text-decoration:underline;text-underline-offset:2px}   /* 종류 머리글 링크 (2027-01-01) — 머리글 글자 색 그대로 */
+  .stats-table th a:hover{text-decoration-thickness:2px}
   .cnt{background:none;border:none;color:var(--green);cursor:pointer;font-weight:600;font-size:12px;text-decoration:underline}
   .yearsep{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
   .yearsep .y{font-size:20px;font-weight:700;color:var(--green-d)} .yearsep .ln{flex:1;height:2px;background:var(--line)}
@@ -400,6 +402,8 @@ let PAPERS=[];
 let NODES=[]; // graph/mindmap과 공유하는 프로젝트 노드 (research_outputs, kind='node')
 // 2026-12-31: 주소의 ?year=Y(통계표 평가연도 링크) — initUI 가 처음 한 번만 읽고 비운다. 새로고침 · 로그인 뒤 다시 그릴 때는 고른 거르기를 지킨다.
 let URL_YEAR_PENDING=(()=>{const y=parseInt(new URLSearchParams(location.search).get("year"),10);return y>=1900&&y<=2100?y:null;})();
+// 2027-01-01: 주소의 ?categ=C(통계표 종류 머리글 링크) — URL_YEAR_PENDING 처럼 initUI 가 처음 한 번만 읽고 비운다. ?year=Y 와 함께 오면 그 종류 · 그 연도로 거른다.
+let URL_CATEG_PENDING=(()=>{const c=(new URLSearchParams(location.search).get("categ")||"").trim().toUpperCase();return /^[A-Z]{2,4}$/.test(c)?c:null;})();
 
 function authHeaders(useUser){
   const h={"apikey":CFG.key,"Content-Type":"application/json"};
@@ -581,14 +585,16 @@ function initUI(){
     NODES.filter(n=>n.grade!=="그룹").map(n=>`<option value="${esc(n.id)}">${esc(n.id)}${n.title&&n.title!==n.id?" — "+esc(n.title):""}</option>`).join("");
   document.getElementById("fAuthor").innerHTML='<option value="ALL" selected>ALL</option>'+
     PEOPLE.map(p=>`<option value="${p.NAME}">${p.NAME} (${[p.ENGNAME_FIRST,p.ENGNAME_SECOND,p.ENGNAME_LAST].filter(Boolean).join(" ")})</option>`).join("");
-  const now=new Date();
-  const currentEvalYear=now.getMonth()+1<=2?now.getFullYear()-1:now.getFullYear();
-  const maxY=Math.max(currentEvalYear,...PAPERS.map(evalYear));
+  const maxY=maxEvalYear();
   document.getElementById("fTo").value=maxY; document.getElementById("eYear").value=maxY;
   renderStats();
-  const qy=URL_YEAR_PENDING; URL_YEAR_PENDING=null;
-  if(qy) quickFilter('ALL',qy); else doSearch();
+  const qy=URL_YEAR_PENDING, qc=URL_CATEG_PENDING; URL_YEAR_PENDING=null; URL_CATEG_PENDING=null;
+  if(qc&&qy) quickFilter(qc,qy); else if(qc) categFilter(qc); else if(qy) quickFilter('ALL',qy); else doSearch();
 }
+// 첫 화면 평가연도 To — 지금 평가연도(1 · 2월이면 작년)와 가장 늦은 업적의 평가연도 중 큰 값.
+function maxEvalYear(){const now=new Date();
+  const currentEvalYear=now.getMonth()+1<=2?now.getFullYear()-1:now.getFullYear();
+  return Math.max(currentEvalYear,...PAPERS.map(evalYear));}
 function getFilters(){return{categ:document.getElementById("fCateg").value,author:document.getElementById("fAuthor").value,
   from:parseInt(document.getElementById("fFrom").value,10)||0,to:parseInt(document.getElementById("fTo").value,10)||9999};}
 function authorEng(n){const p=PEOPLE.find(x=>x.NAME===n);return p?{f:p.ENGNAME_FIRST||"",s:p.ENGNAME_SECOND||"",l:p.ENGNAME_LAST||""}:{f:"",s:"",l:""};}
@@ -716,7 +722,7 @@ function renderStats(){const cats=presentCategs().filter(c=>c!=="TODO"); // ToDo
   const years=[...new Set(PAPERS.map(evalYear))].filter(Boolean).sort((a,b)=>b-a);
   const sums={};cats.forEach(c=>sums[c]={published:0,other:0});
   const grand={published:0,other:0};
-  let h='<table class="stats-table"><tr><th>평가연도<br><small>3월~2월</small></th>'+cats.map(c=>`<th>${CATEG_HEADER[c]||CATEG_KOR[c]||c}</th>`).join("")+'<th>계</th></tr>';
+  let h='<table class="stats-table"><tr><th>평가연도<br><small>3월~2월</small></th>'+cats.map(c=>`<th><a href="?categ=${encodeURIComponent(c)}" onclick="return categLink(event,${jsArg(c)})" title="${esc(CATEG_KOR[c]||c)} 업적 모두 보기(모든 평가연도)">${CATEG_HEADER[c]||esc(CATEG_KOR[c]||c)}</a></th>`).join("")+'<th>계</th></tr>';
   for(const y of years){const row={published:0,other:0};h+=`<tr><td class="yr"><a href="?year=${y}" onclick="return yearLink(event,${y})" title="${y} 평가연도(${y}년 3월 ~ ${y+1}년 2월) 업적 모두 보기">${y}</a></td>`;
     for(const c of cats){const n=publicationCounts(PAPERS.filter(p=>evalYear(p)===y&&p.CATEG===c));
       sums[c].published+=n.published;sums[c].other+=n.other;row.published+=n.published;row.other+=n.other;
@@ -734,6 +740,22 @@ function quickFilter(c,y){document.getElementById("fCateg").value=(c==="ALL"||pr
 function yearLink(ev,y){
   if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return true;
   quickFilter('ALL',y);
+  return false;
+}
+/* 2027-01-01 사용자 지시: 통계표 머리글의 종류 이름(SCIE … 기타)을 누르면 그 종류의 업적을 모든 평가연도에 걸쳐 보인다 — 저자 ALL,
+   평가연도 From = 1998(입력 칸 기본값) 또는 그보다 이른 업적의 해 · To = 첫 화면과 같은 maxEvalYear().
+   평가연도 링크(yearLink)처럼 진짜 링크(?categ=C)라 새 탭 · 주소로도 그 종류로 열리고, 그냥 누르면 이 자리에서 거른다. */
+function categFilter(c){
+  const ys=PAPERS.map(evalYear).filter(y=>y>=1900);
+  document.getElementById("fCateg").value=presentCategs().includes(c)?c:"ALL";
+  document.getElementById("fAuthor").value="ALL";
+  document.getElementById("fFrom").value=Math.min(1998,...ys);
+  document.getElementById("fTo").value=maxEvalYear();
+  doSearch();
+}
+function categLink(ev,c){
+  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return true;
+  categFilter(c);
   return false;
 }
 
