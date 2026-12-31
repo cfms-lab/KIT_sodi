@@ -1,7 +1,7 @@
 {
- "bakedAt": "2026-12-30",
+ "bakedAt": "2026-12-31",
  "source": "mindmaps:cfms",
- "docUpdatedAt": "2026-12-30T13:12:42.232+00:00",
+ "docUpdatedAt": "2026-12-31T14:48:04.705+00:00",
  "data": {
   "root": {
    "id": "root",
@@ -224,6 +224,16 @@
            "title": "PartialCost",
            "status": "draft",
            "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_PartialCost_dev"
+          },
+          {
+           "id": "PFTF_OrientCert",
+           "url": "https://github.com/cfms-lab/PFTF_OrientCert_dev",
+           "kind": "medium",
+           "note": "2026-11-01 통합편 — 옛 1편 AsymTensor(층 분할 탐색)와 2편 인증을 한 편으로. Computer-Aided Design 예정, 저자 설인환 단독(2026-12-31~)",
+           "brief": "배향 점수 전역 최솟값의 인증(층 분할 탐색 포함)",
+           "title": "PFTF_OrientCert",
+           "status": "draft",
+           "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_OrientCert_dev"
           }
          ],
          "collapsed": false,
@@ -399,10 +409,10 @@
                "id": "nh2ivjs1",
                "url": "https://github.com/cfms-lab/PFTF_VisCull_kDop_dev",
                "kind": "medium",
-               "note": "C&G 제출 패키지 폐쇄. 저자·소속·COI와 최종 빌드 후 선행 투고.",
+               "note": "2026-12-31 새 원고(양면 옷감의 최초 접촉점 보존 · 동시접촉 면쌍 복원)로 1월 투고 예정 — 본문 작성 전(증명 초안 · Lean · G29 결과)",
                "brief": "안 보이는 후보 걸러 3D 계산 절감",
                "title": "PFTF_VisCull_kDop",
-               "status": "blocked",
+               "status": "draft",
                "children": [],
                "collapsed": false,
                "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_VisCull_kDop_dev"
@@ -842,18 +852,7 @@
          "brief": "복합재 섬유 방향 고려한 제작 방향",
          "title": "SFTF_Composite",
          "status": "draft",
-         "children": [
-          {
-           "id": "PFTF_OrientCert",
-           "url": "https://github.com/cfms-lab/PFTF_OrientCert_dev",
-           "kind": "medium",
-           "note": "2026-11-01 통합편 — 옛 1편 AsymTensor(층 분할 탐색)와 2편 인증을 한 편으로. Computer-Aided Design 예정, 저자 박명진 · 은종현 · 설인환*",
-           "brief": "배향 점수 전역 최솟값의 인증(층 분할 탐색 포함)",
-           "title": "PFTF_OrientCert",
-           "status": "draft",
-           "projectPath": "D:\\__PFTF_Projects(2026)\\PFTF_OrientCert_dev"
-          }
-         ],
+         "children": [],
          "collapsed": false,
          "projectPath": "D:\\__SFTF_Projects(2026)\\SFTF_Composite_dev"
         }
@@ -1212,6 +1211,7 @@
   "gfiberCtRenameVersion": "2026-09-11",
   "hipDetectMergeVersion": "2026-10-23",
   "hipDetectSplitVersion": "2026-09-10",
+  "orientCertSoloVersion": "2026-12-31",
   "submissionPlanVersion": "2026-08-13",
   "tensorAcceptedVersion": "2026-10-23",
   "autoTunePathFixVersion": "2026-10-23",

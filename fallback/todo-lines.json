@@ -1,4 +1,4 @@
-{"bakedAt": "2026-12-30", "source": "todo_lines",
+{"bakedAt": "2026-12-31", "source": "todo_lines",
  "rows": [
   {"id":"AnisoShrink","todo":"공저자 회신 대기 · InjMold 2~4주 뒤"},
   {"id":"cfmsAutoGrading","todo":"사용자 결정 뒤 시험 3 사전 기록"},
@@ -42,7 +42,7 @@
   {"id":"PFTF_subMarine","todo":"외부 해양 데이터 검증"},
   {"id":"PFTF_Terrain","todo":"실측 이동데이터 확보"},
   {"id":"PFTF_VisCull","todo":"PFTF_VisCull_kDop 로 통합"},
-  {"id":"PFTF_VisCull_kDop","todo":"GPU 경로 구현"},
+  {"id":"PFTF_VisCull_kDop","todo":"새 원고 작성 → 1월 투고(D-2027-01-31)"},
   {"id":"SFTF_ActiveOverprint","todo":"RGB-D 촬영 필요"},
   {"id":"SFTF_BatteryThermal","todo":"실배터리 검증 필요"},
   {"id":"SFTF_Clustering","todo":"In review"},
