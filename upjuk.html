@@ -50,6 +50,8 @@
   .stats-table th,.stats-table td{border:1px solid var(--line);padding:3px;text-align:center;white-space:nowrap}
   .stats-table th{background:var(--green);color:#fff;line-height:1.15} .stats-table .yr{background:#eef3ee;font-weight:600}
   .stats-table .sum td{background:#e8f5e9;font-weight:700}
+  .stats-table .yr a{color:var(--green-ink);text-decoration:underline;text-underline-offset:2px}
+  .stats-table .yr a:hover{text-decoration-thickness:2px}
   .cnt{background:none;border:none;color:var(--green);cursor:pointer;font-weight:600;font-size:12px;text-decoration:underline}
   .yearsep{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
   .yearsep .y{font-size:20px;font-weight:700;color:var(--green-d)} .yearsep .ln{flex:1;height:2px;background:var(--line)}
@@ -396,6 +398,8 @@ let CFG={url:normUrl(localStorage.getItem("cfms_url")||BAKED_URL),key:(localStor
 let SESSION=JSON.parse(localStorage.getItem("cfms_session")||"null"); // {access_token,email}
 let PAPERS=[];
 let NODES=[]; // graph/mindmap과 공유하는 프로젝트 노드 (research_outputs, kind='node')
+// 2026-12-31: 주소의 ?year=Y(통계표 평가연도 링크) — initUI 가 처음 한 번만 읽고 비운다. 새로고침 · 로그인 뒤 다시 그릴 때는 고른 거르기를 지킨다.
+let URL_YEAR_PENDING=(()=>{const y=parseInt(new URLSearchParams(location.search).get("year"),10);return y>=1900&&y<=2100?y:null;})();
 
 function authHeaders(useUser){
   const h={"apikey":CFG.key,"Content-Type":"application/json"};
@@ -581,7 +585,9 @@ function initUI(){
   const currentEvalYear=now.getMonth()+1<=2?now.getFullYear()-1:now.getFullYear();
   const maxY=Math.max(currentEvalYear,...PAPERS.map(evalYear));
   document.getElementById("fTo").value=maxY; document.getElementById("eYear").value=maxY;
-  renderStats(); doSearch();
+  renderStats();
+  const qy=URL_YEAR_PENDING; URL_YEAR_PENDING=null;
+  if(qy) quickFilter('ALL',qy); else doSearch();
 }
 function getFilters(){return{categ:document.getElementById("fCateg").value,author:document.getElementById("fAuthor").value,
   from:parseInt(document.getElementById("fFrom").value,10)||0,to:parseInt(document.getElementById("fTo").value,10)||9999};}
@@ -711,7 +717,7 @@ function renderStats(){const cats=presentCategs().filter(c=>c!=="TODO"); // ToDo
   const sums={};cats.forEach(c=>sums[c]={published:0,other:0});
   const grand={published:0,other:0};
   let h='<table class="stats-table"><tr><th>평가연도<br><small>3월~2월</small></th>'+cats.map(c=>`<th>${CATEG_HEADER[c]||CATEG_KOR[c]||c}</th>`).join("")+'<th>계</th></tr>';
-  for(const y of years){const row={published:0,other:0};h+=`<tr><td class="yr">${y}</td>`;
+  for(const y of years){const row={published:0,other:0};h+=`<tr><td class="yr"><a href="?year=${y}" onclick="return yearLink(event,${y})" title="${y} 평가연도(${y}년 3월 ~ ${y+1}년 2월) 업적 모두 보기">${y}</a></td>`;
     for(const c of cats){const n=publicationCounts(PAPERS.filter(p=>evalYear(p)===y&&p.CATEG===c));
       sums[c].published+=n.published;sums[c].other+=n.other;row.published+=n.published;row.other+=n.other;
       h+=`<td>${n.published+n.other>0?`<button class="cnt" onclick="quickFilter('${c}',${y})">${formatPublicationCounts(n)}</button>`:""}</td>`;}
@@ -722,6 +728,14 @@ function renderStats(){const cats=presentCategs().filter(c=>c!=="TODO"); // ToDo
 }
 function quickFilter(c,y){document.getElementById("fCateg").value=(c==="ALL"||presentCategs().includes(c))?c:"ALL";
   document.getElementById("fAuthor").value="ALL";document.getElementById("fFrom").value=y;document.getElementById("fTo").value=y;doSearch();}
+/* 2026-12-31 사용자 지시: 통계표 맨 왼쪽 평가연도를 누르면 그해 업적을 모두 보인다 — 행 끝 「계」 버튼과 같은 거르기(종류 · 저자 ALL).
+   진짜 링크(?year=Y)라 새 탭으로 열거나 주소를 건네도 그 연도로 열린다(initUI 가 URL_YEAR_PENDING 을 읽는다).
+   그냥 누르면 페이지를 다시 읽지 않고 이 자리에서 거른다. Ctrl · Shift · Alt · ⌘ 를 누른 채면 브라우저에 맡긴다(새 탭 · 새 창). */
+function yearLink(ev,y){
+  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return true;
+  quickFilter('ALL',y);
+  return false;
+}
 
 /* ===== CRUD (Supabase) ===== */
 function requireLogin(){if(!isLoggedIn()){toast("편집하려면 먼저 로그인하세요.");return false;}return true;}
