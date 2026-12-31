@@ -54,6 +54,14 @@
   .stats-table .yr a:hover{text-decoration-thickness:2px}
   .stats-table th a{color:inherit;text-decoration:underline;text-underline-offset:2px}   /* 종류 머리글 링크 (2027-01-01) — 머리글 글자 색 그대로 */
   .stats-table th a:hover{text-decoration-thickness:2px}
+  /* 고른 거르기 표시 (2027-01-01) — 위 입력 칸을 걷어도 지금 무엇으로 거르는지 표에서 보이게: 고른 종류 머리글은 뒤집고,
+     고른 평가연도 칸은 진하게 칠한다(모든 해일 때는 칠하지 않는다). 시작 연도만 누른 상태는 연도 뒤에 「~」. */
+  .stats-table th.on{background:#fff;color:var(--green-d);box-shadow:inset 0 0 0 2px var(--green)}
+  .stats-table td.yr.on{background:var(--green-d);color:#fff} .stats-table td.yr.on a{color:#fff}
+  .stats-table td.yr.anchor::after{content:"~";margin-left:2px;font-weight:700}
+  .stats-table th button.hl{background:none;border:0;padding:0;color:inherit;font:inherit;line-height:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .stats-table th button.hl:hover{text-decoration-thickness:2px}
+  .stats-hint{margin:0 2px 6px;font-size:11.5px;line-height:1.45;color:var(--tx-label)} .stats-hint b{color:var(--green-ink)}
   .cnt{background:none;border:none;color:var(--green);cursor:pointer;font-weight:600;font-size:12px;text-decoration:underline}
   .yearsep{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
   .yearsep .y{font-size:20px;font-weight:700;color:var(--green-d)} .yearsep .ln{flex:1;height:2px;background:var(--line)}
@@ -145,6 +153,8 @@
   html[data-theme="dark"] .stats-table th{background:#24502a;color:var(--dk-strong)}
   html[data-theme="dark"] .stats-table .yr{background:#2a332c}
   html[data-theme="dark"] .stats-table .sum td{background:#1f3a24}
+  html[data-theme="dark"] .stats-table th.on,html[data-theme="dark"] .stats-table td.yr.on{background:var(--dk-green);color:#10261a;box-shadow:none}
+  html[data-theme="dark"] .stats-table td.yr.on a{color:#10261a}
   html[data-theme="dark"] .cnt{color:var(--dk-green)}
   html[data-theme="dark"] .yearsep .y{color:var(--dk-green)}
   html[data-theme="dark"] .paper{background:var(--dk-surface);border-color:var(--dk-border-soft)}
@@ -404,6 +414,8 @@ let NODES=[]; // graph/mindmap과 공유하는 프로젝트 노드 (research_out
 let URL_YEAR_PENDING=(()=>{const y=parseInt(new URLSearchParams(location.search).get("year"),10);return y>=1900&&y<=2100?y:null;})();
 // 2027-01-01: 주소의 ?categ=C(통계표 종류 머리글 링크) — URL_YEAR_PENDING 처럼 initUI 가 처음 한 번만 읽고 비운다. ?year=Y 와 함께 오면 그 종류 · 그 연도로 거른다.
 let URL_CATEG_PENDING=(()=>{const c=(new URLSearchParams(location.search).get("categ")||"").trim().toUpperCase();return /^[A-Z]{2,4}$/.test(c)?c:null;})();
+// 2027-01-01: 통계표 평가연도를 처음 누른 해(시작 연도). 다음에 다른 해를 누르면 그 둘 사이가 범위가 되고 비워진다(yearLink).
+let YEAR_ANCHOR=null;
 
 function authHeaders(useUser){
   const h={"apikey":CFG.key,"Content-Type":"application/json"};
@@ -614,7 +626,7 @@ function 진도순위(p){
   const i=단계.ORDER.indexOf(단계.key(p.STAGE||'published'));
   return i<0?단계.ORDER.length:i;
 }
-function doSearch(){const f=getFilters();renderList(searchPapers(f),f);}
+function doSearch(){const f=getFilters();renderList(searchPapers(f),f);markStats();}
 function esc(s){return(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 /* 인라인 onclick 안에 넣을 **문자열 인자**를 따옴표까지 붙여서 만든다.
    2026-09-14: research_outputs 로 옮기며 업적 ID 가 숫자 968 에서 글자 p968 이 되었는데
@@ -722,8 +734,8 @@ function renderStats(){const cats=presentCategs().filter(c=>c!=="TODO"); // ToDo
   const years=[...new Set(PAPERS.map(evalYear))].filter(Boolean).sort((a,b)=>b-a);
   const sums={};cats.forEach(c=>sums[c]={published:0,other:0});
   const grand={published:0,other:0};
-  let h='<table class="stats-table"><tr><th>평가연도<br><small>3월~2월</small></th>'+cats.map(c=>`<th><a href="?categ=${encodeURIComponent(c)}" onclick="return categLink(event,${jsArg(c)})" title="${esc(CATEG_KOR[c]||c)} 업적 모두 보기(모든 평가연도)">${CATEG_HEADER[c]||esc(CATEG_KOR[c]||c)}</a></th>`).join("")+'<th>계</th></tr>';
-  for(const y of years){const row={published:0,other:0};h+=`<tr><td class="yr"><a href="?year=${y}" onclick="return yearLink(event,${y})" title="${y} 평가연도(${y}년 3월 ~ ${y+1}년 2월) 업적 모두 보기">${y}</a></td>`;
+  let h='<div class="stats-hint" id="statsHint"></div><table class="stats-table"><tr><th><button class="hl" onclick="allYears()" title="모든 평가연도 보기 (종류는 그대로)">평가연도</button><br><small>3월~2월</small></th>'+cats.map(c=>`<th data-c="${esc(c)}"><a href="?categ=${encodeURIComponent(c)}" onclick="return categLink(event,${jsArg(c)})" title="${esc(CATEG_KOR[c]||c)} 만 보기 — 평가연도는 그대로, 다시 누르면 모든 종류">${CATEG_HEADER[c]||esc(CATEG_KOR[c]||c)}</a></th>`).join("")+'<th><button class="hl" onclick="allCategs()" title="모든 종류 보기 (평가연도는 그대로)">계</button></th></tr>';
+  for(const y of years){const row={published:0,other:0};h+=`<tr><td class="yr" data-y="${y}"><a href="?year=${y}" onclick="return yearLink(event,${y})" title="${y} 평가연도(${y}년 3월 ~ ${y+1}년 2월) — 누르면 그해, 이어서 다른 해를 누르면 두 해 사이">${y}</a></td>`;
     for(const c of cats){const n=publicationCounts(PAPERS.filter(p=>evalYear(p)===y&&p.CATEG===c));
       sums[c].published+=n.published;sums[c].other+=n.other;row.published+=n.published;row.other+=n.other;
       h+=`<td>${n.published+n.other>0?`<button class="cnt" onclick="quickFilter('${c}',${y})">${formatPublicationCounts(n)}</button>`:""}</td>`;}
@@ -731,26 +743,54 @@ function renderStats(){const cats=presentCategs().filter(c=>c!=="TODO"); // ToDo
     h+=`<td><button class="cnt" onclick="quickFilter('ALL',${y})"><b>${formatPublicationCounts(row)}</b></button></td></tr>`;}
   h+='<tr class="sum"><td>Sum</td>'+cats.map(c=>`<td>${formatPublicationCounts(sums[c])}</td>`).join("")+`<td>${formatPublicationCounts(grand)}</td></tr></table>`;
   document.getElementById("statsArea").innerHTML=h;
+  markStats();
 }
+// 칸 숫자 · 행 끝 「계」 버튼 — 그 종류(ALL) · 그해 한 해 · 저자 ALL. 평가연도 시작 연도 표시(YEAR_ANCHOR)는 지운다.
 function quickFilter(c,y){document.getElementById("fCateg").value=(c==="ALL"||presentCategs().includes(c))?c:"ALL";
+  YEAR_ANCHOR=null;
   document.getElementById("fAuthor").value="ALL";document.getElementById("fFrom").value=y;document.getElementById("fTo").value=y;doSearch();}
-/* 2026-12-31 사용자 지시: 통계표 맨 왼쪽 평가연도를 누르면 그해 업적을 모두 보인다 — 행 끝 「계」 버튼과 같은 거르기(종류 · 저자 ALL).
+/* ===== 통계표로 거르기 — 평가연도 범위 · 종류 (2027-01-01 사용자 지시) =====
+   사용자: 위 「검색」 입력 칸의 일을 통계표 클릭으로 대신하고, 평가연도 from ~ to 도 마우스 클릭만으로 고르게 — 잘 되면 입력 칸을 걷는다.
+   · 평가연도: 한 번 누르면 그해만 보이고 그 해가 시작 연도로 남는다(칸에 「~」). 이어서 다른 해를 누르면 두 해 사이 전체(순서 무관),
+     같은 해를 다시 누르면 그해 한 해로 끝낸다. 범위를 고른 뒤 다시 누르면 새로 시작한다. 날짜 범위 고르기와 같은 두 번 클릭이다.
+   · 거르기는 서로 겹친다 — 평가연도를 누르면 종류는 그대로, 종류 머리글을 누르면 평가연도는 그대로다(SCIE 2018~2025 같은 조합).
+     전에는 연도 링크가 종류를, 종류 링크가 연도를 ALL 로 되돌렸다(12-31 · 01-01 첫 판). 첫 화면은 모든 종류 · 모든 해라 처음 누를 때는 같다.
+   · 되돌리기: 머리글 「평가연도」 = 모든 해 · 「계」 = 모든 종류 · 고른 종류 머리글을 다시 누르면 모든 종류.
+   · 지금 고른 것은 표에 칠한다(markStats) — 종류 머리글은 뒤집고 평가연도 칸은 진하게(모든 해면 칠하지 않음). 입력 칸을 걷어도 상태가 보인다.
+   · 링크(?year=Y · ?categ=C)는 그대로라 Ctrl · Shift · Alt · ⌘ 클릭은 브라우저에 맡긴다(새 탭 · 새 창). */
+function yearBounds(){const ys=PAPERS.map(evalYear).filter(y=>y>=1900);return{lo:Math.min(1998,...ys),hi:maxEvalYear()};}
+function setYears(a,b){document.getElementById("fFrom").value=Math.min(a,b);document.getElementById("fTo").value=Math.max(a,b);}
+function allYears(){const b=yearBounds();setYears(b.lo,b.hi);YEAR_ANCHOR=null;doSearch();}
+function allCategs(){document.getElementById("fCateg").value="ALL";doSearch();}
+function markStats(){
+  const area=document.getElementById("statsArea");
+  if(!area||!area.querySelector("table"))return;
+  const f=getFilters(), b=yearBounds(), allY=f.from<=b.lo&&f.to>=b.hi;
+  if(YEAR_ANCHOR!==null&&!(f.from===YEAR_ANCHOR&&f.to===YEAR_ANCHOR))YEAR_ANCHOR=null;   // 입력 칸 등 다른 데서 바뀌었으면 잊는다
+  area.querySelectorAll("td.yr").forEach(td=>{const y=+td.dataset.y;
+    td.classList.toggle("on",!allY&&y>=f.from&&y<=f.to);td.classList.toggle("anchor",y===YEAR_ANCHOR);});
+  area.querySelectorAll("th[data-c]").forEach(th=>th.classList.toggle("on",th.dataset.c===f.categ));
+  const hint=document.getElementById("statsHint");
+  if(hint)hint.innerHTML=YEAR_ANCHOR!==null
+    ?`<b>${YEAR_ANCHOR}~</b> 끝 연도를 누르면 ${YEAR_ANCHOR}부터 그 해까지 봅니다. 같은 해를 다시 누르면 ${YEAR_ANCHOR} 한 해로 끝냅니다.`
+    :'평가연도를 누르면 그해, 이어서 다른 해를 누르면 두 해 사이를 봅니다. 머리글 「평가연도」는 모든 해, 「계」는 모든 종류, 고른 종류를 다시 누르면 모든 종류입니다.';
+}
+/* 2026-12-31 사용자 지시: 통계표 맨 왼쪽 평가연도를 누르면 그해 업적을 보인다. 2027-01-01 부터 두 번 누르면 범위다(위 「통계표로 거르기」).
    진짜 링크(?year=Y)라 새 탭으로 열거나 주소를 건네도 그 연도로 열린다(initUI 가 URL_YEAR_PENDING 을 읽는다).
    그냥 누르면 페이지를 다시 읽지 않고 이 자리에서 거른다. Ctrl · Shift · Alt · ⌘ 를 누른 채면 브라우저에 맡긴다(새 탭 · 새 창). */
 function yearLink(ev,y){
   if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return true;
-  quickFilter('ALL',y);
+  if(YEAR_ANCHOR!==null&&YEAR_ANCHOR!==y){setYears(YEAR_ANCHOR,y);YEAR_ANCHOR=null;}   // 두 번째 클릭 — 범위
+  else if(YEAR_ANCHOR===y){YEAR_ANCHOR=null;}                                           // 같은 해 다시 — 그해 한 해로 끝
+  else{setYears(y,y);YEAR_ANCHOR=y;}                                                    // 첫 클릭 — 그해 · 시작 연도로 남김
+  doSearch();
   return false;
 }
-/* 2027-01-01 사용자 지시: 통계표 머리글의 종류 이름(SCIE … 기타)을 누르면 그 종류의 업적을 모든 평가연도에 걸쳐 보인다 — 저자 ALL,
-   평가연도 From = 1998(입력 칸 기본값) 또는 그보다 이른 업적의 해 · To = 첫 화면과 같은 maxEvalYear().
-   평가연도 링크(yearLink)처럼 진짜 링크(?categ=C)라 새 탭 · 주소로도 그 종류로 열리고, 그냥 누르면 이 자리에서 거른다. */
+/* 2027-01-01 사용자 지시: 통계표 머리글의 종류 이름(SCIE … 기타)을 누르면 그 종류의 업적을 보인다 — 평가연도는 그대로(첫 화면은 모든 해),
+   고른 종류를 다시 누르면 모든 종류. 평가연도 링크처럼 진짜 링크(?categ=C)라 새 탭 · 주소로도 그 종류로 열리고, 그냥 누르면 이 자리에서 거른다. */
 function categFilter(c){
-  const ys=PAPERS.map(evalYear).filter(y=>y>=1900);
-  document.getElementById("fCateg").value=presentCategs().includes(c)?c:"ALL";
-  document.getElementById("fAuthor").value="ALL";
-  document.getElementById("fFrom").value=Math.min(1998,...ys);
-  document.getElementById("fTo").value=maxEvalYear();
+  const sel=document.getElementById("fCateg");
+  sel.value=(sel.value===c||!presentCategs().includes(c))?"ALL":c;
   doSearch();
 }
 function categLink(ev,c){
