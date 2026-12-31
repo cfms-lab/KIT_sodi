@@ -137,7 +137,9 @@ for (const [name, banned] of Object.entries(pages)) {
   // 깜빡임 켜기/끄기는 공용 스위치 하나다(2026-11-22) — 화면별 키를 다시 두면 그 화면만 따로 움직인다.
   for (const old of S.OLD_BLINK_KEYS) if (html.includes(old)) throw new Error(`${name} uses its own blink key ${old} again — use CFMS_STAGES.blinkEnabled/setBlink`);
   if (/\bBLINK_KEY\b/.test(html)) throw new Error(`${name} has its own BLINK_KEY again — the blink switch lives in stages.js`);
-  for (const call of [".blinkEnabled(", ".setBlink(", ".onBlinkChange("]) {
+  // upjuk 은 2027-01-01 「검색」 입력 칸 줄과 함께 체크박스를 걷었다(사용자 지시) — 공용 값을 읽고 따르기만 하므로 setBlink 는 없다.
+  const calls = name === "upjuk.html" ? [".blinkEnabled(", ".onBlinkChange("] : [".blinkEnabled(", ".setBlink(", ".onBlinkChange("];
+  for (const call of calls) {
     if (!html.includes(call)) throw new Error(`${name} must use the shared blink switch (${call.slice(1, -1)})`);
   }
   // 스위치 이름표도 네 화면이 같은 「깜빡임」이다(2026-11-22, 사용자 지시 — portfolio · upjuk 은 전에 「진도 깜빡임」이었다).

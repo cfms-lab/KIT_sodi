@@ -35,10 +35,9 @@
   .authbar{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px}
   .authbar input{padding:5px 7px;border:1px solid rgba(255,255,255,.5);border-radius:5px;font-size:12px;background:rgba(255,255,255,.92)}
   .pill{background:rgba(255,255,255,.15);padding:4px 10px;border-radius:12px}
-  .toolbar{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
-  .toolbar label{display:flex;flex-direction:column;font-size:11px;color:#555;gap:3px}
-  .toolbar select,.toolbar input{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:#fff}
-  .toolbar input[type=number]{width:80px}
+  /* 저자 거르기 — 2027-01-01 「검색」 입력 칸 줄을 걷으며 머리글 띠로 옮겼다. 모양은 로그인 칸 입력과 같다. */
+  .hdr-author{display:flex;align-items:center;gap:6px;font-size:12px}
+  .hdr-author select{padding:4px 6px;border:1px solid rgba(255,255,255,.5);border-radius:5px;font-size:12px;background:rgba(255,255,255,.92);color:#222;max-width:230px}
   .btn{background:var(--green);color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600}
   .btn:hover{background:var(--green-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
   .btn.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
@@ -97,9 +96,9 @@
   .site-link{border-radius:50%;cursor:pointer;outline-offset:1px;text-decoration:none}
   .site-link:hover{box-shadow:0 0 0 2px #93c5fd}
   .site-link:focus-visible{outline:2px solid #2563eb}
-  .toolbar label.chk{flex-direction:row;align-items:center;gap:5px;font-size:12px;color:#475569;cursor:pointer;user-select:none;padding-bottom:7px}
   /* 진도 깜빡임 — portfolio.html 과 같은 CSS 다. 주기는 파이마다 animation-duration 으로 박힌다.
-     제일 빠른 것이 800ms = 1.25Hz 로 WCAG 2.3.1(초당 3회) 아래이고, 툴바 스위치로 멈출 수 있다. */
+     제일 빠른 것이 800ms = 1.25Hz 로 WCAG 2.3.1(초당 3회) 아래이고, 공용 스위치(graph · mindmap · portfolio 의 「깜빡임」)로 멈출 수 있다.
+     이 화면의 스위치는 2027-01-01 「검색」 입력 칸 줄과 함께 걷었다(사용자 지시) — 이제 따르기만 한다. */
   @keyframes pie-blink{0%,49.99%{opacity:1}50%,100%{opacity:0}}
   .blink-on .pie-anim{animation-name:pie-blink;animation-iteration-count:infinite;animation-timing-function:linear}
   .funding{color:#2e7d32;font-weight:700;font-size:12px}
@@ -141,9 +140,7 @@
     --green-ink:var(--dk-green); --tx-label:var(--dk-muted); --tx-note:var(--dk-muted); --tx-faint:var(--dk-faint)}
   html[data-theme="dark"] header{background:linear-gradient(135deg,#255a2b,#173d1b);color:var(--dk-strong)}
   html[data-theme="dark"] .authbar input{background:var(--dk-raised);color:var(--dk-text);border-color:var(--dk-border)}
-  html[data-theme="dark"] .toolbar{background:var(--dk-surface)}
-  html[data-theme="dark"] .toolbar label{color:var(--dk-muted)}
-  html[data-theme="dark"] .toolbar select,html[data-theme="dark"] .toolbar input{background:var(--dk-raised);color:var(--dk-text);border-color:var(--dk-border)}
+  html[data-theme="dark"] .hdr-author select{background:var(--dk-raised);color:var(--dk-text);border-color:var(--dk-border)}
   html[data-theme="dark"] .btn{background:#2b6e30;color:var(--dk-strong)}
   html[data-theme="dark"] .btn:hover{background:#235a28}
   html[data-theme="dark"] .btn.secondary{background:var(--dk-raised);color:var(--dk-green);border-color:#4f8f57}
@@ -188,6 +185,7 @@
   <a href="index.html" style="color:inherit;text-decoration:none;font-size:13px;background:rgba(255,255,255,.18);padding:4px 11px;border-radius:12px">← 홈</a>
   <h1>KIT CFMS Journal List</h1>
   <span class="sub">클라우드 · 종류별 검색 (정본은 옵시디언 볼트)</span>
+  <label class="hdr-author">저자<select id="fAuthor" onchange="doSearch()"><option value="ALL">ALL</option></select></label>
   <div class="hdr-end">
     <span class="theme-slot" data-theme-toggle></span>
     <div class="authbar" id="authbar"></div>
@@ -195,17 +193,8 @@
 </header>
 
 <div class="banner" id="banner"></div>
-
-<div class="toolbar">
-  <label>종류 (Category)<select id="fCateg"></select></label>
-  <label>저자 (Author)<select id="fAuthor" onchange="doSearch()"><option value="ALL">ALL</option></select></label>
-  <label>평가연도 From (3월~다음해 2월)<input type="number" id="fFrom" value="1998"></label>
-  <label>평가연도 To<input type="number" id="fTo"></label>
-  <button class="btn" onclick="doSearch()">검색</button>
-  <button class="btn secondary sm" onclick="reload()">새로고침</button>
-  <label class="chk" title="심사 중인 원고(투고·심사 수정·게재확정)의 파이를 깜빡입니다. 나아갈수록 주기가 짧아집니다(투고 1.6초 → 게재확정 1.2초)"><input type="checkbox" id="blink"> 깜빡임</label>
-  <span class="hint" style="margin-left:auto">읽기 전용 · 고치는 곳은 옵시디언 볼트</span>
-</div>
+<!-- 2027-01-01 사용자 지시: 「검색」 입력 칸 줄(종류 · 저자 · 평가연도 From/To · 검색 · 새로고침 · 깜빡임 · 읽기 전용 안내)을 걷었다.
+     종류 · 평가연도는 통계표 클릭(FILTER), 저자는 위 머리글 띠로 옮겼다. 깜빡임은 graph · mindmap · portfolio 의 공용 스위치를 따른다. -->
 
 <div class="layout">
   <aside class="sidebar">
@@ -373,14 +362,13 @@ function 투고사이트(p,stage,n){
   }
   return null;
 }
-/* 깜빡임 스위치 — 기본 켜짐, 선택은 이 브라우저에만 남는다.
+/* 깜빡임 — 기본 켜짐, 선택은 이 브라우저에만 남는다.
    2026-11-22 (사용자 지시): 값은 stages.js 의 공용 스위치(cfms_blink)다 — graph · mindmap · portfolio 와 한 값이고,
-   다른 탭에서 바꿔도 따라온다. 전에는 이 화면만의 키였다. */
+   다른 탭에서 바꿔도 따라온다. 전에는 이 화면만의 키였다.
+   2027-01-01 (사용자 지시): 이 화면의 체크박스는 「검색」 입력 칸 줄과 함께 걷었다 — 공용 값을 읽고 따르기만 한다(setBlink 없음). */
 (function(){
-  const cb=document.getElementById("blink"); if(!cb)return;
-  const apply=on=>{ cb.checked=on; document.body.classList.toggle("blink-on",on); };
+  const apply=on=>document.body.classList.toggle("blink-on",on);
   apply(단계?단계.blinkEnabled():true);
-  cb.addEventListener("change",()=>{ if(단계) 단계.setBlink(cb.checked); else apply(cb.checked); });
   if(단계) 단계.onBlinkChange(apply);
 })();
 
@@ -416,6 +404,10 @@ let URL_YEAR_PENDING=(()=>{const y=parseInt(new URLSearchParams(location.search)
 let URL_CATEG_PENDING=(()=>{const c=(new URLSearchParams(location.search).get("categ")||"").trim().toUpperCase();return /^[A-Z]{2,4}$/.test(c)?c:null;})();
 // 2027-01-01: 통계표 평가연도를 처음 누른 해(시작 연도). 다음에 다른 해를 누르면 그 둘 사이가 범위가 되고 비워진다(yearLink).
 let YEAR_ANCHOR=null;
+/* 2027-01-01: 거르기 상태 — 「검색」 입력 칸(fCateg · fFrom · fTo)을 걷고 이 값을 통계표 클릭이 바꾼다(사용자 지시). 저자는 머리글 띠의 fAuthor.
+   to=9999 는 「아직 안 정함」 — initUI 가 첫 화면 최댓값으로 바꾼다. LAST_MAX_Y 는 그 최댓값(다시 그릴 때 「모든 해」였는지 가리는 데 쓴다). */
+const FILTER={categ:"ALL",from:1998,to:9999};
+let LAST_MAX_Y=-Infinity;
 
 function authHeaders(useUser){
   const h={"apikey":CFG.key,"Content-Type":"application/json"};
@@ -589,16 +581,18 @@ function presentCategs(){const set=new Set(PAPERS.map(p=>p.CATEG).filter(Boolean
 // 월 정보가 없는 자료(P_MONTH=0)는 기존 연도(P_YEAR)에 포함한다.
 function evalYear(p){return p.P_MONTH>=1&&p.P_MONTH<=2?p.P_YEAR-1:p.P_YEAR;}
 function initUI(){
-  const cats=presentCategs();
-  document.getElementById("fCateg").innerHTML='<option value="ALL">ALL (전체)</option>'+
-    cats.map(c=>`<option value="${c}">${CATEG_KOR[c]||c} (${c})</option>`).join("");
+  if(FILTER.categ!=="ALL"&&!presentCategs().includes(FILTER.categ))FILTER.categ="ALL";   // 다시 그릴 때(로그인 · 로그아웃) 사라진 종류면 전체로
   document.getElementById("eCateg").innerHTML=CATEG_ORDER.map(c=>`<option value="${c}">${CATEG_KOR[c]||c} (${c})</option>`).join("");
   document.getElementById("eProject").innerHTML='<option value="">(연결 없음)</option>'+
     NODES.filter(n=>n.grade!=="그룹").map(n=>`<option value="${esc(n.id)}">${esc(n.id)}${n.title&&n.title!==n.id?" — "+esc(n.title):""}</option>`).join("");
-  document.getElementById("fAuthor").innerHTML='<option value="ALL" selected>ALL</option>'+
+  const fa=document.getElementById("fAuthor"), keepAuthor=fa.value;   // 다시 그릴 때 고른 저자를 지킨다
+  fa.innerHTML='<option value="ALL" selected>ALL</option>'+
     PEOPLE.map(p=>`<option value="${p.NAME}">${p.NAME} (${[p.ENGNAME_FIRST,p.ENGNAME_SECOND,p.ENGNAME_LAST].filter(Boolean).join(" ")})</option>`).join("");
+  if(PEOPLE.some(p=>p.NAME===keepAuthor))fa.value=keepAuthor;
   const maxY=maxEvalYear();
-  document.getElementById("fTo").value=maxY; document.getElementById("eYear").value=maxY;
+  if(FILTER.to>=LAST_MAX_Y)FILTER.to=maxY;   // 첫 화면이거나 「모든 해」였으면 새 최댓값까지(로그인하면 초고의 앞 연도가 늘 수 있다)
+  LAST_MAX_Y=maxY;
+  document.getElementById("eYear").value=maxY;
   renderStats();
   const qy=URL_YEAR_PENDING, qc=URL_CATEG_PENDING; URL_YEAR_PENDING=null; URL_CATEG_PENDING=null;
   if(qc&&qy) quickFilter(qc,qy); else if(qc) categFilter(qc); else if(qy) quickFilter('ALL',qy); else doSearch();
@@ -607,8 +601,7 @@ function initUI(){
 function maxEvalYear(){const now=new Date();
   const currentEvalYear=now.getMonth()+1<=2?now.getFullYear()-1:now.getFullYear();
   return Math.max(currentEvalYear,...PAPERS.map(evalYear));}
-function getFilters(){return{categ:document.getElementById("fCateg").value,author:document.getElementById("fAuthor").value,
-  from:parseInt(document.getElementById("fFrom").value,10)||0,to:parseInt(document.getElementById("fTo").value,10)||9999};}
+function getFilters(){return{categ:FILTER.categ,author:document.getElementById("fAuthor").value,from:FILTER.from,to:FILTER.to};}
 function authorEng(n){const p=PEOPLE.find(x=>x.NAME===n);return p?{f:p.ENGNAME_FIRST||"",s:p.ENGNAME_SECOND||"",l:p.ENGNAME_LAST||""}:{f:"",s:"",l:""};}
 function searchPapers(f){const eng=f.author!=="ALL"?authorEng(f.author):{f:"",s:"",l:""};
   let res=PAPERS.filter(p=>{const y=evalYear(p);if(y<f.from||y>f.to)return false;if(f.categ!=="ALL"&&p.CATEG!==f.categ)return false;
@@ -746,9 +739,9 @@ function renderStats(){const cats=presentCategs().filter(c=>c!=="TODO"); // ToDo
   markStats();
 }
 // 칸 숫자 · 행 끝 「계」 버튼 — 그 종류(ALL) · 그해 한 해 · 저자 ALL. 평가연도 시작 연도 표시(YEAR_ANCHOR)는 지운다.
-function quickFilter(c,y){document.getElementById("fCateg").value=(c==="ALL"||presentCategs().includes(c))?c:"ALL";
+function quickFilter(c,y){FILTER.categ=(c==="ALL"||presentCategs().includes(c))?c:"ALL";
   YEAR_ANCHOR=null;
-  document.getElementById("fAuthor").value="ALL";document.getElementById("fFrom").value=y;document.getElementById("fTo").value=y;doSearch();}
+  document.getElementById("fAuthor").value="ALL";FILTER.from=y;FILTER.to=y;doSearch();}
 /* ===== 통계표로 거르기 — 평가연도 범위 · 종류 (2027-01-01 사용자 지시) =====
    사용자: 위 「검색」 입력 칸의 일을 통계표 클릭으로 대신하고, 평가연도 from ~ to 도 마우스 클릭만으로 고르게 — 잘 되면 입력 칸을 걷는다.
    · 평가연도: 한 번 누르면 그해만 보이고 그 해가 시작 연도로 남는다(칸에 「~」). 이어서 다른 해를 누르면 두 해 사이 전체(순서 무관),
@@ -756,17 +749,18 @@ function quickFilter(c,y){document.getElementById("fCateg").value=(c==="ALL"||pr
    · 거르기는 서로 겹친다 — 평가연도를 누르면 종류는 그대로, 종류 머리글을 누르면 평가연도는 그대로다(SCIE 2018~2025 같은 조합).
      전에는 연도 링크가 종류를, 종류 링크가 연도를 ALL 로 되돌렸다(12-31 · 01-01 첫 판). 첫 화면은 모든 종류 · 모든 해라 처음 누를 때는 같다.
    · 되돌리기: 머리글 「평가연도」 = 모든 해 · 「계」 = 모든 종류 · 고른 종류 머리글을 다시 누르면 모든 종류.
-   · 지금 고른 것은 표에 칠한다(markStats) — 종류 머리글은 뒤집고 평가연도 칸은 진하게(모든 해면 칠하지 않음). 입력 칸을 걷어도 상태가 보인다.
+   · 지금 고른 것은 표에 칠한다(markStats) — 종류 머리글은 뒤집고 평가연도 칸은 진하게(모든 해면 칠하지 않음). 입력 칸이 없으니 상태는 여기서 보인다.
+   · 입력 칸 줄은 같은 날 걷었다 — 상태는 FILTER(종류 · 평가연도)와 머리글 띠의 저자 칸(fAuthor)이다.
    · 링크(?year=Y · ?categ=C)는 그대로라 Ctrl · Shift · Alt · ⌘ 클릭은 브라우저에 맡긴다(새 탭 · 새 창). */
 function yearBounds(){const ys=PAPERS.map(evalYear).filter(y=>y>=1900);return{lo:Math.min(1998,...ys),hi:maxEvalYear()};}
-function setYears(a,b){document.getElementById("fFrom").value=Math.min(a,b);document.getElementById("fTo").value=Math.max(a,b);}
+function setYears(a,b){FILTER.from=Math.min(a,b);FILTER.to=Math.max(a,b);}
 function allYears(){const b=yearBounds();setYears(b.lo,b.hi);YEAR_ANCHOR=null;doSearch();}
-function allCategs(){document.getElementById("fCateg").value="ALL";doSearch();}
+function allCategs(){FILTER.categ="ALL";doSearch();}
 function markStats(){
   const area=document.getElementById("statsArea");
   if(!area||!area.querySelector("table"))return;
   const f=getFilters(), b=yearBounds(), allY=f.from<=b.lo&&f.to>=b.hi;
-  if(YEAR_ANCHOR!==null&&!(f.from===YEAR_ANCHOR&&f.to===YEAR_ANCHOR))YEAR_ANCHOR=null;   // 입력 칸 등 다른 데서 바뀌었으면 잊는다
+  if(YEAR_ANCHOR!==null&&!(f.from===YEAR_ANCHOR&&f.to===YEAR_ANCHOR))YEAR_ANCHOR=null;   // 다른 데서(칸 숫자 · 주소 등) 바뀌었으면 잊는다
   area.querySelectorAll("td.yr").forEach(td=>{const y=+td.dataset.y;
     td.classList.toggle("on",!allY&&y>=f.from&&y<=f.to);td.classList.toggle("anchor",y===YEAR_ANCHOR);});
   area.querySelectorAll("th[data-c]").forEach(th=>th.classList.toggle("on",th.dataset.c===f.categ));
@@ -789,8 +783,7 @@ function yearLink(ev,y){
 /* 2027-01-01 사용자 지시: 통계표 머리글의 종류 이름(SCIE … 기타)을 누르면 그 종류의 업적을 보인다 — 평가연도는 그대로(첫 화면은 모든 해),
    고른 종류를 다시 누르면 모든 종류. 평가연도 링크처럼 진짜 링크(?categ=C)라 새 탭 · 주소로도 그 종류로 열리고, 그냥 누르면 이 자리에서 거른다. */
 function categFilter(c){
-  const sel=document.getElementById("fCateg");
-  sel.value=(sel.value===c||!presentCategs().includes(c))?"ALL":c;
+  FILTER.categ=(FILTER.categ===c||!presentCategs().includes(c))?"ALL":c;
   doSearch();
 }
 function categLink(ev,c){
