@@ -156,6 +156,11 @@ git commit -m "graph·mindmap: … (사용자, YYYY-MM-DD)" && git push origin m
   8칸 들여쓴 `// Label …` ~ `ctx.setLineDash([]);` 블록, `*_BEGIN/*_END` 마커 블록. 새 코드는 마커 블록 **밖**
   (10-31 은 `_roundedPolyPath` 뒤, `HYPEREDGE_LABEL_HELPERS_BEGIN` 앞)에 둔다. 확인은 「재생성 두 번 → 같은 파일」.
 - `scripts/check-graph-html.mjs` 는 `if (positions.length < 1) return;` 리터럴을 요구한다(단일 노드 훌 가드).
+- **훌에서 뺀 노드가 남은 구성원 사이에 있으면 여전히 안에 보인다.** 면은 구성원의 볼록껍질이라, 위아래 같은 열의 구성원이
+  남으면 테두리가 그 노드를 그대로 감싼다(2026-12-31 PFTF_OrientCert (620, 880) — PFTF_GFiberCT (620, 680) · cfmsDispersityKNN
+  (620, 1120) 사이). 뺀 뒤 헤드리스 크롬으로 보고, 옮길 자리는 화면 사본 끝에 `network.moveNode(id, x, y)` 를 붙여 후보를
+  찍어 고른다. 정하면 표 `graph_positions` 한 줄을 SQL 로 바꾸고 `node scripts/pull-graph-positions.mjs` 로 POS · 가드에 굽는다
+  (그날은 부모 PFTF 바로 밑 (480, 550)).
 - `scripts/check-mindmap-html.mjs` 는 `none:  {fill:'#94a3b8'` 리터럴을 요구하므로 `KIND` 표는 그대로 둔다 —
   면색을 바꾸고 싶으면 렌더(`render`·`renderLegend`)에서 바꾼다.
 - 전체 재생성은 파일에 없는 노드의 좌표·등급을 되돌린다 — 반드시 드라이런으로 `git diff` 가 비는지 먼저.

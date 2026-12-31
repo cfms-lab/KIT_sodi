@@ -295,7 +295,7 @@ POS = {
     # (600,650)와는 맞춰 두지 않았다 — 웹 배치가 정본이고 표(graph_positions)에도 같은 값을 넣었다(PartialCost 와 같다).
     # 2026-11-01 옛 PFTF_AsymTensor 자리(600,650)를 잇는다 — 노드 대체(사용자). 표 좌표도 같은 날 610,680 으로 옮겼다.
     # (2026-12-29 줄 끝에서 이 줄로 옮겼다 — pull-graph-positions 는 줄 끝에 주석이 붙은 좌표 줄을 못 읽는다.)
-    "PFTF_OrientCert": (620, 880),
+    "PFTF_OrientCert": (480, 550),
     "PFTF_DrapePrior_VisCull_kDop": (-640, 520),
     "PFTF_GFiberCT": (620, 680),
     "SFTF_QEM": (130, 220),
@@ -635,9 +635,9 @@ HYPEREDGES = [
      "nodes": ["SFTF_Composite", "PFTF_GFiberCT", "TSE_SEM1_Bezier",
                "TSE_SEM2_Tensor", "TSE_SEM3_AutoTune", "SFTF_HeatMethod",
                "SFTF_Holonomy", "cfmsDispersityKNN",   # 2026-11-01 PFTF_AsymTensor 내림(노트 개명 → PFTF_OrientCert, 아래)
-               "cfmsDispersityProp", "cfmsHMDispersity",
-               # 2026-11-01: 통합편(1편 병합) 저자 확정 「박명진 · 은종현 · 설인환*」 — 10-24 「단독이라 훌 밖」을 되돌려 넣는다(사용자).
-               "PFTF_OrientCert"],
+               "cfmsDispersityProp", "cfmsHMDispersity"],
+               # 2026-11-01 ~ 12-30 에는 PFTF_OrientCert 가 있었다(통합편 저자 「박명진 · 은종현 · 설인환*」).
+               # 2026-12-31: 설인환 단독 저자로 바꿔 투고한다(사용자) — 다시 훌 밖(10-24 「단독이라 훌 밖」과 같은 규약).
      "fill": "#adcdea", "color": "#5b9bd5", "labelColor": "#2f6ea8",
      "fillAlpha": 1.0, "strokeAlpha": 0.80, "labelAlpha": 0.95,
      "lineWidth": 2.5, "dash": [8, 5], "scale": 1.10},
@@ -714,7 +714,7 @@ QUALITY_ROWS = [
     ("SFTF_InjMold", "SFTF_InjMold", "중", "B24·exact integration·set-cover·B-rep·blind protocol; 원고 조립 잔여"),
     ("Tomo_DiffSupport", "Tomo_DiffSupport", "중", "claim–evidence matrix·JAX gradient·fail-closed; utility/print gate 미실행"),
     # 2026-10-24 신설(사용자): PFTF_AsymTensor 의 2편. 등급은 부모 노트의 中 을 이어받았다(트랙 노드 관례 — TSE_TomoSh5 와 같다).
-    ("PFTF_OrientCert", "PFTF_OrientCert", "중", "옛 PFTF_AsymTensor 노트의 통합편(2026-10-24 2편으로 신설 → 2026-11-01 1편 병합·노트 개명) — 구면 분기한정으로 비볼록 부품 배향 점수의 전역 최솟값을 인증한다. 153 메쉬 패널 306 실행 중 299 가 30분 안에 점수 척도의 1e-6 으로 닫혔고, 조밀 표본은 닫힌 146 메쉬 중 144 에서 인증 최솟값 위였다. Computer-Aided Design 예정, 저자 박명진·은종현·설인환*(2026-11-01 확정; 10-24 에는 단독), 이중 익명 — 2·3절 초안"),
+    ("PFTF_OrientCert", "PFTF_OrientCert", "중", "옛 PFTF_AsymTensor 노트의 통합편(2026-10-24 2편으로 신설 → 2026-11-01 1편 병합·노트 개명) — 구면 분기한정으로 비볼록 부품 배향 점수의 전역 최솟값을 인증한다. 153 메쉬 패널 306 실행 중 299 가 30분 안에 점수 척도의 1e-6 으로 닫혔고, 조밀 표본은 닫힌 146 메쉬 중 144 에서 인증 최솟값 위였다. Computer-Aided Design 예정, 저자 설인환 단독(2026-12-31~), 이중 익명 — 2·3절 초안"),
     ("PFTF_Compression", "PFTF_Compression", "중", "역설계·orthotropic contact·friction·held-out 원고; 임상 cohort 잔여"),
     ("AnisoShrink", "AnisoShrink", "중", "IBOF 통일·사독 1차 대응 완료. melt-front 완화를 구현해 수반 경사를 1.0e-8 로 검증. held-out 은 사독 지적에 따라 '크기 전이 시험'으로 축소했다(옛 '일반화 0%' 는 철회). 투고 저널 미정"),
     ("PFTF_FXShock", "PFTF_FXShock", "중", "frozen/event holdout/falsification; n=8·실제 시장/인과 근거 제한"),

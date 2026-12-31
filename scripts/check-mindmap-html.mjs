@@ -70,7 +70,7 @@ const pureMatch = html.match(/\/\/==PURE_START([\s\S]*?)\/\/==PURE_END/);
 if (!pureMatch) throw new Error("mindmap.html pure model section is missing");
 const context = {};
 runInNewContext(
-  `${pureMatch[1]}\nglobalThis.__applyVaultGrades=applyVaultGrades20260901;globalThis.__applyLinkDirection=applyLinkDirection20260907;globalThis.__applyHolonomySplit=applyHolonomySplit20260907;globalThis.__applyHipDetectSplit=applyHipDetectSplit20260910;globalThis.__applyLeeRoomGather=applyLeeRoomGather20260911;globalThis.__applyGFiberCTRename=applyGFiberCTRename20260911;globalThis.__applyEunRoomAsymTensor=applyEunRoomAsymTensor20260916;globalThis.__applyResearchOptimizeRetire=applyResearchOptimizeRetire20260918;globalThis.__applyTomoShTracks=applyTomoShTracks20260921;globalThis.__applyVaultStages=applyVaultStages20260922;globalThis.__applyDispersityGrades=applyDispersityGrades20260925;globalThis.__applyDispersityKNNRename=applyDispersityKNNRename20260924;globalThis.__applyTomoSftfAccepted=applyTomoSftfAccepted20261007;globalThis.__applyDrapePriorPublished=applyDrapePriorPublished20261031;globalThis.__applyTensorSubmitted=applyTensorSubmitted20261009;globalThis.__applyHipDetectMerge=applyHipDetectMerge20261023;globalThis.__applyTensorAccepted=applyTensorAccepted20261023;globalThis.__applyBezierSeedFix=applyBezierSeedFix20261023;globalThis.__applyAutoTunePathFix=applyAutoTunePathFix20261023;globalThis.__applyPartialCost=applyPartialCost20261024;globalThis.__applyOrientCert=applyOrientCert20261024;globalThis.__applyChoMoldWarpRetire=applyChoMoldWarpRetire20261027;globalThis.__applyHullRegroup=applyHullRegroup20261031;globalThis.__applyAsymTensorRetire=applyAsymTensorRetire20261101;globalThis.__applyTomoSftfPublished=applyTomoSftfPublished20261105;globalThis.__applyTomoSh5Accepted=applyTomoSh5Accepted20261108;globalThis.__applyTomoSh4Accepted=applyTomoSh4Accepted20261109;globalThis.__applyGFiberCTAccepted=applyGFiberCTAccepted20261111;globalThis.__applyBezierAccepted=applyBezierAccepted20261112;globalThis.__applySXJacobian=applySXJacobian20261114;globalThis.__applyDrapeOverprint=applyDrapeOverprint20261121;globalThis.__attachTableNodes=attachTableNodes;globalThis.__rememberDismissed=rememberDismissed;globalThis.__SEED=TABLE_NODE_SEED_DISMISSED;globalThis.__validate=validate;`,
+  `${pureMatch[1]}\nglobalThis.__applyVaultGrades=applyVaultGrades20260901;globalThis.__applyLinkDirection=applyLinkDirection20260907;globalThis.__applyHolonomySplit=applyHolonomySplit20260907;globalThis.__applyHipDetectSplit=applyHipDetectSplit20260910;globalThis.__applyLeeRoomGather=applyLeeRoomGather20260911;globalThis.__applyGFiberCTRename=applyGFiberCTRename20260911;globalThis.__applyEunRoomAsymTensor=applyEunRoomAsymTensor20260916;globalThis.__applyResearchOptimizeRetire=applyResearchOptimizeRetire20260918;globalThis.__applyTomoShTracks=applyTomoShTracks20260921;globalThis.__applyVaultStages=applyVaultStages20260922;globalThis.__applyDispersityGrades=applyDispersityGrades20260925;globalThis.__applyDispersityKNNRename=applyDispersityKNNRename20260924;globalThis.__applyTomoSftfAccepted=applyTomoSftfAccepted20261007;globalThis.__applyDrapePriorPublished=applyDrapePriorPublished20261031;globalThis.__applyTensorSubmitted=applyTensorSubmitted20261009;globalThis.__applyHipDetectMerge=applyHipDetectMerge20261023;globalThis.__applyTensorAccepted=applyTensorAccepted20261023;globalThis.__applyBezierSeedFix=applyBezierSeedFix20261023;globalThis.__applyAutoTunePathFix=applyAutoTunePathFix20261023;globalThis.__applyPartialCost=applyPartialCost20261024;globalThis.__applyOrientCert=applyOrientCert20261024;globalThis.__applyChoMoldWarpRetire=applyChoMoldWarpRetire20261027;globalThis.__applyHullRegroup=applyHullRegroup20261031;globalThis.__applyAsymTensorRetire=applyAsymTensorRetire20261101;globalThis.__applyTomoSftfPublished=applyTomoSftfPublished20261105;globalThis.__applyTomoSh5Accepted=applyTomoSh5Accepted20261108;globalThis.__applyTomoSh4Accepted=applyTomoSh4Accepted20261109;globalThis.__applyGFiberCTAccepted=applyGFiberCTAccepted20261111;globalThis.__applyBezierAccepted=applyBezierAccepted20261112;globalThis.__applySXJacobian=applySXJacobian20261114;globalThis.__applyDrapeOverprint=applyDrapeOverprint20261121;globalThis.__applyOrientCertSolo=applyOrientCertSolo20261231;globalThis.__attachTableNodes=attachTableNodes;globalThis.__rememberDismissed=rememberDismissed;globalThis.__SEED=TABLE_NODE_SEED_DISMISSED;globalThis.__validate=validate;`,
   context,
 );
 const sampleNodes = [...new Set(Object.values(expectedVaultGrades).map(([mindmapId]) => mindmapId))]
@@ -1098,6 +1098,40 @@ const dopReverse = { root: mk("root", [dopMiindo(), mk("n7hixqe5")]),
 context.__applyDrapeOverprint(dopReverse);
 if (dopReverse.links.length !== 1) throw new Error("DrapeOverprint migration duplicated a link the user already drew the other way");
 if (dopBare.links.length !== 0 || dopNoAO.links.length !== 0) throw new Error("DrapeOverprint migration drew a link without the Miindo node");
+
+// 2026-12-31: PFTF_OrientCert 설인환 단독 — 은종현 교수님방 아래에서 PFTF(pftf_submission_lane_20260806) 밑 끝으로. 관계선 · 필드는 그대로,
+// 사용자가 다른 데로 옮겨 둔 노드는 두고, 메모는 저자 문구만 고치고, 노드가 없어도 도장은 찍고, 한 번만 돈다.
+const ocsNode = (note) => ({ id: "PFTF_OrientCert", title: "PFTF_OrientCert", kind: "medium", status: "draft", note, children: [] });
+const ocsSample = { root: mk("root", [
+  { id: "hull_3dprint", title: "3D프린팅", kind: "group", children: [
+    { id: "nqzatnjz", title: "Tomo_SFTF", kind: "high", children: [
+      { id: "pftf_submission_lane_20260806", title: "PFTF", kind: "group", collapsed: false, children: [mk("n0llvuh1"), mk("PartialCost")] },
+      mk("nafefnc3")] }] },
+  { id: "nffg4ou5", title: "은종현 교수님방", kind: "group", children: [
+    { id: "nhol0001", title: "SFTF_Holonomy", kind: "medium", children: [
+      { id: "nxt5kwi1", title: "SFTF_Composite", kind: "high", children: [
+        ocsNode("2026-11-01 통합편 — Computer-Aided Design 예정, 저자 박명진 · 은종현 · 설인환*")] }] }] },
+]), links: [{ from: "nafefnc3", to: "PFTF_OrientCert", label: "지지 점수 시험", type: "engine" }] };
+if (!context.__applyOrientCertSolo(ocsSample)) throw new Error("OrientCertSolo migration did not run");
+if (context.__applyOrientCertSolo(ocsSample)) throw new Error("OrientCertSolo migration is not idempotent");
+if (childIds(findIn(ocsSample.root, "pftf_submission_lane_20260806")) !== "n0llvuh1,PartialCost,PFTF_OrientCert") throw new Error(`OrientCertSolo put the node in the wrong place: ${childIds(findIn(ocsSample.root, "pftf_submission_lane_20260806"))}`);
+if (childIds(findIn(ocsSample.root, "nxt5kwi1")) !== "") throw new Error("OrientCertSolo left the node under SFTF_Composite");
+if (ocsSample.links.length !== 1 || ocsSample.links[0].from !== "nafefnc3" || ocsSample.links[0].to !== "PFTF_OrientCert") throw new Error(`OrientCertSolo touched the links: ${JSON.stringify(ocsSample.links)}`);
+const ocsMoved = findIn(ocsSample.root, "PFTF_OrientCert");
+if (ocsMoved.note !== "2026-11-01 통합편 — Computer-Aided Design 예정, 저자 설인환 단독(2026-12-31~)" || ocsMoved.kind !== "medium" || ocsMoved.status !== "draft") throw new Error(`OrientCertSolo changed the wrong fields: ${JSON.stringify(ocsMoved)}`);
+if (findIn(ocsSample.root, "pftf_submission_lane_20260806").collapsed !== false) throw new Error("OrientCertSolo changed the PFTF fold");
+const ocsValidation = context.__validate(ocsSample);
+if (!ocsValidation.ok) throw new Error(`OrientCertSolo sample is invalid: ${ocsValidation.errors[0]}`);
+const ocsHand = { root: mk("root", [
+  { id: "pftf_submission_lane_20260806", title: "PFTF", kind: "group", children: [mk("PartialCost")] },
+  { id: "nffg4ou5", title: "은종현 교수님방", kind: "group", children: [mk("nxt5kwi1")] },
+  { id: "np282z71", title: "기타", kind: "group", children: [ocsNode("내 메모")] },
+]), links: [] };
+if (!context.__applyOrientCertSolo(ocsHand)) throw new Error("OrientCertSolo must still stamp a document where the user moved the node");
+if (childIds(findIn(ocsHand.root, "np282z71")) !== "PFTF_OrientCert" || childIds(findIn(ocsHand.root, "pftf_submission_lane_20260806")) !== "PartialCost"
+  || findIn(ocsHand.root, "PFTF_OrientCert").note !== "내 메모") throw new Error("OrientCertSolo moved a node the user had already placed");
+const ocsBare = { root: mk("root", [mk("n0llvuh1")]), links: [] };
+if (!context.__applyOrientCertSolo(ocsBare) || ocsBare.orientCertSoloVersion !== "2026-12-31" || childIds(ocsBare.root) !== "n0llvuh1") throw new Error("OrientCertSolo must only stamp a document without the node");
 
 // 2026-11-06: 진도 아이콘 색 = graph.html 노드 색(등급). 단계색으로 되돌아가거나 팔레트가 갈라지면 여기서 잡는다.
 const graphForIcons = readFileSync(new URL("../graph.html", import.meta.url), "utf8");
