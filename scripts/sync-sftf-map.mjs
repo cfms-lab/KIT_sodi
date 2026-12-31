@@ -28,7 +28,8 @@ import { runInNewContext } from "node:vm";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const NOTE = "Papers/SFTF_7편_지도_논문차이_2026-11-03.md";
-export const PAPERS = ["Tomo_SFTF", "Tomo_SFTFSoft", "SFTF_Clustering", "SFTF_QEM", "SFTFSoft_GNN", "Tomo_DFSVR", "PartialCost"];
+// 일곱 편 + 그림 2 · 3 의 회색 테 상자 PFTF_OrientCert(일곱 편 밖 — 2026-12-31 사용자 「OrientCert 상자에도 파이」).
+export const PAPERS = ["Tomo_SFTF", "Tomo_SFTFSoft", "SFTF_Clustering", "SFTF_QEM", "SFTFSoft_GNN", "Tomo_DFSVR", "PartialCost", "PFTF_OrientCert"];
 const OUT = path.join(repoRoot, "tmp", "sftf-map", "sftf-pies.js");
 
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://ijutjirouxgqcldjyhma.supabase.co";
