@@ -426,9 +426,9 @@ let URL_CATEG_PENDING=(()=>{const c=(new URLSearchParams(location.search).get("c
 // 2027-01-01: 통계표 평가연도를 처음 누른 해(시작 연도). 다음에 다른 해를 누르면 그 둘 사이가 범위가 되고 비워진다(yearLink).
 let YEAR_ANCHOR=null;
 /* 2027-01-01: 거르기 상태 — 「검색」 입력 칸(fCateg · fFrom · fTo)을 걷고 이 값을 통계표 클릭이 바꾼다(사용자 지시). 저자는 통계 제목 줄의 fAuthor.
-   author 는 **목록**에 건 저자다 — fAuthor 는 통계표 · 그래프를 세는 저자이고, 표를 누를 때 목록에도 걸린다(authorChanged · tableSearch).
+   fAuthor 는 통계표 · 그래프 · 목록에 함께 걸린다(authorChanged).
    to=9999 는 「아직 안 정함」 — initUI 가 첫 화면 최댓값으로 바꾼다. LAST_MAX_Y 는 그 최댓값(다시 그릴 때 「모든 해」였는지 가리는 데 쓴다). */
-const FILTER={categ:"ALL",author:"ALL",from:1998,to:9999};
+const FILTER={categ:"ALL",from:1998,to:9999};
 let LAST_MAX_Y=-Infinity;
 
 function authHeaders(useUser){
@@ -623,7 +623,7 @@ function initUI(){
 function maxEvalYear(){const now=new Date();
   const currentEvalYear=now.getMonth()+1<=2?now.getFullYear()-1:now.getFullYear();
   return Math.max(currentEvalYear,...PAPERS.map(evalYear));}
-function getFilters(){return{categ:FILTER.categ,author:FILTER.author,from:FILTER.from,to:FILTER.to};}
+function getFilters(){return{categ:FILTER.categ,author:statsAuthor(),from:FILTER.from,to:FILTER.to};}
 function authorEng(n){const p=PEOPLE.find(x=>x.NAME===n);return p?{f:p.ENGNAME_FIRST||"",s:p.ENGNAME_SECOND||"",l:p.ENGNAME_LAST||""}:{f:"",s:"",l:""};}
 function searchPapers(f){const eng=f.author!=="ALL"?authorEng(f.author):{f:"",s:"",l:""};
   let res=PAPERS.filter(p=>{const y=evalYear(p);if(y<f.from||y>f.to)return false;if(f.categ!=="ALL"&&p.CATEG!==f.categ)return false;
@@ -641,13 +641,12 @@ function 진도순위(p){
   const i=단계.ORDER.indexOf(단계.key(p.STAGE||'published'));
   return i<0?단계.ORDER.length:i;
 }
-/* 2027-01-01 사용자 지시: 저자를 바꾸면 목록을 거르지 않고 **통계표**(와 그 밑 그래프)를 그 저자의 업적만으로 다시 센다.
-   목록은 저자 ALL 로 두고(종류 · 평가연도는 그대로), 표 · 그래프를 누르면 그때 그 저자로 거른다 — 칸 숫자와 목록 건수가 같다. */
+/* 2027-01-01 사용자 지시: 저자를 바꾸면 통계표(와 그 밑 그래프)를 그 저자의 업적만으로 다시 세고,
+   오른쪽 목록도 그 저자로 다시 그린다(종류 · 평가연도는 그대로). 표를 눌러도 저자는 남아 칸 숫자와 목록 건수가 같다. */
 function statsAuthor(){return document.getElementById("fAuthor").value||"ALL";}
 function statsPapers(){const a=statsAuthor();if(a==="ALL")return PAPERS;
   const e=authorEng(a);return PAPERS.filter(p=>checkName(p.AUTHORS,a,e.f,e.s,e.l));}
-function authorChanged(){FILTER.author="ALL";renderStats();doSearch();}
-function tableSearch(){FILTER.author=statsAuthor();doSearch();}
+function authorChanged(){renderStats();doSearch();}
 function doSearch(){const f=getFilters();renderList(searchPapers(f),f);markStats();}
 function esc(s){return(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 /* 인라인 onclick 안에 넣을 **문자열 인자**를 따옴표까지 붙여서 만든다.
@@ -839,7 +838,7 @@ addEventListener("resize",()=>{clearTimeout(YC_RESIZE);YC_RESIZE=setTimeout(()=>
 // 칸 숫자 · 행 끝 「계」 버튼 — 그 종류(ALL) · 그해 한 해 · 표를 센 저자(fAuthor). 평가연도 시작 연도 표시(YEAR_ANCHOR)는 지운다.
 function quickFilter(c,y){FILTER.categ=(c==="ALL"||presentCategs().includes(c))?c:"ALL";
   YEAR_ANCHOR=null;
-  FILTER.from=y;FILTER.to=y;tableSearch();}
+  FILTER.from=y;FILTER.to=y;doSearch();}
 /* ===== 통계표로 거르기 — 평가연도 범위 · 종류 (2027-01-01 사용자 지시) =====
    사용자: 위 「검색」 입력 칸의 일을 통계표 클릭으로 대신하고, 평가연도 from ~ to 도 마우스 클릭만으로 고르게 — 잘 되면 입력 칸을 걷는다.
    · 평가연도: 한 번 누르면 그해만 보이고 그 해가 시작 연도로 남는다(칸에 「~」). 이어서 다른 해를 누르면 두 해 사이 전체(순서 무관),
@@ -852,8 +851,8 @@ function quickFilter(c,y){FILTER.categ=(c==="ALL"||presentCategs().includes(c))?
    · 링크(?year=Y · ?categ=C)는 그대로라 Ctrl · Shift · Alt · ⌘ 클릭은 브라우저에 맡긴다(새 탭 · 새 창). */
 function yearBounds(){const ys=PAPERS.map(evalYear).filter(y=>y>=1900);return{lo:Math.min(1998,...ys),hi:maxEvalYear()};}
 function setYears(a,b){FILTER.from=Math.min(a,b);FILTER.to=Math.max(a,b);}
-function allYears(){const b=yearBounds();setYears(b.lo,b.hi);YEAR_ANCHOR=null;tableSearch();}
-function allCategs(){FILTER.categ="ALL";tableSearch();}
+function allYears(){const b=yearBounds();setYears(b.lo,b.hi);YEAR_ANCHOR=null;doSearch();}
+function allCategs(){FILTER.categ="ALL";doSearch();}
 function markStats(){
   const area=document.getElementById("statsArea");
   if(!area||!area.querySelector("table"))return;
@@ -864,7 +863,7 @@ function markStats(){
   area.querySelectorAll("th[data-c]").forEach(th=>th.classList.toggle("on",th.dataset.c===f.categ));
   area.querySelectorAll("#yChart .band").forEach(b=>{const y=+b.dataset.y;b.classList.toggle("on",!allY&&y>=f.from&&y<=f.to);});   // 그래프 연도 띠도
   const hint=document.getElementById("statsHint"), who=statsAuthor();
-  if(hint)hint.innerHTML=(who==="ALL"?"":`<b>${esc(who)}</b> 저자의 업적만 셉니다. 표를 누르면 목록도 이 저자로 거릅니다.<br>`)+(YEAR_ANCHOR!==null
+  if(hint)hint.innerHTML=(who==="ALL"?"":`<b>${esc(who)}</b> 저자의 업적만 세고 보여 줍니다.<br>`)+(YEAR_ANCHOR!==null
     ?`<b>${YEAR_ANCHOR}~</b> 끝 연도를 누르면 ${YEAR_ANCHOR}부터 그 해까지 봅니다. 같은 해를 다시 누르면 ${YEAR_ANCHOR} 한 해로 끝냅니다.`
     :'평가연도를 누르면 그해, 이어서 다른 해를 누르면 두 해 사이를 봅니다. 머리글 「평가연도」는 모든 해, 「계」는 모든 종류, 고른 종류를 다시 누르면 모든 종류입니다.');
 }
@@ -876,14 +875,14 @@ function yearLink(ev,y){
   if(YEAR_ANCHOR!==null&&YEAR_ANCHOR!==y){setYears(YEAR_ANCHOR,y);YEAR_ANCHOR=null;}   // 두 번째 클릭 — 범위
   else if(YEAR_ANCHOR===y){YEAR_ANCHOR=null;}                                           // 같은 해 다시 — 그해 한 해로 끝
   else{setYears(y,y);YEAR_ANCHOR=y;}                                                    // 첫 클릭 — 그해 · 시작 연도로 남김
-  tableSearch();
+  doSearch();
   return false;
 }
 /* 2027-01-01 사용자 지시: 통계표 머리글의 종류 이름(SCIE … 기타)을 누르면 그 종류의 업적을 보인다 — 평가연도는 그대로(첫 화면은 모든 해),
    고른 종류를 다시 누르면 모든 종류. 평가연도 링크처럼 진짜 링크(?categ=C)라 새 탭 · 주소로도 그 종류로 열리고, 그냥 누르면 이 자리에서 거른다. */
 function categFilter(c){
   FILTER.categ=(FILTER.categ===c||!presentCategs().includes(c))?"ALL":c;
-  tableSearch();
+  doSearch();
 }
 function categLink(ev,c){
   if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return true;
