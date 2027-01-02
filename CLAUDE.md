@@ -1,5 +1,18 @@
 # KIT_sodi 작업 메모
 
+## 현재 상태
+
+세션 3개까지만 남긴다(볼트 규칙의 `/저장`). git 과 어긋나면 git 이 맞다.
+
+### 2027-01-02 — graph 공개 전환 · upjuk 저자 통계 · 연구비 표기 통일
+
+- 작업 트리는 깨끗하고 이 커밋만 미푸시다. 볼트(cfms-research-vault)는 모두 푸시했다.
+- **뒤집힌 판단**: graph 카드는 이제 로그인 없이 보인다(mindmap 카드는 그대로 로그인). 대신 graph.html 에 프로젝트 소개 · 등급 설명 ·
+  화살표 설명 문장을 싣지 않는다 — 생성기 `_strip_public_intros` 가 걷고 `check-graph-html.mjs` 가 막는다. 되살리지 않는다.
+- **뒤집힌 판단**: graph3d.html 은 파일만 남기고 링크하지 않는다.
+- 이번 세션에는 Supabase MCP 가 안 붙어, 표 고치기는 사용자가 SQL Editor 에서 돌렸다.
+- 다음: ① mindmap · 표의 공개 범위를 어떻게 할지(사용자 결정 대기) ② 예비값 `fallback/mindmap-doc.json` 이 표와 조금 다르다 — 다음에 굳힐 때 함께.
+
 ## 투고·게재 같은 사건을 홈페이지에 반영할 때
 
 [docs/homepage-update-runbook.md](docs/homepage-update-runbook.md) 를 따른다 — 볼트 노트를 먼저
