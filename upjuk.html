@@ -399,15 +399,18 @@ function 투고사이트(p,stage,n){
    「Jonghyun Eun」(p63·p64). 둘 다 이름이 한 단어라 ENGNAME_SECOND 는 비운다.
    2026-10-31 사용자 지시: 공저자 김우석 교수를 넣는다 — 표에는 「김우석*」(p261·v-DC-2026-01·02·
    v-AW-2026-01)과 「Woosuk Kim」(p72) 두 표기가 있다. 한글은 checkName 의 부분 일치로, 영문은
-   Woosuk/Kim 으로 잡힌다. 「Sung min Kim」(p134)·「Jae Ryoung Kim」은 이름이 달라 안 잡힌다. */
+   Woosuk/Kim 으로 잡힌다. 「Sung min Kim」(p134)·「Jae Ryoung Kim」은 이름이 달라 안 잡힌다.
+   2027-01-02 사용자 지시: 이 순서가 「저자」 목록의 순서다. 교수 넷은 LABEL 「Pr. 이름」으로 보이고 영문 이름은 병기하지 않는다.
+   강지언을 다시 넣었다(표의 표기 「강지언」 · 「Jieon Kang」). */
 const PEOPLE=[
- {NAME:"설인환",ENGNAME_FIRST:"In",ENGNAME_SECOND:"Hwan",ENGNAME_LAST:"Sul"},
+ {NAME:"설인환",LABEL:"Pr. 설인환",ENGNAME_FIRST:"In",ENGNAME_SECOND:"Hwan",ENGNAME_LAST:"Sul"},
+ {NAME:"이희란",LABEL:"Pr. 이희란",ENGNAME_FIRST:"Heeran",ENGNAME_SECOND:"",ENGNAME_LAST:"Lee"},
+ {NAME:"은종현",LABEL:"Pr. 은종현",ENGNAME_FIRST:"Jonghyun",ENGNAME_SECOND:"",ENGNAME_LAST:"Eun"},
+ {NAME:"김우석",LABEL:"Pr. 김우석",ENGNAME_FIRST:"Woosuk",ENGNAME_SECOND:"",ENGNAME_LAST:"Kim"},
+ {NAME:"문선희",ENGNAME_FIRST:"Sun",ENGNAME_SECOND:"Hee",ENGNAME_LAST:"Moon"},
  {NAME:"정진영",ENGNAME_FIRST:"Jin",ENGNAME_SECOND:"Young",ENGNAME_LAST:"Jung"},
  {NAME:"김재룡",ENGNAME_FIRST:"Jae",ENGNAME_SECOND:"Ryoung",ENGNAME_LAST:"Kim"},
- {NAME:"이희란",ENGNAME_FIRST:"Heeran",ENGNAME_SECOND:"",ENGNAME_LAST:"Lee"},
- {NAME:"은종현",ENGNAME_FIRST:"Jonghyun",ENGNAME_SECOND:"",ENGNAME_LAST:"Eun"},
- {NAME:"김우석",ENGNAME_FIRST:"Woosuk",ENGNAME_SECOND:"",ENGNAME_LAST:"Kim"},
- {NAME:"문선희",ENGNAME_FIRST:"Sun",ENGNAME_SECOND:"Hee",ENGNAME_LAST:"Moon"}
+ {NAME:"강지언",ENGNAME_FIRST:"Jieon",ENGNAME_SECOND:"",ENGNAME_LAST:"Kang"}
 ];
 
 /* ===== Supabase 설정/세션 (localStorage) ===== */
@@ -589,6 +592,9 @@ function checkNameAt(Str,nLast,first,second){
   const tokMatch=(parsed,full)=>parsed===full||(parsed.length===1&&full!==""&&parsed===full.charAt(0));
   if(tokMatch(parsedFirst,first)&&tokMatch(parsedSecond,second))return true;   // 예: "In Hwan Sul", "I. H. Sul", "In H. Sul"
   if(parsedSecond===first)return true;                                          // 미들네임 없는 저자 완전 일치: "Jieon Kang"
+  /* 2027-01-02 사용자 지시: 이름 두 음절을 붙여 쓴 표기 — "InHwan Sul"(최근) · "In-Hwan Sul" 도 "In Hwan Sul" 과 같은 사람이다.
+     중간이름이 있는 저자 모두에게 같다("Jaeryoung Kim" = "Jae Ryoung Kim"). */
+  if(second!==""&&parsedSecond.replace(/-/g,"")===first+second)return true;
   // 미들네임 없는 저자 이니셜: "J. Kang" — 단, 앞에 다른 이니셜/이름이 붙은 "T. J. Kang" 형태는 제외
   if(parsedSecond.length===1&&parsedSecond===first.charAt(0)&&second===""
      &&(parsedFirst===parsedSecond||parsedFirst===""||parsedFirst==="and"||parsedFirst==="&"))return true;
@@ -609,7 +615,7 @@ function initUI(){
     NODES.filter(n=>n.grade!=="그룹").map(n=>`<option value="${esc(n.id)}">${esc(n.id)}${n.title&&n.title!==n.id?" — "+esc(n.title):""}</option>`).join("");
   const fa=document.getElementById("fAuthor"), keepAuthor=fa.value;   // 다시 그릴 때 고른 저자를 지킨다
   fa.innerHTML='<option value="ALL" selected>ALL</option>'+
-    PEOPLE.map(p=>`<option value="${p.NAME}">${p.NAME} (${[p.ENGNAME_FIRST,p.ENGNAME_SECOND,p.ENGNAME_LAST].filter(Boolean).join(" ")})</option>`).join("");
+    PEOPLE.map(p=>`<option value="${p.NAME}">${p.LABEL||p.NAME}</option>`).join("");
   if(PEOPLE.some(p=>p.NAME===keepAuthor))fa.value=keepAuthor;
   const maxY=maxEvalYear();
   if(FILTER.to>=LAST_MAX_Y)FILTER.to=maxY;   // 첫 화면이거나 「모든 해」였으면 새 최댓값까지(로그인하면 초고의 앞 연도가 늘 수 있다)
