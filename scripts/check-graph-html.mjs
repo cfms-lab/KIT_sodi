@@ -19,6 +19,12 @@ for (const [index, source] of inlineScripts.entries()) {
   }
 }
 
+// 2027-01-02 사용자 지시: graph 는 로그인 없이 열리므로 프로젝트 소개 · 등급 설명(특허 출원 전 내용 · 내부 평가)이 화면에도 소스에도 없어야 한다.
+if (/"(?:_intro|_quality_note|note)":\s*"(?!")/.test(html) || /esc\(n\._quality_note\)|\br\.grade_note\b|[,=]grade_note\b/.test(html) || /<b>소개:/.test(html) || /\br\.brief\b/.test(html)
+    || /research_outputs\?kind=eq\.node&select=\*/.test(html) || !html.includes("const INDUSTRIAL_EFFECTS = {};")) {
+  throw new Error("graph.html exposes project introductions (소개) or grade notes — it is public; see _strip_public_intros in layout_findings.py");
+}
+
 function readJsonConstant(name, opening) {
   const declaration = `const ${name} =`;
   const declarationIndex = html.indexOf(declaration);

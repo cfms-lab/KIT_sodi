@@ -1367,6 +1367,32 @@ existing_quality_js = (
 )
 preserve_extended_quality = "const REMAINING_BOTTLENECKS" in existing_quality_js
 
+def _strip_public_intros(js):
+    """소개 · 등급 설명 문장을 graph.html 에서 걷어낸다 (2027-01-02 사용자 지시).
+
+    graph 카드를 로그인하지 않은 방문자에게도 열면서, 특허 출원 전 공개로 오해될 수 있는 프로젝트
+    소개는 화면(Node Info 「소개」 칸)뿐 아니라 파일 소스에도 남기지 않는다. 노드의 ``_intro`` 는 빈
+    글자로, 등급 설명(``_quality_note`` · QUALITY_ROWS 의 ``note``)도 빈 글자로, 노드 ``title`` 은 이름 ·
+    등급 · 차수 줄만 남긴다(미발표 수치 · 내부 평가). 그보다 먼저 쓰이던 ``INDUSTRIAL_EFFECTS`` 는 빈 표로 내보낸다. 이 파일의 INTRODUCTIONS
+    같은 값을 고쳐도 graph.html 로는 나가지 않는다 — check-graph-html.mjs 가 지킨다.
+    """
+    js = re.sub(r'"(_intro|_quality_note|note)":(\s*)"(?:[^"\\]|\\.)*"', r'"\1":\2""', js)
+
+    def short_title(match):
+        lines = json.loads(match.group(2)).split("\n")
+        if "→" in lines[0]:          # 엣지 제목은 그대로 둔다
+            return match.group(0)
+        head = re.match(r"(.+?) — (상|중|하|ToDo|Closed|등급 없음)(?: \([^)]*\))?(?=$|:)", lines[0])
+        first = head.group(0) if head else lines[0].split(" — ")[0]
+        kept = [first] + [line for line in lines[1:] if re.match(r"차수 \d+", line)]
+        return match.group(1) + json.dumps("\n".join(kept), ensure_ascii=False)
+
+    js = re.sub(r'("title":\s*)("(?:[^"\\]|\\.)*")', short_title, js)
+    js, count = re.subn(r"const INDUSTRIAL_EFFECTS = \{.*?\};",
+                        "const INDUSTRIAL_EFFECTS = {};", js, count=1, flags=re.S)
+    assert count == 1, "INDUSTRIAL_EFFECTS constant not found"
+    return js
+
 def _update_json_object_constant(js, name, updates, remove=()):
     """Update one JSON-valued JavaScript object without rewriting its logic.
 
@@ -3349,6 +3375,7 @@ if edges_only:
     nodes_js = "const RAW_NODES = " + json.dumps(nodes, ensure_ascii=False) + ";"
     s = re.sub(r"const RAW_NODES = \[.*?\];", lambda _m: nodes_js,
                s, count=1, flags=re.S)
+    s = _strip_public_intros(s)
     for dst in DSTS:
         io.open(dst, "w", encoding="utf-8", newline="").write(s)
     print(f"wrote {', '.join(str(dst) for dst in DSTS)} | edges only")
@@ -3825,7 +3852,6 @@ s = re.sub(
 )
 s = s.replace('<div class="field">Community: ${esc(n._community_name)}</div>',
               '<div class="field">Quality: <b>${esc(n._quality || \'—\')}</b></div>\n'
-              '    ${n._quality_note ? `<div class="field" style="font-size:14px;color:#666">${esc(n._quality_note)}</div>` : \'\'}\n'
               '    <div class="field">Community: ${esc(n._community_name)}</div>',
               1)
 
@@ -3859,22 +3885,10 @@ s = re.sub(
     "",
     s,
 )
-_intro_field = (
-    "    " + _dollar + "{n._intro ? " + _backtick
-    + '<div class="field"><b>소개:</b> '
-    + _dollar + "{esc(n._intro)}</div>" + _backtick
-    + " : ''}\n"
-)
-_quality_note_field = (
-    "    " + _dollar + "{n._quality_note ? " + _backtick
-    + '<div class="field" style="font-size:14px;color:#666">'
-    + _dollar + "{esc(n._quality_note)}</div>" + _backtick
-    + " : ''}\n"
-)
+# 2027-01-02 사용자 지시: 「소개」 · 등급 설명 칸은 다시 넣지 않는다(위에서 걷어내기만 한다) — _strip_public_intros 참조.
 _quality_field = (
     "    <div class=\"field\">Paper quality: <b>"
     + _dollar + "{esc(n._quality || '—')}</b></div>\n"
-    + _quality_note_field
 )
 _role_fields = (
     "    " + _dollar + "{n._graph_role ? " + _backtick
@@ -3893,7 +3907,7 @@ _source_marker = (
 s = re.sub(r"\n\s*\$\{n\._graph_role \? `[^`]*` : ''\}", "", s)
 s = re.sub(r"\n\s*\$\{n\._finding_candidate \? `[^`]*` : ''\}", "", s)
 s = s.replace(_source_marker,
-              _intro_field + _role_fields + _quality_field + _source_marker, 1)
+              _role_fields + _quality_field + _source_marker, 1)
 
 # Put a small launch button beside each node name.  The project path comes
 # from the matching Obsidian project note and is carried through the dataset;
@@ -4192,6 +4206,7 @@ assert n1 == ncurated_pos == n2 == ncurated_hyperedges == n3 == n4 == nleg == nr
     n1, ncurated_pos, n2, ncurated_hyperedges, n3, n4, nleg, nraw, nedge, nstats
 )
 missing = [k for k in POS if f'"{k}"' not in s]
+s = _strip_public_intros(s)
 for dst in DSTS:
     io.open(dst, "w", encoding="utf-8", newline="").write(s)
 print(f"wrote {', '.join(str(dst) for dst in DSTS)} | POS {len(POS)} nodes, "

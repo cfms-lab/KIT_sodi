@@ -46,8 +46,9 @@
   .note{font-size:12px;color:#64748b;text-align:center;margin-top:18px;max-width:680px}
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.3s}
   .toast.show{opacity:1}
-  /* 2026-10-26 사용자 지시: 연구 현황(mindmap·graph) 카드는 로그인했을 때만 보인다 — 내년 과제 제안서 준비 중이라
-     준비된 원고 수가 바깥에 드러나지 않게. .card 의 display 가 [hidden] 의 기본 규칙을 이기므로 따로 적는다. */
+  /* 2026-10-26 사용자 지시: 연구 현황(mindmap) 카드는 로그인했을 때만 보인다 — 내년 과제 제안서 준비 중이라
+     준비된 원고 수가 바깥에 드러나지 않게. graph 카드는 2027-01-02 사용자 지시로 모두에게 연다(대신 Node Info 의 「소개」를 걷었다).
+     .card 의 display 가 [hidden] 의 기본 규칙을 이기므로 따로 적는다. */
   .login-only[hidden]{display:none!important}
   @media(max-width:780px){.cards{grid-template-columns:minmax(0,360px);width:min(100%,360px)}}
   /* 2026-11-21 사용자 지시 — 다크 모드(밤에 흰 화면이 눈부심). 체크박스와 공용 색(--dk-*)은 theme.js, 밝은 화면은 위 규칙 그대로다.
@@ -111,10 +112,10 @@
         <p>연구·개발 세부 프로젝트의 관계를 마인드맵으로 한눈에. 노드 추가/수정/관계선 편집, 클라우드 저장. (로그인했을 때만 보이는 카드)</p>
         <div class="go">열기 →</div>
       </a>
-      <a class="card gr login-only" data-card="graph" id="graphCard" href="graph.html" hidden>
+      <a class="card gr" data-card="graph" id="graphCard" href="graph.html">
         <div class="ico">🕸️</div>
         <h2>프로젝트 그래프 (Graph)</h2>
-        <p>옵시디언 노트의 링크에서 자동 생성한 force-directed 그래프 뷰. 노드 드래그·확대·이웃 강조. 정본은 볼트 리포 graphify-out — 재생성 시 자동 배포. (로그인했을 때만 보이는 카드)</p>
+        <p>옵시디언 노트의 링크에서 자동 생성한 force-directed 그래프 뷰. 노드 드래그·확대·이웃 강조. 정본은 볼트 리포 graphify-out — 재생성 시 자동 배포.</p>
         <div class="go">열기 →</div>
       </a>
       <a class="card research" data-card="research" href="sftf-webtoy_kr.html">
