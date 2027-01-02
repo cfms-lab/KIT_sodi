@@ -1368,20 +1368,20 @@ existing_quality_js = (
 preserve_extended_quality = "const REMAINING_BOTTLENECKS" in existing_quality_js
 
 def _strip_public_intros(js):
-    """소개 · 등급 설명 문장을 graph.html 에서 걷어낸다 (2027-01-02 사용자 지시).
+    """소개 · 등급 설명 · 화살표 설명 문장을 graph.html 에서 걷어낸다 (2027-01-02 사용자 지시).
 
     graph 카드를 로그인하지 않은 방문자에게도 열면서, 특허 출원 전 공개로 오해될 수 있는 프로젝트
     소개는 화면(Node Info 「소개」 칸)뿐 아니라 파일 소스에도 남기지 않는다. 노드의 ``_intro`` 는 빈
     글자로, 등급 설명(``_quality_note`` · QUALITY_ROWS 의 ``note``)도 빈 글자로, 노드 ``title`` 은 이름 ·
-    등급 · 차수 줄만 남긴다(미발표 수치 · 내부 평가). 그보다 먼저 쓰이던 ``INDUSTRIAL_EFFECTS`` 는 빈 표로 내보낸다. 이 파일의 INTRODUCTIONS
+    등급 · 차수 줄만 남긴다(미발표 수치 · 내부 평가). 엣지 ``title`` 은 「A → B」와 목표 이름 두 줄만, ``_detail`` 은 빈 글자다. 그보다 먼저 쓰이던 ``INDUSTRIAL_EFFECTS`` 는 빈 표로 내보낸다. 이 파일의 INTRODUCTIONS
     같은 값을 고쳐도 graph.html 로는 나가지 않는다 — check-graph-html.mjs 가 지킨다.
     """
-    js = re.sub(r'"(_intro|_quality_note|note)":(\s*)"(?:[^"\\]|\\.)*"', r'"\1":\2""', js)
+    js = re.sub(r'"(_intro|_quality_note|note|_detail)":(\s*)"(?:[^"\\]|\\.)*"', r'"\1":\2""', js)
 
     def short_title(match):
         lines = json.loads(match.group(2)).split("\n")
-        if "→" in lines[0]:          # 엣지 제목은 그대로 둔다
-            return match.group(0)
+        if "→" in lines[0]:          # 엣지: 셋째 줄부터가 방법 설명이다
+            return match.group(1) + json.dumps("\n".join(lines[:2]), ensure_ascii=False)
         head = re.match(r"(.+?) — (상|중|하|ToDo|Closed|등급 없음)(?: \([^)]*\))?(?=$|:)", lines[0])
         first = head.group(0) if head else lines[0].split(" — ")[0]
         kept = [first] + [line for line in lines[1:] if re.match(r"차수 \d+", line)]

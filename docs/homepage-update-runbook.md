@@ -188,7 +188,7 @@ SQL 만으로 바뀌지 않는 것들이다. 필요하면 고쳐서 커밋·푸�
 
 | 화면 | 예비값 | 굳히는 법 |
 |---|---|---|
-| graph | 파일에 구운 노드 · 단계 · `POS`(소개 · 등급 설명은 2027-01-02 부터 굽지 않는다 — 로그인 없이 열리는 화면) | 생성기 재생성(볼트에서 굽는다), 좌표는 `node scripts/pull-graph-positions.mjs` |
+| graph | 파일에 구운 노드 · 단계 · `POS`(소개 · 등급 설명 · 화살표 설명은 2027-01-02 부터 굽지 않는다 — 로그인 없이 열리는 화면) | 생성기 재생성(볼트에서 굽는다), 좌표는 `node scripts/pull-graph-positions.mjs` |
 | mindmap | `fallback/mindmap-doc.json`(없으면 DEFAULT_DATA + 마이그레이션) | `node scripts/bake-fallbacks.mjs` |
 | upjuk | `fallback/upjuk-published.json` — 출판 업적, 비로그인 화면과 같은 칸(메모 · PDF 이름 · 볼트 노트 이름은 없다) | 〃 |
 | ToDo 한 줄(todo.js) | 지난번에 받은 줄(localStorage), 없으면 `fallback/todo-lines.json` | 〃 |
