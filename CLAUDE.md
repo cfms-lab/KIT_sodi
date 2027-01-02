@@ -6,7 +6,7 @@
 
 ### 2027-01-02 — graph 공개 전환 · upjuk 저자 통계 · 연구비 표기 통일
 
-- 작업 트리는 깨끗하고 이 커밋만 미푸시다. 볼트(cfms-research-vault)는 모두 푸시했다.
+- 이 저장소와 볼트(cfms-research-vault) 모두 커밋 · 푸시를 마쳤다. `/저장` 명령은 `.claude/commands/저장.md` 다(이날 넣음).
 - **뒤집힌 판단**: graph 카드는 이제 로그인 없이 보인다(mindmap 카드는 그대로 로그인). 대신 graph.html 에 프로젝트 소개 · 등급 설명 ·
   화살표 설명 문장을 싣지 않는다 — 생성기 `_strip_public_intros` 가 걷고 `check-graph-html.mjs` 가 막는다. 되살리지 않는다.
 - **뒤집힌 판단**: graph3d.html 은 파일만 남기고 링크하지 않는다.
