@@ -3388,24 +3388,9 @@ if edges_only:
 # 이미 배포된 graph.html 에서 옛 보드를 걷어내는 일을 그것들이 한다.
 # QUALITY_ROWS·QUALITY_BY_ID·syncQualityBoard() 도 남는다. 노드 등급 색이 그 지도를 쓰고,
 # 동기화 함수는 보드가 없으면 빈 NodeList 를 돌아 아무 일도 하지 않는다.
+# 2027-01-02 사용자 지시: graph3d.html 로 가는 「3D WebGL 보기」 버튼을 걷었다(파일은 남긴다). 아래 둘은 옛 버튼을 지우기만 한다.
 s = re.sub(r"\n?/\* GRAPH3D_NAV_BEGIN \*/.*?/\* GRAPH3D_NAV_END \*/\n?", "", s, flags=re.S)
 s = re.sub(r'\n?<button id="open-3d-btn".*?</button>\n?', "\n", s, count=1, flags=re.S)
-GRAPH3D_NAV_CSS = """/* GRAPH3D_NAV_BEGIN */
-  #open-3d-btn { position: fixed; top: 12px; left: 12px; z-index: 50; padding: 7px 11px; border: 1px solid #9aa8bd; border-radius: 7px; background: rgba(255,255,255,0.94); color: #243047; font: 600 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; box-shadow: 0 5px 16px rgba(32,48,76,0.14); cursor: pointer; }
-  #open-3d-btn:hover { border-color: #4E79A7; background: #ffffff; }
-  #open-3d-btn:focus-visible { outline: 2px solid rgba(78,121,167,0.38); outline-offset: 2px; }
-/* GRAPH3D_NAV_END */"""
-s = s.replace(
-    "</style>",
-    "\n" + GRAPH3D_NAV_CSS + "\n</style>",
-    1,
-)
-s = s.replace(
-    "<body>",
-    '<body>\n<button id="open-3d-btn" type="button" title="WebGL 3D 그래프로 전환" '
-    'onclick="window.location.href=\'./graph3d.html\'">3D WebGL 보기</button>',
-    1,
-)
 
 # Communities is now the paper-quality axis; rebuild its legend from the
 # complete snapshot rather than retaining the historical research-track labels.

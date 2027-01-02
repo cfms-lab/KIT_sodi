@@ -22,7 +22,7 @@
 | `jobgis.html` | 졸업생 취업 현황 지도, 공개 조회 시 이름 마스킹 |
 | `mindmap.html` | 연구/개발 프로젝트 관계도, 공개 열람 · 편집은 로그인 |
 | `graph.html` | 옵시디언 볼트 내용을 조회해 관리하는 공개 프로젝트 그래프 (정적 파일) |
-| `graph3d.html` | `graph.html`을 실시간으로 읽는 WebGL 3D 그래프 뷰어 |
+| `graph3d.html` | `graph.html`을 실시간으로 읽는 WebGL 3D 그래프 뷰어 — 2027-01-02 부터 다른 페이지에서 링크하지 않는다(주소로만 연다) |
 | `portfolio.html` | 볼트 「포트폴리오 한눈에」 표, **로그인 필수** (Supabase `portfolio_rows`) |
 | `backup.html` | Supabase 데이터 백업 도구 |
 | `theme.js` | 다크 모드 공용 스위치 — graph3d 를 뺀 위 페이지가 같이 읽는다. 18시~6시에는 저절로 어둡고, 머리줄의 「다크 모드」 체크로 바꾼 값은 다음 6시 · 18시까지 모든 페이지에 같이 적용된다 |

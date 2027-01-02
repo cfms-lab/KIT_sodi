@@ -118,19 +118,11 @@
   html[data-theme="dark"] .legend-cb:checked, html[data-theme="dark"] #select-all-cb:checked,
   html[data-theme="dark"] #select-all-cb:indeterminate { background: #4E79A7; border-color: #6f9bd0; }
   html[data-theme="dark"] div.vis-tooltip { background-color: var(--dk-raised); color: var(--dk-text); border-color: var(--dk-border); box-shadow: var(--dk-shadow); }
-  html[data-theme="dark"] #open-3d-btn { background: rgba(42,47,53,0.94); color: var(--dk-text); border-color: var(--dk-border); box-shadow: 0 5px 16px rgba(0,0,0,0.45); }
-  html[data-theme="dark"] #open-3d-btn:hover { background: var(--dk-hover); border-color: var(--dk-blue); }
   html[data-theme="dark"] #pos-login { background: var(--dk-raised) !important; color: var(--dk-text); border-color: var(--dk-border) !important; box-shadow: var(--dk-shadow) !important; }
   html[data-theme="dark"] #pos-login [style*="color:#64748b"] { color: var(--dk-muted) !important; }
   html[data-theme="dark"] #pos-login input { background: var(--dk-bg) !important; color: var(--dk-text) !important; border-color: var(--dk-border) !important; }
   html[data-theme="dark"] #pos-login-err { color: var(--dk-red) !important; }
   html[data-theme="dark"] #pos-login-cancel { background: var(--dk-surface) !important; color: var(--dk-text) !important; border-color: var(--dk-border) !important; }
-
-/* GRAPH3D_NAV_BEGIN */
-  #open-3d-btn { position: fixed; top: 12px; left: 12px; z-index: 50; padding: 7px 11px; border: 1px solid #9aa8bd; border-radius: 7px; background: rgba(255,255,255,0.94); color: #243047; font: 600 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; box-shadow: 0 5px 16px rgba(32,48,76,0.14); cursor: pointer; }
-  #open-3d-btn:hover { border-color: #4E79A7; background: #ffffff; }
-  #open-3d-btn:focus-visible { outline: 2px solid rgba(78,121,167,0.38); outline-offset: 2px; }
-/* GRAPH3D_NAV_END */
 </style>
 <!-- 저자 관점의 ToDo 한 줄. 이 파일이 DB 값보다 먼저다 (2026-09-21). -->
 <script src="todo.js"></script>
@@ -138,7 +130,6 @@
 <script src="stages.js"></script>
 </head>
 <body>
-<button id="open-3d-btn" type="button" title="WebGL 3D 그래프로 전환" onclick="window.location.href='./graph3d.html'">3D WebGL 보기</button>
 <div id="graph"></div>
 <div id="matrix-wrap"><div id="matrix-legend"></div><div id="matrix-host"></div></div>
 <div id="sidebar">
